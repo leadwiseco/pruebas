@@ -1521,11 +1521,22 @@ footer nav a{text-decoration:none}
   .dat .stats .d{font-size:12px!important;line-height:1.35!important;max-width:none}
 }
 /* ── ronda 17 ── */
+.stb{display:none}
+@keyframes navIn{from{opacity:0}}
 /* fichas: las escenas fijas empiezan pegadas arriba (heredaban el espacio general de section y arrancaban bajas) */
 .caso :is(.im,.zm,.hz,.ex){padding:0}
 /* celular: la orilla de arriba del hero es un tono sólido igual al de la zona del reloj, y de ahí nace el líquido */
 @media (max-width:734px){
   html.tope,html.tope body{background:#14233F}
+  /* el azul solo debe verse arriba del hero: todo el contenido lleva su propio negro */
+  main,footer{background:#000;isolation:isolate}
+  /* Safari (iOS 26) pinta la zona del reloj según lo que esté fijo en la orilla de arriba. Con la página hasta arriba el menú
+     es transparente y no recibe toques, así que Safari lo ignora y deja ver el fondo; al bajar, .stb le da un negro liso que leer */
+  .nav,.nav .wrap{pointer-events:none}
+  .nav .wm,.nav .btn{pointer-events:auto}
+  .nav:not(.solid)::before{content:none}
+  .nav.solid::before{animation:navIn .4s var(--ease);background:linear-gradient(180deg,#000 0,#000 14px,rgba(0,0,0,.72) 50%,rgba(0,0,0,0) 100%)}
+  html:not(.tope) .stb{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:51;background:#000;pointer-events:none}
   .hero{background:#000}
   .hero::after{background:linear-gradient(180deg,#14233F 0%,rgba(20,35,63,.86) 5%,rgba(20,35,63,.5) 13%,rgba(20,35,63,.18) 21%,rgba(20,35,63,0) 30%),linear-gradient(180deg,rgba(0,0,0,0) 46%,rgba(0,0,0,.06) 56%,rgba(0,0,0,.18) 65%,rgba(0,0,0,.36) 74%,rgba(0,0,0,.58) 83%,rgba(0,0,0,.8) 91%,#000 100%)}
 }
@@ -1542,6 +1553,7 @@ footer nav a{text-decoration:none}
     <animateTransform attributeName="gradientTransform" type="translate" from="-72 0" to="0 0" dur="2.2s" repeatCount="indefinite"/>
   </linearGradient></defs></svg>
 
+<div class="stb" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="#" class="wm" aria-label="LeadWise, inicio"><canvas class="wml" aria-hidden="true"></canvas><svg class="wmi" viewBox="0 0 151.69 65.64" aria-hidden="true"><polygon points="41.89 65.64 23.89 65.64 0 0 18 0 41.89 65.64"/><polygon points="151.69 0 127.8 65.64 107.57 65.64 93.64 27.36 79.71 65.64 59.89 65.64 36 0 54 0 69.8 43.41 84.64 2.63 85.6 0 101.68 0 102.64 2.63 117.69 43.97 133.69 0 151.69 0"/></svg></a>
