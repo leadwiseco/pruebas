@@ -1521,7 +1521,7 @@ footer nav a{text-decoration:none}
   .dat .stats .d{font-size:12px!important;line-height:1.35!important;max-width:none}
 }
 /* ── ronda 17 ── */
-.stb{display:none}
+.stb,.ntb{display:none}
 /* fichas: las escenas fijas empiezan pegadas arriba (heredaban el espacio general de section y arrancaban bajas) */
 .caso :is(.im,.zm,.hz,.ex){padding:0}
 /* celular: la orilla de arriba del hero es un tono sólido igual al de la zona del reloj, y de ahí nace el líquido */
@@ -1534,8 +1534,11 @@ footer nav a{text-decoration:none}
   .nav,.nav .wrap{pointer-events:none}
   .nav .wm,.nav .btn{pointer-events:auto}
   .nav::before,.nav.solid::before{content:none}
-  .nav.conb::before{content:"";opacity:var(--to,0);transition:none;background:#000;-webkit-mask:linear-gradient(180deg,#000 0,#000 14px,rgba(0,0,0,.72) 50%,transparent 100%);mask:linear-gradient(180deg,#000 0,#000 14px,rgba(0,0,0,.72) 50%,transparent 100%)}
-  html.barra .stb{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:51;background:#000;pointer-events:none}
+  /* el degradado va aparte y empieza a 12px: si tocara la orilla, Safari congelaría su color a medio desvanecer */
+  .ntb{position:fixed;top:12px;left:0;right:0;height:76px;z-index:49;pointer-events:none;opacity:var(--to,0);background:linear-gradient(180deg,#000 0,rgba(0,0,0,.72) 45%,rgba(0,0,0,0) 100%)}
+  .ntb.on{display:block}
+  html.arriba .stb,html.barra .stb{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:51;background:#14233F;pointer-events:none}
+  html.barra .stb{background:#000}
   .hero{background:#000}
   .hero::after{background:linear-gradient(180deg,#14233F 0%,rgba(20,35,63,.86) 5%,rgba(20,35,63,.5) 13%,rgba(20,35,63,.18) 21%,rgba(20,35,63,0) 30%),linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.06) 49%,rgba(0,0,0,.18) 57%,rgba(0,0,0,.36) 65%,rgba(0,0,0,.58) 73%,rgba(0,0,0,.8) 80%,rgba(0,0,0,.94) 85%,#000 90%)}
 }
@@ -1552,7 +1555,7 @@ footer nav a{text-decoration:none}
     <animateTransform attributeName="gradientTransform" type="translate" from="-72 0" to="0 0" dur="2.2s" repeatCount="indefinite"/>
   </linearGradient></defs></svg>
 
-<div class="stb" aria-hidden="true"></div>
+<div class="stb" aria-hidden="true"></div><div class="ntb" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="#" class="wm" aria-label="LeadWise, inicio"><canvas class="wml" aria-hidden="true"></canvas><svg class="wmi" viewBox="0 0 151.69 65.64" aria-hidden="true"><polygon points="41.89 65.64 23.89 65.64 0 0 18 0 41.89 65.64"/><polygon points="151.69 0 127.8 65.64 107.57 65.64 93.64 27.36 79.71 65.64 59.89 65.64 36 0 54 0 69.8 43.41 84.64 2.63 85.6 0 101.68 0 102.64 2.63 117.69 43.97 133.69 0 151.69 0"/></svg></a>
@@ -2096,11 +2099,14 @@ let ticking=false;
 const CEL=matchMedia('(max-width:734px)'),raiz=document.documentElement,heroEl=document.getElementById('hero'),tcol=document.querySelector('meta[name="theme-color"]');
 let tbO=null,tbRaf=0,tbT=0,tbFin=null;
 const suave=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},tbMeta=()=>suave((scrollY-heroEl.offsetHeight+100)/80);
-function tbPinta(){nav.style.setProperty('--to',tbO.toFixed(3));nav.classList.toggle('conb',tbO>0)}
-function tbPaso(now){const dt=Math.min(.05,(now-tbT)/1000),o=tbMeta();tbT=now;tbO+=(o-tbO)*(1-Math.exp(-dt/.12));
+const ntb=document.querySelector('.ntb');let tbArr=null;
+function tbPinta(){ntb.style.setProperty('--to',tbO.toFixed(3));ntb.classList.toggle('on',tbO>0)}
+function tbPaso(now){const dt=Math.min(.05,(now-tbT)/1000),o=tbMeta();tbT=now;tbO+=(o-tbO)*(1-Math.exp(-dt/(o<tbO?.035:.12)));
   const fin=Math.abs(o-tbO)<.004;if(fin)tbO=o;tbPinta();tbRaf=fin?0:requestAnimationFrame(tbPaso)}
 function tope(y){
-  if(!CEL.matches){if(tbO!==null){tbO=tbFin=null;cancelAnimationFrame(tbRaf);tbRaf=0;raiz.classList.remove('barra');tcol.content='#000000'}return}
+  if(!CEL.matches){if(tbO!==null){tbO=tbFin=tbArr=null;ntb.classList.remove('on');cancelAnimationFrame(tbRaf);tbRaf=0;raiz.classList.remove('barra','arriba');tcol.content='#000000'}return}
+  // hasta arriba, .stb lleva el azul liso del hero: aunque se regrese de golpe, Safari siempre tiene el color correcto que leer
+  const a=y<=4;if(a!==tbArr){tbArr=a;raiz.classList.toggle('arriba',a)}
   const f=y>=heroEl.offsetHeight-14;if(f!==tbFin){tbFin=f;raiz.classList.toggle('barra',f);tcol.content=f?'#000000':'#14233F'}
   if(tbO===null){tbO=tbMeta();tbPinta();return}
   if(!tbRaf&&tbO!==tbMeta()){tbT=performance.now();tbRaf=requestAnimationFrame(tbPaso)}}
