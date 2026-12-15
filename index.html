@@ -1522,21 +1522,19 @@ footer nav a{text-decoration:none}
 }
 /* ── ronda 17 ── */
 .stb{display:none}
-@keyframes navIn{from{opacity:0}}
 /* fichas: las escenas fijas empiezan pegadas arriba (heredaban el espacio general de section y arrancaban bajas) */
 .caso :is(.im,.zm,.hz,.ex){padding:0}
 /* celular: la orilla de arriba del hero es un tono sólido igual al de la zona del reloj, y de ahí nace el líquido */
 @media (max-width:734px){
-  html.tope,html.tope body{background:#14233F}
+  html,body{background:#14233F}
   /* el azul solo debe verse arriba del hero: todo el contenido lleva su propio negro */
   main,footer{background:#000;isolation:isolate}
-  /* Safari (iOS 26) pinta la zona del reloj según lo que esté fijo en la orilla de arriba. Con la página hasta arriba el menú
-     es transparente y no recibe toques, así que Safari lo ignora y deja ver el fondo; al bajar, .stb le da un negro liso que leer */
+  /* Safari (iOS 26) pinta la zona del reloj con el color liso de lo que esté fijo en la orilla de arriba: ese es .stb.
+     Su color y el de la barra (--tb) los mueve tope() a la vez */
   .nav,.nav .wrap{pointer-events:none}
   .nav .wm,.nav .btn{pointer-events:auto}
-  .nav:not(.solid)::before{content:none}
-  .nav.solid::before{animation:navIn .4s var(--ease);background:linear-gradient(180deg,#000 0,#000 14px,rgba(0,0,0,.72) 50%,rgba(0,0,0,0) 100%)}
-  html:not(.tope) .stb{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:51;background:#000;pointer-events:none}
+  .nav::before,.nav.solid::before{opacity:var(--to,0);transition:none;background:var(--tb,#14233F);-webkit-mask:linear-gradient(180deg,#000 0,#000 14px,rgba(0,0,0,.72) 50%,transparent 100%);mask:linear-gradient(180deg,#000 0,#000 14px,rgba(0,0,0,.72) 50%,transparent 100%)}
+  .stb{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:51;background:#14233F;pointer-events:none}
   .hero{background:#000}
   .hero::after{background:linear-gradient(180deg,#14233F 0%,rgba(20,35,63,.86) 5%,rgba(20,35,63,.5) 13%,rgba(20,35,63,.18) 21%,rgba(20,35,63,0) 30%),linear-gradient(180deg,rgba(0,0,0,0) 46%,rgba(0,0,0,.06) 56%,rgba(0,0,0,.18) 65%,rgba(0,0,0,.36) 74%,rgba(0,0,0,.58) 83%,rgba(0,0,0,.8) 91%,#000 100%)}
 }
@@ -2092,9 +2090,22 @@ function marca(id){
 }
 const secs=['proyectos','proceso','contacto'].map(id=>document.getElementById(id));
 let ticking=false;
-// celular: arriba del todo, la zona del reloj toma el color del hero; al bajar vuelve a negro junto con la barra del menú
-const CEL=matchMedia('(max-width:734px)'),tcol=document.querySelector('meta[name="theme-color"]');let topeV=null;
-function tope(y){const v=CEL.matches&&y<=8;if(v===topeV)return;topeV=v;document.documentElement.classList.toggle('tope',v);tcol.content=v?'#14233F':'#000000'}
+// celular: la zona del reloj y la barra del menú son una sola pieza. Arriba tiene el azul de la orilla del hero y al bajar
+// se oscurece a negro poco a poco; sigue al scroll con inercia, así que tampoco salta con un deslizón rápido
+const CEL=matchMedia('(max-width:734px)'),stb=document.querySelector('.stb'),tcol=document.querySelector('meta[name="theme-color"]');
+let tbK=null,tbO=null,tbRaf=0,tbT=0;
+const suave=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},TB=[20,35,63];
+function tbPinta(){const c='rgb('+TB.map(v=>Math.round(v*(1-tbK))).join(',')+')';
+  // Safari lee el color liso de .stb o el de la página: los dos llevan siempre el mismo
+  stb.style.backgroundColor=document.body.style.backgroundColor=document.documentElement.style.backgroundColor=c;tcol.content=c;
+  nav.style.setProperty('--tb',c);nav.style.setProperty('--to',tbO.toFixed(3))}
+function tbPaso(now){const dt=Math.min(.05,(now-tbT)/1000);tbT=now;const k=suave(scrollY/170),o=suave(scrollY/60),a=1-Math.exp(-dt/.16),b=1-Math.exp(-dt/.09);
+  tbK+=(k-tbK)*a;tbO+=(o-tbO)*b;const fin=Math.abs(k-tbK)<.004&&Math.abs(o-tbO)<.004;if(fin){tbK=k;tbO=o}
+  tbPinta();tbRaf=fin?0:requestAnimationFrame(tbPaso)}
+function tope(y){
+  if(!CEL.matches){if(tbK!==null){tbK=tbO=null;cancelAnimationFrame(tbRaf);tbRaf=0;[stb,document.body,document.documentElement].forEach(e=>e.style.backgroundColor='');tcol.content='#000000'}return}
+  if(tbK===null){tbK=suave(y/170);tbO=suave(y/60);tbPinta();return}
+  if(!tbRaf&&(tbK!==suave(y/170)||tbO!==suave(y/60))){tbT=performance.now();tbRaf=requestAnimationFrame(tbPaso)}}
 tope(scrollY);CEL.addEventListener('change',()=>tope(scrollY));
 function onScroll(){
   if(ticking)return;ticking=true;
