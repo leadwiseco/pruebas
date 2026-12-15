@@ -1526,17 +1526,18 @@ footer nav a{text-decoration:none}
 .caso :is(.im,.zm,.hz,.ex){padding:0}
 /* celular: la orilla de arriba del hero es un tono sólido igual al de la zona del reloj, y de ahí nace el líquido */
 @media (max-width:734px){
-  html,body{background:#14233F}
+  html:not(.barra),html:not(.barra) body{background:#14233F}
   /* el azul solo debe verse arriba del hero: todo el contenido lleva su propio negro */
   main,footer{background:#000;isolation:isolate}
-  /* Safari (iOS 26) pinta la zona del reloj con el color liso de lo que esté fijo en la orilla de arriba: ese es .stb.
-     Su color y el de la barra (--tb) los mueve tope() a la vez */
+  /* Safari (iOS 26) pinta la zona del reloj según lo que esté fijo en la orilla de arriba. Sobre el hero el menú es transparente
+     y no recibe toques: Safari lo ignora y deja pasar la página. Ya fuera del hero, .stb (negro liso) define esa zona */
   .nav,.nav .wrap{pointer-events:none}
   .nav .wm,.nav .btn{pointer-events:auto}
-  .nav::before,.nav.solid::before{opacity:var(--to,0);transition:none;background:var(--tb,#14233F);-webkit-mask:linear-gradient(180deg,#000 0,#000 14px,rgba(0,0,0,.72) 50%,transparent 100%);mask:linear-gradient(180deg,#000 0,#000 14px,rgba(0,0,0,.72) 50%,transparent 100%)}
-  .stb{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:51;background:#14233F;pointer-events:none}
+  .nav::before,.nav.solid::before{content:none}
+  .nav.conb::before{content:"";opacity:var(--to,0);transition:none;background:#000;-webkit-mask:linear-gradient(180deg,#000 0,#000 14px,rgba(0,0,0,.72) 50%,transparent 100%);mask:linear-gradient(180deg,#000 0,#000 14px,rgba(0,0,0,.72) 50%,transparent 100%)}
+  html.barra .stb{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:51;background:#000;pointer-events:none}
   .hero{background:#000}
-  .hero::after{background:linear-gradient(180deg,#14233F 0%,rgba(20,35,63,.86) 5%,rgba(20,35,63,.5) 13%,rgba(20,35,63,.18) 21%,rgba(20,35,63,0) 30%),linear-gradient(180deg,rgba(0,0,0,0) 46%,rgba(0,0,0,.06) 56%,rgba(0,0,0,.18) 65%,rgba(0,0,0,.36) 74%,rgba(0,0,0,.58) 83%,rgba(0,0,0,.8) 91%,#000 100%)}
+  .hero::after{background:linear-gradient(180deg,#14233F 0%,rgba(20,35,63,.86) 5%,rgba(20,35,63,.5) 13%,rgba(20,35,63,.18) 21%,rgba(20,35,63,0) 30%),linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.06) 49%,rgba(0,0,0,.18) 57%,rgba(0,0,0,.36) 65%,rgba(0,0,0,.58) 73%,rgba(0,0,0,.8) 80%,rgba(0,0,0,.94) 85%,#000 90%)}
 }
 </style>
 </head>
@@ -2090,22 +2091,19 @@ function marca(id){
 }
 const secs=['proyectos','proceso','contacto'].map(id=>document.getElementById(id));
 let ticking=false;
-// celular: la zona del reloj y la barra del menú son una sola pieza. Arriba tiene el azul de la orilla del hero y al bajar
-// se oscurece a negro poco a poco; sigue al scroll con inercia, así que tampoco salta con un deslizón rápido
-const CEL=matchMedia('(max-width:734px)'),stb=document.querySelector('.stb'),tcol=document.querySelector('meta[name="theme-color"]');
-let tbK=null,tbO=null,tbRaf=0,tbT=0;
-const suave=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},TB=[20,35,63];
-function tbPinta(){const c='rgb('+TB.map(v=>Math.round(v*(1-tbK))).join(',')+')';
-  // Safari lee el color liso de .stb o el de la página: los dos llevan siempre el mismo
-  stb.style.backgroundColor=document.body.style.backgroundColor=document.documentElement.style.backgroundColor=c;tcol.content=c;
-  nav.style.setProperty('--tb',c);nav.style.setProperty('--to',tbO.toFixed(3))}
-function tbPaso(now){const dt=Math.min(.05,(now-tbT)/1000);tbT=now;const k=suave(scrollY/170),o=suave(scrollY/60),a=1-Math.exp(-dt/.16),b=1-Math.exp(-dt/.09);
-  tbK+=(k-tbK)*a;tbO+=(o-tbO)*b;const fin=Math.abs(k-tbK)<.004&&Math.abs(o-tbO)<.004;if(fin){tbK=k;tbO=o}
-  tbPinta();tbRaf=fin?0:requestAnimationFrame(tbPaso)}
+// celular: sobre el hero no hay barra (el fondo pasa por detrás del reloj). La barra entra donde el hero ya terminó en negro:
+// primero el degradado, con inercia, y al final .stb, que le da a Safari el negro liso para la zona del reloj
+const CEL=matchMedia('(max-width:734px)'),raiz=document.documentElement,heroEl=document.getElementById('hero'),tcol=document.querySelector('meta[name="theme-color"]');
+let tbO=null,tbRaf=0,tbT=0,tbFin=null;
+const suave=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},tbMeta=()=>suave((scrollY-heroEl.offsetHeight+100)/80);
+function tbPinta(){nav.style.setProperty('--to',tbO.toFixed(3));nav.classList.toggle('conb',tbO>0)}
+function tbPaso(now){const dt=Math.min(.05,(now-tbT)/1000),o=tbMeta();tbT=now;tbO+=(o-tbO)*(1-Math.exp(-dt/.12));
+  const fin=Math.abs(o-tbO)<.004;if(fin)tbO=o;tbPinta();tbRaf=fin?0:requestAnimationFrame(tbPaso)}
 function tope(y){
-  if(!CEL.matches){if(tbK!==null){tbK=tbO=null;cancelAnimationFrame(tbRaf);tbRaf=0;[stb,document.body,document.documentElement].forEach(e=>e.style.backgroundColor='');tcol.content='#000000'}return}
-  if(tbK===null){tbK=suave(y/170);tbO=suave(y/60);tbPinta();return}
-  if(!tbRaf&&(tbK!==suave(y/170)||tbO!==suave(y/60))){tbT=performance.now();tbRaf=requestAnimationFrame(tbPaso)}}
+  if(!CEL.matches){if(tbO!==null){tbO=tbFin=null;cancelAnimationFrame(tbRaf);tbRaf=0;raiz.classList.remove('barra');tcol.content='#000000'}return}
+  const f=y>=heroEl.offsetHeight-14;if(f!==tbFin){tbFin=f;raiz.classList.toggle('barra',f);tcol.content=f?'#000000':'#14233F'}
+  if(tbO===null){tbO=tbMeta();tbPinta();return}
+  if(!tbRaf&&tbO!==tbMeta()){tbT=performance.now();tbRaf=requestAnimationFrame(tbPaso)}}
 tope(scrollY);CEL.addEventListener('change',()=>tope(scrollY));
 function onScroll(){
   if(ticking)return;ticking=true;
