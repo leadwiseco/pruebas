@@ -1521,24 +1521,24 @@ footer nav a{text-decoration:none}
   .dat .stats .d{font-size:12px!important;line-height:1.35!important;max-width:none}
 }
 /* ── ronda 17 ── */
-.cima,.barra{display:none}
+.reloj,.barra{display:none}
 /* fichas: las escenas fijas empiezan pegadas arriba (heredaban el espacio general de section y arrancaban bajas) */
 .caso :is(.im,.zm,.hz,.ex){padding:0}
 /* celular: la orilla de arriba del hero es un tono sólido igual al de la zona del reloj, y de ahí nace el líquido */
 @media (max-width:734px){
-  html:not(.fuera),html:not(.fuera) body{background:#14233F}
+  html:not(.oscuro),html:not(.oscuro) body{background:#14233F}
   /* el azul solo debe verse arriba del hero: todo el contenido lleva su propio negro */
   main,footer{background:#000;isolation:isolate}
-  /* Safari (iOS 26) pinta la zona del reloj con el color liso de lo que esté pegado a la orilla de arriba.
-     .cima (azul, solo en lo alto del hero) y .barra (negra, después del hero) son sticky: las mueve Safari junto con la página,
-     sin JavaScript, así que no se atrasan al deslizar rápido. El menú es transparente y no cuenta */
+  /* Zona del reloj (Safari, iOS 26): toma el color liso de .reloj, y solo lo vuelve a leer cuando ese elemento aparece o cambia; por eso
+     lo prende y apaga tope(): azul en lo alto del hero, nada a medio hero (pasa la página), negro después.
+     .barra es el degradado del menú: sticky, la mueve Safari junto con la página y no se atrasa. Empieza a 12px para que no lea su color */
   .nav,.nav .wrap{pointer-events:none}
   .nav .wm,.nav .btn{pointer-events:auto}
   .nav::before,.nav.solid::before{content:none}
-  .cima{display:block;position:relative;z-index:2;height:12px;margin-bottom:-12px;pointer-events:none}
-  .cima i{display:block;position:sticky;top:0;height:12px;background:#14233F}
-  .barra{display:block;position:sticky;top:0;z-index:60;height:12px;margin-bottom:-12px;background:#000;pointer-events:none}
-  .barra::after{content:"";position:absolute;top:100%;left:0;right:0;height:76px;background:linear-gradient(180deg,#000 0,rgba(0,0,0,.72) 45%,rgba(0,0,0,0) 100%)}
+  html.arriba .reloj,html.fuera .reloj{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:51;background:#14233F;pointer-events:none}
+  html.fuera .reloj{background:#000}
+  .barra{display:block;position:sticky;top:12px;z-index:60;height:0;pointer-events:none}
+  .barra::after{content:"";position:absolute;top:0;left:0;right:0;height:76px;background:linear-gradient(180deg,#000 0,rgba(0,0,0,.72) 45%,rgba(0,0,0,0) 100%)}
   /* el azul de arriba y el negro de abajo van dentro del propio dibujo del líquido (uM en el shader): una sola capa que no se puede
      desfasar. El fondo del hero repite los mismos tonos por si Safari tarda en pintar el líquido */
   .hero{background:linear-gradient(180deg,#14233F 0%,#182C50 30%,#13233F 52%,#060B14 74%,#000 90%)}
@@ -1558,6 +1558,7 @@ footer nav a{text-decoration:none}
     <animateTransform attributeName="gradientTransform" type="translate" from="-72 0" to="0 0" dur="2.2s" repeatCount="indefinite"/>
   </linearGradient></defs></svg>
 
+<div class="reloj" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="#" class="wm" aria-label="LeadWise, inicio"><canvas class="wml" aria-hidden="true"></canvas><svg class="wmi" viewBox="0 0 151.69 65.64" aria-hidden="true"><polygon points="41.89 65.64 23.89 65.64 0 0 18 0 41.89 65.64"/><polygon points="151.69 0 127.8 65.64 107.57 65.64 93.64 27.36 79.71 65.64 59.89 65.64 36 0 54 0 69.8 43.41 84.64 2.63 85.6 0 101.68 0 102.64 2.63 117.69 43.97 133.69 0 151.69 0"/></svg></a>
@@ -1571,7 +1572,6 @@ footer nav a{text-decoration:none}
 
 <main>
   <!-- HERO -->
-  <div class="cima" aria-hidden="true"><i></i></div>
   <section class="hero" id="hero">
     <div class="bgw" id="bgw" aria-hidden="true"><canvas class="liq" id="liq"></canvas></div>
     <div class="wrap">
@@ -2103,10 +2103,14 @@ function marca(id){
 }
 const secs=['proyectos','proceso','contacto'].map(id=>document.getElementById(id));
 let ticking=false;
-// celular: la barra y la zona del reloj son puro CSS (.cima y .barra). Aquí solo cambia el color de la página detrás de todo
-const CEL=matchMedia('(max-width:734px)'),tcol=document.querySelector('meta[name="theme-color"]');let fuera=null;
-function tope(y){const f=!CEL.matches||y>=innerHeight*.9;if(f===fuera)return;fuera=f;document.documentElement.classList.toggle('fuera',f);tcol.content=f?'#000000':'#14233F'}
-tope(scrollY);CEL.addEventListener('change',()=>tope(scrollY));
+// celular: avisa a Safari de qué color va la zona del reloj. El negro entra y sale con margen, cuando detrás todavía hay negro vacío
+// (entre el final del hero y el primer texto), para que al subir rápido ya se haya quitado antes de que se asome el hero
+const CEL=matchMedia('(max-width:734px)'),raiz=document.documentElement,tcol=document.querySelector('meta[name="theme-color"]'),kick1=document.querySelector('.why .kick');
+let zona=null,corteY=0;
+function mideTope(){corteY=document.getElementById('hero').offsetHeight;let k=kick1.getBoundingClientRect().top+scrollY;corteY=Math.max(corteY,k-90)}
+function tope(y){const z=!CEL.matches?'pc':y<=4?'arriba':y>=corteY?'fuera':y>=innerHeight*.7?'fin':'hero';if(z===zona)return;zona=z;
+  raiz.classList.toggle('arriba',z==='arriba');const n=z!=='arriba'&&z!=='hero';raiz.classList.toggle('fuera',z==='fuera');raiz.classList.toggle('oscuro',n);tcol.content=n?'#000000':'#14233F'}
+mideTope();tope(scrollY);CEL.addEventListener('change',()=>{mideTope();tope(scrollY)});addEventListener('resize',()=>{mideTope();tope(scrollY)},{passive:true});addEventListener('load',()=>{mideTope();tope(scrollY)});
 function onScroll(){
   if(ticking)return;ticking=true;
   requestAnimationFrame(()=>{
