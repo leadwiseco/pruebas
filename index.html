@@ -797,10 +797,10 @@ button.tile{cursor:pointer;transition:border-color .4s var(--ease)}
 .pdts i{width:4px;height:4px;border-radius:2px;background:rgba(255,255,255,.22);transition:height .5s var(--out),background .4s var(--ease)}
 .pdts i.on{height:20px;background:rgba(255,255,255,.9)}
 .stgw{position:absolute;left:50%;top:0;height:100%;width:min(calc(100svh*.72),46vw);transform:translateX(-50%)}
-.esc{perspective:1800px;--gy:0deg;--dy:0px;--producto:#2F5BFF;--promo:#FE2D55;--testimonio:#F4C542;--consejo:#6DB81E;--t0:0;--t1:0;--t3:0;position:absolute;left:0;top:0;width:520px;height:720px;transform-origin:0 0;transform:scale(var(--k,1))}
+.esc{perspective:1800px;--producto:#2F5BFF;--promo:#FE2D55;--testimonio:#F4C542;--consejo:#6DB81E;--t0:0;--t1:0;--t3:0;position:absolute;left:0;top:0;width:520px;height:720px;transform-origin:0 0;transform:scale(var(--k,1))}
 .esc .piso{position:absolute;left:130px;top:678px;width:260px;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(6px);transition:opacity .6s var(--ease)}
 .esc .halo{position:absolute;left:30px;top:90px;width:460px;height:560px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.06),rgba(255,255,255,.02) 55%,transparent)}
-.esc .tel{position:absolute;left:94px;top:18px;width:332px;height:686px;perspective:1600px;rotate:y var(--gy);translate:0 var(--dy);transition:opacity .6s var(--ease),transform .8s var(--out)}
+.esc .tel{position:absolute;left:94px;top:18px;width:332px;height:686px;perspective:1600px;transition:opacity .6s var(--ease),transform .8s var(--out)}
 .esc .cuerpo{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;transform:rotateY(-14deg) rotateX(5deg) rotateZ(.6deg);animation:telFlota 7s ease-in-out infinite}
 @keyframes telFlota{50%{transform:rotateY(-9deg) rotateX(3deg) rotateZ(0deg) translateY(-8px)}}
 .esc .frente{position:absolute;inset:0;border-radius:50px;padding:3px;transform:translateZ(5px);background:linear-gradient(155deg,#8d8781 0%,#4a4642 18%,#2a2725 40%,#6b6560 62%,#2c2927 80%,#9a948d 100%);box-shadow:0 0 0 .5px rgba(255,255,255,.25) inset}
@@ -1423,13 +1423,18 @@ footer nav a{text-decoration:none}
 .fdesc.in span,.ptit.in span{animation:fdw .6s var(--out) forwards;animation-delay:calc(var(--k)*70ms + .15s)}
 @keyframes fdw{to{opacity:1;filter:none;transform:none}}
 /* brillo del título: borde claro y halo en los azules de la marca, barre de izquierda a derecha y se apaga detrás (como Colgate × TikTok Shop del portafolio) */
-@property --g{syntax:'<percentage>';inherits:false;initial-value:-20%}
 .ptit{position:relative;width:fit-content}
-.ptit .luz-t{position:absolute;inset:-46px;padding:46px;font-style:normal;pointer-events:none;color:#fff;--g:-20%;
-  -webkit-mask-image:linear-gradient(90deg,transparent calc(var(--g) - 46%),#000 calc(var(--g) - 5%),transparent calc(var(--g) + 12%));mask-image:linear-gradient(90deg,transparent calc(var(--g) - 46%),#000 calc(var(--g) - 5%),transparent calc(var(--g) + 12%));
+/* el barrido son dos capas que se mueven en sentidos contrarios: la ventana avanza y el texto se queda quieto (no se repinta nada por cuadro) */
+.ptit .luz-t{position:absolute;inset:-46px;font-style:normal;pointer-events:none;color:#fff;transform:translateX(-70%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 45%,transparent 62%);mask-image:linear-gradient(90deg,transparent 4%,#000 45%,transparent 62%)}
+.ptit .luz-t b{display:block;padding:46px;font-weight:inherit;transform:translateX(70%);
   filter:drop-shadow(0 0 1px #F2F7FF) drop-shadow(0 0 1.4px #DCE8F5) drop-shadow(0 0 6px #9BBBE0) drop-shadow(0 0 13px #5F8FD6) drop-shadow(0 0 26px #3D66A8)}
-.ptit.in .luz-t{animation:luzT 1.9s cubic-bezier(.45,.05,.55,.95) .3s both}
-@keyframes luzT{from{--g:-20%}to{--g:150%}}
+.ptit.in .luz-t,.ptit.in .luz-t b{animation:luzT 1.9s cubic-bezier(.45,.05,.55,.95) .3s both;will-change:transform}
+.ptit.in .luz-t b{animation-name:luzTb}
+@keyframes luzT{from{transform:translateX(-70%)}to{transform:translateX(100%)}}
+@keyframes luzTb{from{transform:translateX(70%)}to{transform:translateX(-100%)}}
+/* rendimiento: los bucles se detienen cuando su sección no está en pantalla */
+.lejos .mq-in,.lejos .gmur div,.lejos .mf .k .w.on,.lejos .card .fl,.lejos .brilla,.lejos .btn.luz::before,.lejos .fbox::after,.lejos .colm i::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.ptit .luz-t{display:none}}
 @media (prefers-reduced-motion:reduce){.fdesc span,.ptit span{opacity:1;filter:none;transform:none}.fdesc.in span,.ptit.in span{animation:none}}
 @media (max-width:860px){
@@ -1940,6 +1945,8 @@ const mkED=esc=>{
   };
 };
 const mqMovil=matchMedia('(max-width:860px)');
+// rendimiento: marca las secciones fuera de pantalla para detener sus bucles
+{const lj=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('lejos',!x.isIntersecting)),{rootMargin:'80px 0px'});document.querySelectorAll('main section, body>section, footer, .gmur, .mq').forEach(x=>{if(!x.closest('dialog,.caso'))lj.observe(x)})}
 // ── cómo trabajamos: una sola animación que recorre los 4 pasos (como la versión con scroll, pero con el reloj); la píldora marca el paso ──
 (()=>{
   const fl=document.getElementById('flu'),st=fl.querySelector('.flu-st'),sec=document.getElementById('proceso'),bt=[...fl.querySelectorAll('.fp')],tt=document.getElementById('ptit');
@@ -1948,14 +1955,23 @@ const mqMovil=matchMedia('(max-width:860px)');
   const fd=document.getElementById('fdesc');
   const pal=(el,txt,d0)=>{el.innerHTML=txt.split(' ').map((w,k)=>`<span style="--k:${k+d0}">${w}</span>`).join(' ');el.classList.remove('in');void el.offsetWidth;el.classList.add('in')};
   // el título entra numerado y lo recorre un brillo azul (una copia del texto que solo se ve por donde pasa el barrido)
-  const desc=i=>{const n=(i+1)+' '+NOM[i];pal(tt,n,0);const b=document.createElement('i');b.className='luz-t';b.setAttribute('aria-hidden','true');b.textContent=n;tt.appendChild(b);pal(fd,DESC[i],n.split(' ').length)};
+  const desc=i=>{const n=(i+1)+' '+NOM[i];pal(tt,n,0);const b=document.createElement('i');b.className='luz-t';b.setAttribute('aria-hidden','true');b.appendChild(document.createElement('b')).textContent=n;b.onanimationend=x=>{if(x.target===b)b.remove()};tt.appendChild(b);pal(fd,DESC[i],n.split(' ').length)};
   st.innerHTML=ESC_HTML;const e=st.firstElementChild,ED=mkED(e),tv=[-1,-1,-1,-1];
-  const ponT=(i,t)=>{t=+t.toFixed(3);if(tv[i]===t)return;tv[i]=t;if(i===2)ED(t);else e.style.setProperty('--t'+i,t)};
+  // rendimiento: las animaciones de cada pantalla las corre el navegador; el reloj solo las pone en hora (antes se cambiaba una variable
+  // heredada en cada cuadro y se recalculaba el estilo del teléfono completo 60 veces por segundo)
+  const deCapa=i=>e.querySelector('.c'+i).getAnimations({subtree:true}).filter(a=>a.animationName);
+  let corre=false;
+  const ponT=(i,t)=>{t=+t.toFixed(3);if(tv[i]===t)return;tv[i]=t;if(i===2)ED(t);else deCapa(i).forEach(a=>{a.pause();a.currentTime=t*1000})};
+  const arranca=t=>{corre=true;tv[s]=-1;deCapa(s).forEach(a=>{a.currentTime=t*1000;if(a.effect.getComputedTiming().endTime>t*1000)a.play()})};
+  const detiene=()=>{if(corre){corre=false;deCapa(s).forEach(a=>a.pause())}giro.pause()};
   const enc=()=>{const W=st.clientWidth,H=st.clientHeight;if(!W||!H)return;const S=Math.min(H*.95/686,W/(W<500?460:520));   // en celular el editor (448 de ancho) es lo único que limita
     e.style.transform=`translate(${(W/2-S*260).toFixed(1)}px,${((H-S*686)/2-S*18).toFixed(1)}px) scale(${S.toFixed(4)})`};
   new ResizeObserver(enc).observe(st);enc();
   let s=-1,el=0,last=0,raf=0,vis=false;
-  const dur=i=>DUR[i]+HOLD;
+  const dur=i=>DUR[i]+HOLD,TOT=DUR.reduce((a,b)=>a+b+HOLD,0);
+  // el teléfono gira apenas a lo largo del recorrido completo
+  const giro=e.querySelector('.tel').animate(Array.from({length:33},(_,k)=>{const p=k/32;return {rotate:`y ${(8-16*p).toFixed(2)}deg`,translate:`0 ${(Math.sin(p*Math.PI*2)*-8).toFixed(2)}px`}}),{duration:TOT*1000,fill:'both'});giro.pause();
+  const enHora=()=>{giro.currentTime=Math.max(0,DUR.slice(0,s).reduce((a,b)=>a+b+HOLD,0)+el)*1000;if(vis&&!reduce)giro.play()};
   // ── transiciones conectadas: el mismo elemento cruza de un paso al otro ──
   //   plan → producción: zoom a la pieza de la taza; la pieza sale del feed y crece hasta el editor
   //   producción → revisión: el post terminado regresa a su lugar en el feed y el reporte sube desde abajo
@@ -1991,22 +2007,20 @@ const mqMovil=matchMedia('(max-width:860px)');
       e.dataset.s=0;ani(c3,[{transform:'none',opacity:1,zIndex:5},{transform:'translateY(100%)',opacity:1,zIndex:5}],{duration:560,easing:'cubic-bezier(.55,0,.35,1)'});
     }else e.dataset.s=a;
   }
-  function paso(n,conTransicion){const de=s;s=(n+4)%4;const t=++tok;limpia();
+  function paso(n,conTransicion){const de=s;if(de>=0)detiene();s=(n+4)%4;const t=++tok;limpia();
     if(conTransicion&&de>=0){if(de===1&&s===2)mideTile();transicion(de,s,t);el=-LEAD[s]+.25}else{e.dataset.s=s;el=0}
     for(let k=0;k<4;k++)if(k!==s)ponT(k,k<s?DUR[k]:0);ponT(s,reduce?DUR[s]:0);
     bt.forEach((b,k)=>{b.classList.toggle('on',k===s);b.setAttribute('aria-selected',k===s);const f=b.firstChild;f.style.animation='none';void f.offsetWidth;f.style.animation='';f.style.animationDuration=(dur(s)-el)+'s'});
-    desc(s)}
+    enHora();desc(s)}
   const tick=now=>{raf=0;if(!vis)return;el+=Math.min(.1,(now-last)/1000);last=now;
-    ponT(s,reduce?DUR[s]:Math.max(0,Math.min(DUR[s],el-.25)));
-    // el teléfono gira apenas a lo largo del recorrido completo
-    const p=(DUR.slice(0,s).reduce((a,b)=>a+b+HOLD,0)+el)/DUR.reduce((a,b)=>a+b+HOLD,0);
-    e.style.setProperty('--gy',(8-16*p).toFixed(2)+'deg');e.style.setProperty('--dy',(Math.sin(p*Math.PI*2)*-8).toFixed(1)+'px');
+    const t=reduce?DUR[s]:Math.max(0,Math.min(DUR[s],el-.25));
+    if(s===2||t<=0||t>=DUR[s]){if(corre&&t>=DUR[s])corre=false;ponT(s,t)}else if(!corre)arranca(t);
     if(el>=dur(s))paso(s+1,true);raf=requestAnimationFrame(tick)};
-  const run=()=>{if(!raf&&vis){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const run=()=>{if(!raf&&vis){last=performance.now();enHora();raf=requestAnimationFrame(tick)}};
   bt.forEach((b,k)=>b.addEventListener('click',()=>{paso(k);run()}));
   // flechas: adelante usa la transición conectada; atrás cambia directo
   fl.querySelectorAll('.fpa').forEach(b=>b.addEventListener('click',()=>{const d=+b.dataset.d;paso(s+d,d>0);run()}));
-  new IntersectionObserver(([x])=>{vis=x.isIntersecting;fl.classList.toggle('paused',!vis);sec.classList.toggle('viva',vis);if(vis){if(s<0){paso(0);requestAnimationFrame(mideTile)}run()}},{threshold:.3}).observe(fl);
+  new IntersectionObserver(([x])=>{vis=x.isIntersecting;fl.classList.toggle('paused',!vis);sec.classList.toggle('viva',vis);if(vis){if(s<0){paso(0);requestAnimationFrame(mideTile)}run()}else if(s>=0)detiene()},{threshold:.3}).observe(fl);
   new ResizeObserver(()=>requestAnimationFrame(mideTile)).observe(st);
 })();
 // corte: el texto de cierre aparece cuando la semana ya está armada
