@@ -2028,8 +2028,15 @@ const mqMovil=matchMedia('(max-width:860px)');
 // corte: la escena 3D se carga solo cuando la sección se acerca (no toca la carga inicial)
 (()=>{const tt=document.getElementById('tt');if(!tt)return;let ok=false;
   const go=()=>{if(ok)return;ok=true;io.disconnect();import('./assets/js/corte-3d.js?v=40').then(m=>m.init(tt)).catch(()=>tt.classList.add('off'))};
+  // cerca de la sección se arma sin esperar más
   const io=new IntersectionObserver(e=>{if(e[0].isIntersecting)go()},{rootMargin:'120% 0px'});io.observe(tt);
-  addEventListener('load',()=>setTimeout(()=>window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):go(),1800))})();
+  // armarla detiene la página por momentos: nunca mientras se ve el inicio (el fondo líquido se trababa). Se arma cuando la persona ya salió de ahí y hace una pausa
+  let q=0;const alto=()=>{clearTimeout(q);if(ok){removeEventListener('scroll',alto);return}q=setTimeout(()=>{if(scrollY>innerHeight*.95)(window.requestIdleCallback||setTimeout)(go)},220)};
+  addEventListener('scroll',alto,{passive:true});
+  // mientras tanto solo se descargan los archivos, sin ejecutarlos
+  const T='https://cdn.jsdelivr.net/npm/three@0.170.0/',J=T+'examples/jsm/';
+  const baja=()=>[T+'build/three.module.js',...['geometries/RoundedBoxGeometry','environments/RoomEnvironment','postprocessing/EffectComposer','postprocessing/RenderPass','postprocessing/UnrealBloomPass','postprocessing/OutputPass','postprocessing/Pass','postprocessing/ShaderPass','postprocessing/MaskPass','shaders/CopyShader','shaders/LuminosityHighPassShader','shaders/OutputShader'].map(x=>J+x+'.js'),'./assets/js/corte-3d.js?v=40'].forEach(h=>{const l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.appendChild(l)});
+  addEventListener('load',()=>setTimeout(()=>window.requestIdleCallback?requestIdleCallback(baja,{timeout:3000}):baja(),1800))})();
 // ── celular y tablet: secciones fijas que cambian con el scroll ──
 const pins=[...document.querySelectorAll('.pinw')];
 pins.forEach(p=>p.querySelectorAll('.card').forEach(c=>c.setAttribute('data-pin','')));
