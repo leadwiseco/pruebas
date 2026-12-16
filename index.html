@@ -2379,7 +2379,7 @@ document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',(
     if(e.target.closest('[data-ccierra]'))return cierra();
     const n=e.target.closest('[data-cnext]');if(n){cur=n.dataset.cnext;lay=FQ||LAYP[cur];caso.classList.remove('open');setTimeout(()=>{pinta();caso.classList.add('open')},reduce?0:350);return}
     const l=e.target.closest('[data-l]');if(l){lay=l.dataset.l;pinta();return}
-    const a=e.target.closest('[data-cir]');if(a){e.preventDefault();ponTab('nos');cierra(()=>document.getElementById('contacto').scrollIntoView({behavior:reduce?'auto':'smooth'}))}
+    const a=e.target.closest('[data-cir]');if(a){e.preventDefault();ponTab('nos');cierra(()=>irA('#contacto'))}
   });
   addEventListener('keydown',e=>{if(e.key==='Escape'&&caso.classList.contains('open'))cierra()});
 })();
@@ -2492,12 +2492,22 @@ function centra(t){const r=t.getBoundingClientRect(),cs=getComputedStyle(t),pt=p
   const nav=(document.querySelector('.nav')||{}).offsetHeight||64,top=r.top+scrollY+pt,h=r.height-pt-pb,libre=innerHeight-nav;
   const y=h<=libre?top-nav-(libre-h)/2:top-nav-16;scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'})}
 document.querySelectorAll('a[href^="#"]:not([href="#"]):not([href="#contacto"]):not([data-close])').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t||a.closest('.caso,dialog'))return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));centra(t)}));
+// contacto: la tarjeta cambia de alto al abrir el formulario, así que se calcula con su alto final. Se centra en la pantalla el bloque completo;
+// si no cabe, la pastilla con la tarjeta; si tampoco, solo la tarjeta
+function metaContacto(){const c=document.getElementById('fcard'),sec=document.getElementById('contacto'),y0=scrollY,top=x=>x.getBoundingClientRect().top+y0;
+  const fin=top(c)+(parseFloat(c.style.height)||c.offsetHeight),nv=nav.offsetHeight+4,H=innerHeight;
+  // centrado en la pantalla, pero nunca detrás del menú
+  for(const x of [sec.querySelector('.eb'),sec.querySelector('.ctog'),c]){const a=top(x),h=fin-a;if(h<=H-nv-12)return Math.max(0,a-Math.max(nv,(H-h)/2))}
+  return Math.max(0,top(c)-nv)}
 function irA(sel){
   const t=document.querySelector(sel);if(!t)return;
-  centra(t);
-  if(sel!=='#contacto')return;
+  if(sel!=='#contacto'){centra(t);return}
+  const va=()=>scrollTo({top:metaContacto(),behavior:reduce?'auto':'smooth'});va();
+  // al llegar se comprueba una vez: si algo de arriba cambió de alto en el camino, se corrige (salvo que la persona ya se haya movido)
+  let toco=false;const t1=()=>{toco=true},EV=['wheel','touchstart','keydown'];setTimeout(()=>EV.forEach(v=>addEventListener(v,t1,{passive:true,once:true})),50);
+  const ajusta=()=>{EV.forEach(v=>removeEventListener(v,t1));if(!toco&&Math.abs(scrollY-metaContacto())>4)va()};
   let hecho=false;const alLlegar=()=>{if(hecho)return;hecho=true;removeEventListener('scrollend',alLlegar);
-    ilumina();
+    ajusta();ilumina();
     const inp=fbox.querySelector('.fstep.on input.inp');if(inp&&matchMedia('(hover:hover)').matches)inp.focus({preventScroll:true})};
   addEventListener('scrollend',alLlegar,{once:true});setTimeout(alLlegar,1400);
 }
