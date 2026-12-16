@@ -18,7 +18,7 @@
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Jost:wght@600&display=swap">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 *{box-sizing:border-box}
@@ -371,11 +371,11 @@ section{padding:clamp(110px,18vh,200px) 0;scroll-margin-top:84px}
 .btn.luz:focus-visible::before{opacity:1!important;animation-play-state:running}
 /* logo de la barra: solo el ícono LW */
 .nav .wm{display:inline-flex;align-items:center}
-.nav .wmi{display:block;height:15px;width:auto;fill:currentColor;transition:opacity .35s var(--ease)}
-/* ícono: al pasar el cursor se llena con el mismo líquido del hero, recortado a la forma del ícono */
+.nav .wmi{display:block;height:15px;width:auto;fill:currentColor;overflow:visible}
+.nav .wmi .l{opacity:0}
+/* en computadora, al pasar el cursor el monograma se abre y se lee LeadWise (Geist Medium, del alto del monograma): es el cierre del Reel 02 al revés */
 .nav .wm{position:relative}
-.nav .wml{position:absolute;left:0;top:50%;height:15px;aspect-ratio:151.69/65.64;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .35s var(--ease);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 151.69 65.64'%3E%3Cpolygon points='41.89 65.64 23.89 65.64 0 0 18 0 41.89 65.64'/%3E%3Cpolygon points='151.69 0 127.8 65.64 107.57 65.64 93.64 27.36 79.71 65.64 59.89 65.64 36 0 54 0 69.8 43.41 84.64 2.63 85.6 0 101.68 0 102.64 2.63 117.69 43.97 133.69 0 151.69 0'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 151.69 65.64'%3E%3Cpolygon points='41.89 65.64 23.89 65.64 0 0 18 0 41.89 65.64'/%3E%3Cpolygon points='151.69 0 127.8 65.64 107.57 65.64 93.64 27.36 79.71 65.64 59.89 65.64 36 0 54 0 69.8 43.41 84.64 2.63 85.6 0 101.68 0 102.64 2.63 117.69 43.97 133.69 0 151.69 0'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-@media (hover:hover){.nav .wm:hover .wml,.nav .wm:focus-visible .wml{opacity:1}.nav .wm:hover .wmi,.nav .wm:focus-visible .wmi{opacity:0}}
+@media (hover:hover) and (pointer:fine){.nav .wm::after{content:"";position:absolute;inset:-16px -14px}}
 /* F4 · líneas de columna editoriales, detrás del contenido */
 .colm{position:absolute;inset:0;z-index:0;pointer-events:none;display:flex;justify-content:center}
 .colm div{position:relative;width:min(var(--max),100%);height:100%;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(4,1fr)}
@@ -1416,16 +1416,25 @@ footer nav a{text-decoration:none}
 .prc .prg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(40px,6vw,110px)}
 .prc .prg .phd{order:2;text-align:left;margin:0}
 .prc .prg .flu{order:1}
-.prc .prg .phd h2{margin-top:10px;font-size:clamp(40px,5vw,72px);letter-spacing:-.045em;line-height:1.02;max-width:12ch;min-height:1.05em}
+.prc .prg .phd h2{margin-top:10px;white-space:nowrap;font-size:clamp(38px,4.1vw,62px);letter-spacing:-.045em;line-height:1.02;min-height:1.05em}
 .fdesc{margin-top:clamp(18px,2.6vh,28px);max-width:30ch;min-height:3.2em;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--sub);text-wrap:pretty}
 .fdesc span,.ptit span{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(6px)}
 .ptit span{filter:blur(10px);transform:translateY(10px)}
 .fdesc.in span,.ptit.in span{animation:fdw .6s var(--out) forwards;animation-delay:calc(var(--k)*70ms + .15s)}
 @keyframes fdw{to{opacity:1;filter:none;transform:none}}
+/* brillo del título: borde claro y halo en los azules de la marca, barre de izquierda a derecha y se apaga detrás (como Colgate × TikTok Shop del portafolio) */
+@property --g{syntax:'<percentage>';inherits:false;initial-value:-20%}
+.ptit{position:relative;width:fit-content}
+.ptit .luz-t{position:absolute;inset:-46px;padding:46px;font-style:normal;pointer-events:none;color:#fff;--g:-20%;
+  -webkit-mask-image:linear-gradient(90deg,transparent calc(var(--g) - 46%),#000 calc(var(--g) - 5%),transparent calc(var(--g) + 12%));mask-image:linear-gradient(90deg,transparent calc(var(--g) - 46%),#000 calc(var(--g) - 5%),transparent calc(var(--g) + 12%));
+  filter:drop-shadow(0 0 1px #F2F7FF) drop-shadow(0 0 1.4px #DCE8F5) drop-shadow(0 0 6px #9BBBE0) drop-shadow(0 0 13px #5F8FD6) drop-shadow(0 0 26px #3D66A8)}
+.ptit.in .luz-t{animation:luzT 1.9s cubic-bezier(.45,.05,.55,.95) .3s both}
+@keyframes luzT{from{--g:-20%}to{--g:150%}}
+@media (prefers-reduced-motion:reduce){.ptit .luz-t{display:none}}
 @media (prefers-reduced-motion:reduce){.fdesc span,.ptit span{opacity:1;filter:none;transform:none}.fdesc.in span,.ptit.in span{animation:none}}
 @media (max-width:860px){
   .prc .prg{grid-template-columns:1fr;gap:28px}
-  .prc .prg .phd{order:0;text-align:center}.prc .prg .phd h2{max-width:none}
+  .prc .prg .phd{order:0;text-align:center}.prc .prg .phd h2{margin-left:auto;margin-right:auto}
   .fdesc{margin-left:auto;margin-right:auto;min-height:4.4em}
 }
 /* celular · escala tipográfica y ritmo con Apple como guía:
@@ -1545,6 +1554,14 @@ footer nav a{text-decoration:none}
   .hero::after,.hero .bgw::after{content:none}
   .hero .bgw{will-change:auto;transform:none!important}
 }
+
+/* ===== Jost en encabezados y frases destacadas (manual de marca v2). El logotipo, las cifras, los botones y los textos siguen en Geist.
+   Fuera: las piezas de clientes (.esc) y las pantallas de Instagram y Facebook (.ig3, .fb3). ===== */
+:is(h1,h2,h3):not(.hlogo,.esc *,.ig3 *,.fb3 *),.why .mf,.fstep label.q,.fin-h,.cnext b,.la .st p,.lb .ex .cap,.lb .fx b,.ld .im .ch p,.le .zt p,.lf .hpx p,.pj .ba .cp b,.hs figcaption b{font-family:Jost,Geist,system-ui,sans-serif!important;letter-spacing:-.025em!important}
+/* Jost tiene astas más altas: más aire en la máscara de los títulos que entran por líneas, y que partan desde más abajo */
+.lnr .ln{padding-top:.14em;margin-top:-.14em}
+.lnr:not(.v) .ln>span{transform:translateY(135%)}
+@media (prefers-reduced-motion:reduce){.lnr:not(.v) .ln>span{transform:none}}
 </style>
 </head>
 <body>
@@ -1561,7 +1578,7 @@ footer nav a{text-decoration:none}
 <div class="reloj" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#" class="wm" aria-label="LeadWise, inicio"><canvas class="wml" aria-hidden="true"></canvas><svg class="wmi" viewBox="0 0 151.69 65.64" aria-hidden="true"><polygon points="41.89 65.64 23.89 65.64 0 0 18 0 41.89 65.64"/><polygon points="151.69 0 127.8 65.64 107.57 65.64 93.64 27.36 79.71 65.64 59.89 65.64 36 0 54 0 69.8 43.41 84.64 2.63 85.6 0 101.68 0 102.64 2.63 117.69 43.97 133.69 0 151.69 0"/></svg></a>
+    <a href="#" class="wm" aria-label="LeadWise, inicio"><svg class="wmi" viewBox="0 0 151.69 65.64" aria-hidden="true"><path class="m" d="M0 0L18 0L38.5 56.3L41.89 65.64L41.89 65.64L23.89 65.64Z"/><path class="m" d="M36 0L54 0L69.8 43.41L84.64 2.63L85.6 0L101.68 0L102.64 2.63L117.69 43.97L133.69 0L151.69 0L127.8 65.64L107.57 65.64L93.64 27.36L79.71 65.64L59.89 65.64Z"/><path class="l" d="M68.97 66.75Q61.76 66.75 56.53 63.61Q51.31 60.46 48.49 54.64Q45.67 48.81 45.67 41.05Q45.67 33.28 48.49 27.5Q51.31 21.73 56.49 18.54Q61.66 15.35 68.69 15.35Q75.35 15.35 80.43 18.44Q85.52 21.54 88.34 27.37Q91.16 33.19 91.16 41.42V43.91H55.84Q56.21 51.13 59.68 54.73Q63.14 58.34 69.06 58.34Q73.41 58.34 76.27 56.3Q79.14 54.27 80.25 50.85L90.42 51.5Q88.48 58.34 82.79 62.54Q77.1 66.75 68.97 66.75ZM55.84 36.52H80.8Q80.34 29.95 77.06 26.81Q73.78 23.67 68.69 23.67Q63.42 23.67 60.05 26.95Q56.67 30.23 55.84 36.52Z"/><path class="l" d="M111.59 66.75Q103.91 66.75 99.34 63.24Q94.76 59.72 94.76 53.34Q94.76 46.96 98.6 43.41Q102.44 39.85 110.48 38.27L127.4 35.04Q127.4 29.31 124.72 26.49Q122.03 23.67 116.77 23.67Q112.05 23.67 109.37 25.75Q106.69 27.83 105.67 31.9L95.59 31.25Q96.98 23.85 102.48 19.6Q107.98 15.35 116.77 15.35Q126.75 15.35 131.97 20.66Q137.2 25.98 137.2 35.59V54.73Q137.2 56.49 137.8 57.18Q138.4 57.87 139.79 57.87H141.54V65.64Q141.08 65.73 140.06 65.82Q139.05 65.92 137.94 65.92Q134.79 65.92 132.53 64.9Q130.26 63.88 129.15 61.53Q128.04 59.17 128.04 55.19L129.06 55.66Q128.32 58.89 125.87 61.39Q123.42 63.88 119.68 65.32Q115.93 66.75 111.59 66.75ZM113.16 58.98Q117.6 58.98 120.74 57.27Q123.88 55.56 125.64 52.51Q127.4 49.46 127.4 45.58V42.43L112.97 45.21Q108.54 46.04 106.73 47.84Q104.93 49.65 104.93 52.42Q104.93 55.56 107.1 57.27Q109.28 58.98 113.16 58.98Z"/><path class="l" d="M163.36 66.75Q157.07 66.75 152.4 63.61Q147.74 60.46 145.29 54.68Q142.84 48.91 142.84 41.05Q142.84 33.19 145.33 27.41Q147.83 21.63 152.45 18.49Q157.07 15.35 163.36 15.35Q168.45 15.35 172.42 17.47Q176.4 19.6 178.43 23.39V0H188.23V65.64H179.08L178.8 58.24Q176.77 62.22 172.65 64.48Q168.54 66.75 163.36 66.75ZM165.95 58.24Q169.92 58.24 172.7 56.21Q175.47 54.18 176.95 50.29Q178.43 46.41 178.43 41.05Q178.43 35.5 176.95 31.66Q175.47 27.83 172.7 25.84Q169.92 23.85 165.95 23.85Q160.03 23.85 156.52 28.43Q153.01 33 153.01 41.05Q153.01 49 156.52 53.62Q160.03 58.24 165.95 58.24Z"/><path class="l" d="M283.27 65.64V16.46H293.07V65.64ZM283.08 9.34V-0.46H293.25V9.34Z"/><path class="l" d="M321.73 66.75Q314.61 66.75 309.85 64.62Q305.09 62.5 302.59 58.75Q300.09 55.01 299.73 50.11L309.8 49.65Q310.54 53.71 313.22 56.12Q315.9 58.52 321.73 58.52Q326.35 58.52 328.8 57.04Q331.25 55.56 331.25 52.33Q331.25 50.48 330.42 49.28Q329.59 48.07 327.18 47.2Q324.78 46.32 320.06 45.49Q312.85 44.1 308.83 42.2Q304.81 40.31 303.15 37.49Q301.48 34.67 301.48 30.6Q301.48 23.85 306.57 19.6Q311.65 15.35 321.27 15.35Q328.02 15.35 332.36 17.61Q336.71 19.88 338.92 23.57Q341.14 27.27 341.61 31.53L331.53 32.08Q331.44 29.77 330.28 27.83Q329.12 25.89 326.91 24.73Q324.69 23.57 321.08 23.57Q316.27 23.57 313.96 25.42Q311.65 27.27 311.65 30.23Q311.65 32.45 312.58 33.84Q313.5 35.22 315.81 36.1Q318.12 36.98 322.01 37.63Q329.49 38.83 333.75 40.72Q338 42.62 339.71 45.44Q341.42 48.26 341.42 52.23Q341.42 59.17 336.01 62.96Q330.6 66.75 321.73 66.75Z"/><path class="l" d="M368.51 66.75Q361.3 66.75 356.07 63.61Q350.85 60.46 348.03 54.64Q345.21 48.81 345.21 41.05Q345.21 33.28 348.03 27.5Q350.85 21.73 356.03 18.54Q361.2 15.35 368.23 15.35Q374.89 15.35 379.97 18.44Q385.06 21.54 387.88 27.37Q390.7 33.19 390.7 41.42V43.91H355.38Q355.75 51.13 359.22 54.73Q362.68 58.34 368.6 58.34Q372.95 58.34 375.81 56.3Q378.68 54.27 379.79 50.85L389.96 51.5Q388.02 58.34 382.33 62.54Q376.64 66.75 368.51 66.75ZM355.38 36.52H380.34Q379.88 29.95 376.6 26.81Q373.32 23.67 368.23 23.67Q362.96 23.67 359.59 26.95Q356.21 30.23 355.38 36.52Z"/></svg></a>
     <nav class="links">
       <a href="#proyectos" data-sec="proyectos">Proyectos</a>
       <a href="#proceso" data-sec="proceso">Cómo trabajamos</a>
@@ -1648,7 +1665,7 @@ footer nav a{text-decoration:none}
   <!-- PROCESO: carrusel de widgets, como "The short version" del portafolio -->
   <section id="proceso" class="prc">
     <div class="wrap prg">
-    <div class="phd"><span class="kick">Cómo trabajamos</span><h2 class="ptit" id="ptit" aria-live="polite">Diagnóstico</h2><p class="fdesc" id="fdesc" aria-live="polite"></p></div>
+    <div class="phd"><span class="kick">Cómo trabajamos</span><h2 class="ptit" id="ptit" aria-live="polite">1 Diagnóstico</h2><p class="fdesc" id="fdesc" aria-live="polite"></p></div>
     <div class="flu" id="flu">
       <div class="flu-st" aria-hidden="true"></div>
       <div class="flu-ctl">
@@ -1930,7 +1947,8 @@ const mqMovil=matchMedia('(max-width:860px)');
   const DESC=['Revisamos tu perfil y a tu competencia para saber desde dónde empezamos.','Armamos el calendario del mes: qué decir, a quién y cuándo.','Diseñamos, escribimos y editamos cada pieza, cuidada al detalle.','Medimos qué funcionó y ajustamos el siguiente mes.'];
   const fd=document.getElementById('fdesc');
   const pal=(el,txt,d0)=>{el.innerHTML=txt.split(' ').map((w,k)=>`<span style="--k:${k+d0}">${w}</span>`).join(' ');el.classList.remove('in');void el.offsetWidth;el.classList.add('in')};
-  const desc=i=>{pal(tt,NOM[i],0);pal(fd,DESC[i],NOM[i].split(' ').length+1)};
+  // el título entra numerado y lo recorre un brillo azul (una copia del texto que solo se ve por donde pasa el barrido)
+  const desc=i=>{const n=(i+1)+' '+NOM[i];pal(tt,n,0);const b=document.createElement('i');b.className='luz-t';b.setAttribute('aria-hidden','true');b.textContent=n;tt.appendChild(b);pal(fd,DESC[i],n.split(' ').length)};
   st.innerHTML=ESC_HTML;const e=st.firstElementChild,ED=mkED(e),tv=[-1,-1,-1,-1];
   const ponT=(i,t)=>{t=+t.toFixed(3);if(tv[i]===t)return;tv[i]=t;if(i===2)ED(t);else e.style.setProperty('--t'+i,t)};
   const enc=()=>{const W=st.clientWidth,H=st.clientHeight;if(!W||!H)return;const S=Math.min(H*.95/686,W/(W<500?460:520));   // en celular el editor (448 de ancho) es lo único que limita
@@ -2063,37 +2081,27 @@ void main(){vec2 uv=gl_FragCoord.xy/uR,p=vec2(uv.x*uR.x/uR.y,uv.y)*1.5*.55;
   new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!raf)raf=requestAnimationFrame(loop)});
 })();
-// ── ícono del menú: el líquido del hero dentro del ícono al pasar el cursor (solo se dibuja mientras hay hover) ──
-(()=>{const a=document.querySelector('.nav .wm'),cv=a&&a.querySelector('.wml');if(!cv||!matchMedia('(hover:hover)').matches)return;
-  const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});if(!gl)return;
-  const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return x};
-  const pr=gl.createProgram();
-  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
-  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 uR;uniform float uA;uniform vec3 uA0,uA1,uA2,uB0,uB1,uB2;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<3;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
-vec2 cir(float a,float r){return vec2(cos(a),sin(a))*r;}
-vec3 pal(float f,vec3 c0,vec3 c1,vec3 c2){vec3 c=mix(c0,c1,smoothstep(.1,.7,f));return mix(c,c2,smoothstep(.55,1.,f)*.85);}
-void main(){vec2 uv=gl_FragCoord.xy/uR,p=vec2(uv.x*uR.x/uR.y,uv.y)*1.25;
-  vec2 q=vec2(fbm(p+cir(uA,.9)),fbm(p+vec2(5.2,1.3)-cir(uA+1.7,.8)));
-  vec2 r=vec2(fbm(p+1.4*q+vec2(1.7,9.2)+cir(uA*2.+.4,.55)),fbm(p+1.4*q+vec2(8.3,2.8)-cir(uA*2.+2.3,.5)));
-  float f=smoothstep(.15,.85,fbm(p+1.6*r));
-  float m=smoothstep(-.45,.45,sin(uA-dot(uv-.5,normalize(vec2(1.,.6)))*2.6+(r.x-.5)*2.));
-  gl_FragColor=vec4(mix(pal(f,uA0,uA1,uA2),pal(f,uB0,uB1,uB2),m),1.);}`));
-  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
-  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
-  const U={};['uR','uA','uA0','uA1','uA2','uB0','uB1','uB2'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
-  const c3=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255);
-  // sobre el menú negro van los tonos claros de la marca: cielo y un marino aclarado
-  [['#4C70A8','#9BBBE0','#E6EEF8'],['#2A4778','#6F93C8','#DCE8F5']].forEach((P,k)=>P.forEach((x,i)=>gl.uniform3fv(U[(k?'uB':'uA')+i],c3(x))));
-  const LOOP=9,t0=performance.now();let raf=0,on=false;
-  const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}gl.uniform2f(U.uR,cv.width,cv.height)};
-  const draw=()=>{const t=((performance.now()-t0)/1000)%LOOP;gl.uniform1f(U.uA,t/LOOP*6.2831853);gl.drawArrays(gl.TRIANGLES,0,3)};
-  const loop=()=>{raf=0;draw();if(on&&!reduce)raf=requestAnimationFrame(loop)};
-  const ini=()=>{on=true;size();if(!raf)raf=requestAnimationFrame(loop)},fin=()=>{on=false};
-  a.addEventListener('pointerenter',ini);a.addEventListener('pointerleave',fin);a.addEventListener('focus',ini);a.addEventListener('blur',fin);
+// ── logo del menú: el monograma se abre en "LeadWise" (solo con mouse). La barra inclinada se vuelve la L, la W se recorre y las demás
+//    letras aparecen en el hueco que deja; al salir se cierra y las dos piezas se pegan con el mismo golpe magnético del reel ──
+(()=>{const a=document.querySelector('.nav .wm'),sv=a.querySelector('.wmi'),[pL,pW]=sv.querySelectorAll('.m'),lt=[...sv.querySelectorAll('.l')];
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const L0=[[0, 0], [18, 0], [38.5, 56.3], [41.89, 65.64], [41.89, 65.64], [23.89, 65.64]],L1=[[0.0, 0.0], [9.98, 0.0], [9.98, 56.49], [41.97, 56.49], [41.97, 65.64], [0.0, 65.64]],
+    W0=[[36, 0], [54, 0], [69.8, 43.41], [84.64, 2.63], [85.6, 0], [101.68, 0], [102.64, 2.63], [117.69, 43.97], [133.69, 0], [151.69, 0], [127.8, 65.64], [107.57, 65.64], [93.64, 27.36], [79.71, 65.64], [59.89, 65.64]],
+    W1=[[194.52, 0.0], [205.15, 0.0], [217.91, 51.86], [230.66, 0.0], [230.66, 0.0], [240.83, 0.0], [240.83, 0.0], [253.59, 51.86], [266.26, 0.0], [277.07, 0.0], [259.6, 65.64], [247.95, 65.64], [235.75, 17.75], [223.55, 65.64], [211.9, 65.64]],
+    IZQ=[45.7, 94.8, 142.8],ANCHO=390.7;   // dónde empieza cada letra del hueco · ancho de la palabra
+  const mix=(A,B,k,dx)=>'M'+A.map((p,i)=>(p[0]+(B[i][0]-p[0])*k+dx).toFixed(2)+' '+(p[1]+(B[i][1]-p[1])*k).toFixed(2)).join('L')+'Z';
+  const c1=x=>Math.min(1,Math.max(0,x)),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  let k=0,de=0,meta=0,t0=0,raf=0;
+  const pinta=gol=>{const w=W0[14][0]+(W1[14][0]-W0[14][0])*k,wi=W0[0][0]+(W1[0][0]-W0[0][0])*k;
+    pL.setAttribute('d',mix(L0,L1,k,0));pW.setAttribute('d',mix(W0,W1,k,gol));
+    lt.forEach((p,i)=>{const v=i<3?c1((wi-IZQ[i]-39)/11):c1((k-.74-(i-3)*.07)/.12);p.style.opacity=v.toFixed(3);p.style.transform=`translateX(${((v-1)*9).toFixed(2)}px)`});
+    sv.setAttribute('viewBox',`0 0 ${(151.69+(ANCHO-151.69)*k).toFixed(2)} 65.64`)};
+  const paso=now=>{raf=0;const abre=meta===1,D=abre?620:460,u=c1((now-t0)/D);k=de+(meta-de)*(abre?1-Math.pow(1-u,3.4):io(u));
+    const h=(now-t0-D)/1000,gol=!abre&&h>0&&de>.3?-5*Math.exp(-14*h)*Math.sin(46*h):0;pinta(gol);
+    if(u<1||(!abre&&h<.34))raf=requestAnimationFrame(paso);else{k=meta;pinta(0)}};
+  const ve=m=>{if(m===meta)return;meta=m;if(reduce){k=m;pinta(0);return}de=k;t0=performance.now();if(!raf)raf=requestAnimationFrame(paso)};
+  a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')ve(1)});a.addEventListener('pointerleave',()=>{if(!a.matches(':focus-visible'))ve(0)});
+  a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))ve(1)});a.addEventListener('blur',()=>ve(0));
 })();
 // ── nav: fondo, parallax del hero y sección activa ──
 const nav=document.getElementById('nav'),bgw=document.getElementById('bgw');
