@@ -14,7 +14,7 @@
 <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Jost:wght@600&display=swap">
-<link rel="preload" as="image" href="../assets/tel/telefono-34.webp"><link rel="preload" as="image" href="../assets/planes/camara.webp">
+<link rel="preload" as="image" href="../assets/planes/estudio-fondo.webp"><link rel="preload" as="image" href="../assets/planes/estudio-frente.webp">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#000;--card:#0e0f11;--txt:#fff;--sub:rgba(255,255,255,.66);--dim:rgba(255,255,255,.42);--line:rgba(255,255,255,.1);
@@ -27,10 +27,23 @@ a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
 .kick{font:400 12px 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .kick b{color:var(--cielo);font-weight:400}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;background:#fff;color:#000;font:600 16px Geist,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease),background .3s}
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;background:#fff;color:#000;font:600 16px Geist,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease),background .3s}
 .btn:active{transform:scale(.97)}
 .btn.ghost{background:transparent;color:var(--txt);border:1px solid rgba(255,255,255,.28)}
 @media (hover:hover){.btn:hover{background:var(--hielo)}.btn.ghost:hover{background:rgba(255,255,255,.08)}}
+/* halo: una luz azul clara recorre el contorno (igual que "Trabaja con nosotros" en la página de inicio) */
+@property --hr{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes gira{to{--hr:360deg}}
+.btn.luz{border:0;background:transparent}
+.btn.luz::before,.fbox::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .4s var(--ease);
+  background:conic-gradient(from var(--hr),transparent 0 46%,#2A4778 64%,#9BBBE0 84%,#DCE8F5 91%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gira 2.4s linear infinite paused}
+@media (hover:hover){.btn.luz:hover{background:transparent}.btn.luz:hover::before{opacity:1;animation-play-state:running}}
+.btn.luz:focus-visible::before{opacity:1;animation-play-state:running}
+/* formulario: al entrar a escribir, el halo gira alrededor de la caja */
+.fbox::after{inset:-1px;padding:2px;z-index:3}
+.fbox:focus-within::after{opacity:1;animation-play-state:running}
+.fbox:focus-within{border-color:transparent}
 .btn:focus-visible,.inp:focus-visible,summary:focus-visible{outline:2px solid var(--cielo);outline-offset:3px}
 .nav{position:fixed;inset:0 0 auto;z-index:30;background:linear-gradient(#000 30%,rgba(0,0,0,0))}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
@@ -47,16 +60,16 @@ a{color:inherit}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--out),transform .9s var(--out)}
 .rv.in{opacity:1;transform:none}
 /* proceso: línea con 4 paradas que se enciende al llegar */
-.ruta{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.ruta{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:56px}
 .ruta::before{content:"";position:absolute;left:0;right:0;top:21px;height:1px;background:var(--line)}
 .ruta::after{content:"";position:absolute;left:0;top:21px;height:1px;width:100%;background:linear-gradient(90deg,var(--marino),var(--cielo));transform:scaleX(0);transform-origin:left;transition:transform 1.8s var(--out) .2s}
 .ruta.in::after{transform:none}
 .ruta div{position:relative;z-index:1}
 .ruta i{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#000;border:1px solid rgba(255,255,255,.2);font:500 15px 'Geist Mono',monospace;font-style:normal;color:var(--sub);transition:border-color .6s,color .6s,box-shadow .6s}
 .ruta.in i{border-color:var(--cielo);color:#fff;box-shadow:0 0 0 4px #000,0 0 22px rgba(155,187,224,.45)}
-.ruta div:nth-child(2) i{transition-delay:.45s}.ruta div:nth-child(3) i{transition-delay:.9s}.ruta div:nth-child(4) i{transition-delay:1.35s}
+.ruta div:nth-child(2) i{transition-delay:.35s}.ruta div:nth-child(3) i{transition-delay:.7s}.ruta div:nth-child(4) i{transition-delay:1.05s}.ruta div:nth-child(5) i{transition-delay:1.4s}
 .ruta b{display:block;margin-top:22px;font:600 22px Jost,Geist,sans-serif;letter-spacing:-.02em}
-.ruta p{margin:8px 0 0;color:var(--sub);font-size:15px;max-width:26ch}
+.ruta p{margin:8px 0 0;color:var(--sub);font-size:15px;max-width:24ch}
 /* cierre: formulario y, debajo, las preguntas */
 .cierre{padding:clamp(110px,16vh,180px) 0 0;text-align:center}
 .cierre .fbox,.cierre .priv{max-width:640px;margin-left:auto;margin-right:auto;text-align:left}
@@ -73,7 +86,7 @@ a{color:inherit}
 .faq p{margin:0 0 20px;color:var(--sub);max-width:52ch}
 .otro{margin-top:26px;color:var(--sub);font-size:15px}
 #empezar{scroll-margin-top:40px}
-.fbox{position:relative;background:linear-gradient(160deg,rgba(42,71,120,.28),rgba(14,15,17,.9) 45%);border:1px solid rgba(155,187,224,.22);border-radius:28px;padding:clamp(24px,4vw,44px);box-shadow:0 40px 120px -40px rgba(42,71,120,.6)}
+.fbox{position:relative;transition:border-color .4s;background:linear-gradient(160deg,rgba(42,71,120,.28),rgba(14,15,17,.9) 45%);border:1px solid rgba(155,187,224,.22);border-radius:28px;padding:clamp(24px,4vw,44px);box-shadow:0 40px 120px -40px rgba(42,71,120,.6)}
 .fhead{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
 .fhead span+span{font:400 12px 'Geist Mono',monospace;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
 .prog{height:4px;border-radius:4px;background:var(--line);margin:18px 0 34px;overflow:hidden}
@@ -98,6 +111,7 @@ a{color:inherit}
 footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:var(--sub);text-decoration:none}
+@media (max-width:1060px){.ruta{grid-template-columns:repeat(3,1fr);row-gap:40px}.ruta::before,.ruta::after{display:none}}
 @media (max-width:900px){.ruta{grid-template-columns:1fr 1fr;row-gap:40px}.ruta::before,.ruta::after{display:none}}
 @media (max-width:560px){.ruta{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
@@ -137,7 +151,19 @@ footer a{color:var(--sub);text-decoration:none}
 .escena .lente{width:19cqw;right:2cqw;bottom:3cqw;--z:.9;--d:.95s;--i:2;transform:rotate(7deg)}
 .escena .flash{width:15cqw;right:3cqw;top:3cqw;z-index:3;--z:.45;--d:1.1s;--i:3;transform:rotate(14deg)}
 .escena .flash img{filter:blur(.6px) brightness(.85) drop-shadow(0 3cqw 3cqw rgba(0,0,0,.7))}
-.escena.pro{--tx:57%}
+/* Pro · foto de estudio: fondo (pared, piso, celular y cámara), publicaciones, pantalla y, encima, el recorte del celular y la cámara */
+.escena.estudio{aspect-ratio:1;border-radius:clamp(18px,2.4vw,30px);overflow:hidden;background:#2b2b2d;box-shadow:0 50px 120px -50px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.06)}
+.estudio .fondo,.estudio .frente{position:absolute;inset:0;width:100%;height:100%}
+.estudio .frente{z-index:6;pointer-events:none}
+.estudio .pant{position:absolute;z-index:5;left:37.6%;top:25.4%;width:24.7%;height:52.8%;overflow:hidden;border-radius:2.4cqw;background:#000}
+.estudio .pant .ts{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden;background:#000}
+.estudio .pant::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.10),rgba(255,255,255,0) 38%)}
+.estudio .po{left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1cqw);margin:calc(var(--w)*-.625cqw) 0 0 calc(var(--w)*-.5cqw);z-index:2;
+  transform:rotate(calc(var(--r)*1deg));filter:brightness(calc(.72 + var(--z)*.28))}
+.estudio .po i{border-radius:1.2cqw;box-shadow:1.6cqw 2.4cqw 3cqw -.6cqw rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05)}
+.estudio:not(.in) .po{transform:translate(calc((46 - var(--x))*1cqw),calc((52 - var(--y))*1cqw)) rotate(0) scale(.6);opacity:0}
+.estudio .frente,.estudio .pant{transition:opacity .8s var(--ease)}
+.estudio:not(.in) .pant .ts{opacity:0}
 .lejos .escena *{animation-play-state:paused!important}
 @media (max-width:900px){.hero{min-height:0;padding-top:92px}.hero .wrap{grid-template-columns:1fr}.escena{margin:10px auto 0;width:min(100%,520px)}}
 @media (max-width:560px){.hero .acc{flex-direction:column}.hero .acc .btn{width:100%}}
@@ -222,9 +248,9 @@ footer a{color:var(--sub);text-decoration:none}
     <div class="rv"><span class="kick">Plan <b>Pro</b></span>
       <h1 class="big" style="margin-top:18px;font-size:clamp(44px,5.4vw,84px)">Llevamos la cámara<br><em>a tu negocio.</em></h1>
       <p class="lede">Cada mes hacemos una sesión de foto y video en tu negocio y, con ese material, planeamos, diseñamos, escribimos y programamos tus publicaciones y tus reels. Tú solo apruebas.</p>
-      <div class="acc"><a class="btn" href="#empezar" data-ev="cta_portada">Empezar con Pro</a><a class="btn ghost" href="https://calendar.app.google/FDhWF7tZoBWmqqYs9" target="_blank" rel="noopener" data-ev="agenda_portada">Agendar llamada</a></div></div>
-    <div class="escena pro" id="escena" role="img" aria-label="Publicaciones y el perfil de Instagram de SYL Drinks en un celular, con una cámara profesional, un lente y un flash"><div class="po" style="--i:0;--x:-215;--y:-175;--w:150;--r:-16;--z:0.55"><i><img src="../assets/proyectos/syl/01.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:1;--x:-255;--y:35;--w:178;--r:-9;--z:0.9"><i><img src="../assets/proyectos/syl/04.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:2;--x:-170;--y:225;--w:140;--r:-4;--z:0.45"><i><img src="../assets/proyectos/syl/09.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:3;--x:-70;--y:-280;--w:122;--r:-6;--z:0.3"><i><img src="../assets/proyectos/syl/06.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:4;--x:170;--y:-250;--w:148;--r:11;--z:0.6"><i><img src="../assets/proyectos/syl/02.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:5;--x:255;--y:-40;--w:176;--r:15;--z:0.95"><i><img src="../assets/proyectos/syl/11.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:6;--x:215;--y:190;--w:156;--r:8;--z:0.7"><i><img src="../assets/proyectos/syl/07.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:7;--x:75;--y:290;--w:124;--r:3;--z:0.35"><i><img src="../assets/proyectos/syl/10.jpg" alt="" decoding="async"></i></div>
-        <div class="t34"><span><div class="tsm"><div class="ts"></div></div><img class="cel" src="../assets/tel/telefono-34.webp" alt=""></span></div><div class="obj flash"><span><img src="../assets/planes/flash.webp" alt="" decoding="async"></span></div><div class="obj camara"><span><img src="../assets/planes/camara.webp" alt="" decoding="async"></span></div><div class="obj lente"><span><img src="../assets/planes/lente.webp" alt="" decoding="async"></span></div></div>
+      <div class="acc"><a class="btn" href="#empezar" data-ev="cta_portada">Empezar con Pro</a><a class="btn ghost luz" href="https://calendar.app.google/FDhWF7tZoBWmqqYs9" target="_blank" rel="noopener" data-ev="agenda_portada">Agendar llamada</a></div></div>
+    <div class="escena estudio" id="escena" role="img" aria-label="Foto de estudio: un celular recargado en la pared con el perfil de Instagram de SYL Drinks, una cámara profesional enfrente y publicaciones detrás"><img class="fondo" src="../assets/planes/estudio-fondo.webp" alt="" decoding="async"><div class="po" style="--i:0;--x:41;--y:15;--w:15;--r:5;--z:0.5"><i><img src="../assets/proyectos/syl/01.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:1;--x:27;--y:22;--w:17;--r:-9;--z:0.65"><i><img src="../assets/proyectos/syl/04.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:2;--x:14;--y:37;--w:18;--r:-17;--z:0.6"><i><img src="../assets/proyectos/syl/09.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:3;--x:29;--y:44;--w:21;--r:-6;--z:0.95"><i><img src="../assets/proyectos/syl/06.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:4;--x:13;--y:61;--w:18;--r:-13;--z:0.7"><i><img src="../assets/proyectos/syl/02.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:5;--x:28;--y:68;--w:19;--r:-3;--z:0.85"><i><img src="../assets/proyectos/syl/11.jpg" alt="" decoding="async"></i></div>
+        <div class="pant"><div class="ts"></div></div><img class="frente" src="../assets/planes/estudio-frente.webp" alt="" decoding="async"></div>
   </div></section>
 
   <section class="sec"><div class="wrap">
@@ -244,7 +270,7 @@ footer a{color:var(--sub);text-decoration:none}
     <div class="reels rv"><div class="reel"><div class="rb"><i></i></div><img src="../assets/proyectos/syl/08.jpg" alt="" loading="lazy" decoding="async"><span class="rp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Reel</span></div><div class="reel"><div class="rb"><i></i></div><img src="../assets/proyectos/syl/03.jpg" alt="" loading="lazy" decoding="async"><span class="rp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Reel</span></div><div class="reel"><div class="rb"><i></i></div><img src="../assets/proyectos/syl/12.jpg" alt="" loading="lazy" decoding="async"><span class="rp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Reel</span></div></div><p class="nota">Ejemplo con fotos de producto reales de SYL Drinks</p>
   </div></section>
 
-  <section class="sec"><div class="wrap"><span class="kick">Cada mes</span><h2 class="h2 rv">El mismo proceso, mes con mes.</h2><div class="ruta"><div><i>1</i><b>Plan del mes</b><p>Armamos el calendario y lo que vamos a grabar: qué decir, a quién y cuándo.</p></div><div><i>2</i><b>Sesión y producción</b><p>Vamos a tu negocio a hacer foto y video, y con eso diseñamos, escribimos y editamos cada pieza.</p></div><div><i>3</i><b>Tu aprobación</b><p>Te mostramos todo antes de publicarlo y, con tu visto bueno, lo programamos.</p></div><div><i>4</i><b>Revisión</b><p>Medimos qué funcionó y ajustamos el siguiente mes.</p></div></div></div></section>
+  <section class="sec"><div class="wrap"><span class="kick">Cada mes</span><h2 class="h2 rv">El mismo proceso, mes con mes.</h2><div class="ruta"><div><i>1</i><b>Plan del mes</b><p>Armamos el calendario y lo que vamos a grabar: qué decir, a quién y cuándo.</p></div><div><i>2</i><b>Sesión y producción</b><p>Vamos a tu negocio a hacer foto y video, y con eso diseñamos, escribimos y editamos cada pieza.</p></div><div><i>3</i><b>Tu aprobación</b><p>Te mostramos todo antes de publicarlo y lo ajustamos con tus comentarios.</p></div><div><i>4</i><b>Publicación</b><p>Programamos cada pieza y sale el día y a la hora planeados.</p></div><div><i>5</i><b>Revisión</b><p>Medimos qué funcionó y ajustamos el siguiente mes.</p></div></div></div></section>
   <section class="cierre" id="empezar"><div class="wrap">
     <span class="kick rv">Empezar · Plan Pro</span><h2 class="h2 rv" style="margin-bottom:34px">Hablemos de tu negocio.</h2>
       <form class="fbox rv" id="f" novalidate>
@@ -296,12 +322,13 @@ function m3d(w,h,q){const s=[[0,0],[w,0],[w,h],[0,h]],A=[],B=[];
     for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[B[c],B[p]]=[B[p],B[c]];
       for(let r=0;r<8;r++){if(r===c)continue;const f=A[r][c]/A[c][c];for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];B[r]-=f*B[c]}}
     const [a,b,c,d,e,f,g,h2]=B.map((v,i)=>v/A[i][i]);return `matrix3d(${[a,d,0,g,b,e,0,h2,0,0,1,0,c,f,0,1].map(n=>+n.toFixed(8)).join(',')})`}
-(()=>{const esc=document.getElementById('escena'),t=esc.querySelector('.t34'),ts=t.querySelector('.ts'),ESQ=[[17.4,89.7],[367.6,11.3],[367.6,1075.7],[17.4,1077.5]];
+(()=>{const esc=document.getElementById('escena'),t=esc.querySelector('.t34')||esc.querySelector('.pant'),ts=t.querySelector('.ts'),ESQ=[[17.4,89.7],[367.6,11.3],[367.6,1075.7],[17.4,1077.5]],plano=!esc.querySelector('.t34');
   ts.innerHTML=igUI({"u": "syl_mx_", "n": "SYL Drinks", "cat": "Producto/servicio", "av": "../assets/proyectos/syl/avatar.jpg", "bio": "Bebidas que le dan un toque especial a tu día 🍹<br>Pide la tuya por mensaje.", "hl": ["Menú", "Sangrías", "Sueros", "Eventos"], "hc": [0, 2, 4, 3], "grid": ["../assets/proyectos/syl/01.jpg", "../assets/proyectos/syl/02.jpg", "../assets/proyectos/syl/03.jpg", "../assets/proyectos/syl/04.jpg", "../assets/proyectos/syl/05.jpg", "../assets/proyectos/syl/06.jpg", "../assets/proyectos/syl/07.jpg", "../assets/proyectos/syl/08.jpg", "../assets/proyectos/syl/09.jpg", "../assets/proyectos/syl/10.jpg", "../assets/proyectos/syl/11.jpg", "../assets/proyectos/syl/12.jpg"]});
-  const ajusta=()=>{const k=t.offsetWidth/423;ts.style.transform=m3d(390,844,ESQ.map(([x,y])=>[x*k,y*k]))};
+  // estudio: la pantalla está de frente, basta escalar; 3/4: se proyecta a las cuatro esquinas
+  const ajusta=plano?()=>{ts.style.transform=`scale(${t.offsetWidth/390},${t.offsetHeight/844})`}:()=>{const k=t.offsetWidth/423;ts.style.transform=m3d(390,844,ESQ.map(([x,y])=>[x*k,y*k]))};
   new ResizeObserver(ajusta).observe(t);ajusta();
   let abierta=false;const abre=()=>{if(abierta)return;abierta=true;requestAnimationFrame(()=>requestAnimationFrame(()=>esc.classList.add('in')))};
-  const cel=t.querySelector('img.cel');if(cel.complete)abre();else{cel.addEventListener('load',abre);setTimeout(abre,1200)}
+  const cel=esc.querySelector('img.cel,img.frente');if(cel.complete)abre();else{cel.addEventListener('load',abre);setTimeout(abre,1200)}
   const hero=esc.closest('.hero');new IntersectionObserver(([x])=>hero.classList.toggle('lejos',!x.isIntersecting)).observe(hero);
   if(RM||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   let raf=0,px=0,py=0;hero.addEventListener('pointermove',ev=>{px=ev.clientX/innerWidth*2-1;py=ev.clientY/innerHeight*2-1;

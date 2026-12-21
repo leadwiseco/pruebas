@@ -1593,6 +1593,20 @@ footer nav a{text-decoration:none}
 }
 @media (hover:none){.phalo{display:none}}
 @media (prefers-reduced-motion:reduce){.phalo::before{animation:none}}
+/* acabado neumórfico (2026-12-21): la tarjeta sale del fondo con luz arriba a la izquierda y sombra abajo a la derecha.
+   Colores por plan: Estándar en blanco, negro y grises; Pro en blanco, grises y azules */
+.pln{background:linear-gradient(180deg,#000 0,#0b0b0c 22%,#0b0b0c 80%,#000 100%)}
+.pcd{position:relative;background:linear-gradient(145deg,#141416,#0a0a0b);border:0;
+  box-shadow:-12px -12px 28px rgba(255,255,255,.035),16px 18px 38px rgba(0,0,0,.85),inset 1px 1px 0 rgba(255,255,255,.07),inset -1px -1px 0 rgba(0,0,0,.55)}
+.pcd ul{border-top:0;position:relative}
+.pcd ul::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.06))}
+.pcd.pro{background:linear-gradient(145deg,#141a24,#0a0b0e)}
+.pcd.pro ul::before{background:linear-gradient(90deg,#9BBBE0,rgba(42,71,120,.25))}
+.pcd.est li svg{stroke:#BDBDC2}
+.pcd.est .ptg{color:#8E8E93}
+.pcd.est .phalo::before{background:conic-gradient(from var(--r),transparent 0 46%,#3A3A3C 62%,#8E8E93 78%,#E5E5EA 88%,#fff 92%,transparent 100%)}
+.pcd.est .phalo.g{opacity:0}.pcd.est:hover .phalo.g{opacity:.45}
+@media (hover:hover){.pcd.est .btn.ghost:hover{background:#fff;color:#000;border-color:#fff}}
 @media (max-width:734px){.pgr{grid-template-columns:1fr;gap:14px}.pcd{border-radius:22px}.pcd .btn{align-self:stretch;justify-content:center}}
 /* ===== Jost en encabezados y frases destacadas (manual de marca v2). El logotipo, las cifras, los botones y los textos siguen en Geist.
    Fuera: las piezas de clientes (.esc) y las pantallas de Instagram y Facebook (.ig3, .fb3). ===== */
@@ -1726,12 +1740,12 @@ footer nav a{text-decoration:none}
     <div class="wrap">
       <div class="phd"><span class="kick">Planes</span><h2>Elige cómo empezamos.</h2><p>Los dos incluyen el mismo proceso de cada mes. Lo que cambia es de dónde salen las fotos.</p></div>
       <div class="pgr">
-        <article class="pcd lgl"><i class="phalo g" aria-hidden="true"></i><i class="phalo" aria-hidden="true"></i>
+        <article class="pcd est"><i class="phalo g" aria-hidden="true"></i><i class="phalo" aria-hidden="true"></i>
           <h3>Estándar</h3><p class="ptg">Tus redes al día con las fotos que ya tienes.</p>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>12 publicaciones al mes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Diseño, texto y programación: lo hacemos nosotros</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Con las fotos que ya tienes o nos mandas</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Tú solo apruebas</span></li></ul>
           <a href="estandar/" class="btn ghost" data-plan="Estándar">Quiero Estándar</a>
         </article>
-        <article class="pcd pro lgl"><i class="phalo g" aria-hidden="true"></i><i class="phalo" aria-hidden="true"></i>
+        <article class="pcd pro"><i class="phalo g" aria-hidden="true"></i><i class="phalo" aria-hidden="true"></i>
           <h3>Pro</h3><p class="ptg">Contenido nuevo, hecho en tu negocio.</p>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Todo lo de Estándar</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Una sesión de foto y video al mes en tu negocio</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>4 horas con fotógrafo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Reels con material de tu propio negocio</span></li></ul>
           <a href="pro/" class="btn" data-plan="Pro">Quiero Pro</a>
