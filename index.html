@@ -1424,6 +1424,8 @@ footer nav a{text-decoration:none}
 @keyframes fdw{to{opacity:1;filter:none;transform:none}}
 /* brillo del título: borde claro y halo en los azules de la marca, barre de izquierda a derecha y se apaga detrás (como Colgate × TikTok Shop del portafolio) */
 .ptit{position:relative;width:fit-content}
+/* la capa del brillo viaja más allá del título: se recorta para que la página no crezca de lado (en celular la hacía alejarse) */
+.prc{overflow-x:clip}
 /* el barrido son dos capas que se mueven en sentidos contrarios: la ventana avanza y el texto se queda quieto (no se repinta nada por cuadro) */
 .ptit .luz-t{position:absolute;inset:-46px;font-style:normal;pointer-events:none;color:#fff;transform:translateX(-70%);
   -webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 45%,transparent 62%);mask-image:linear-gradient(90deg,transparent 4%,#000 45%,transparent 62%)}
@@ -2557,7 +2559,7 @@ function centra(t){const r=t.getBoundingClientRect(),cs=getComputedStyle(t),pt=p
 document.querySelectorAll('a[href^="#"]:not([href="#"]):not([href="#contacto"]):not([data-close])').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t||a.closest('.caso,dialog'))return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));centra(t)}));
 // contacto: la tarjeta cambia de alto al abrir el formulario, así que se calcula con su alto final. Se centra en la pantalla el bloque completo;
 // si no cabe, la pastilla con la tarjeta; si tampoco, solo la tarjeta
-function metaContacto(){const c=document.getElementById('fcard'),sec=document.getElementById('contacto'),y0=scrollY,top=x=>x.getBoundingClientRect().top+y0;
+function metaContacto(){const c=document.getElementById('fcard'),sec=document.getElementById('contacto'),top=x=>{let y=0;for(let n=x;n;n=n.offsetParent)y+=n.offsetTop;return y};   // posición de diseño: sin contar las animaciones de entrada
   const fin=top(c)+(parseFloat(c.style.height)||c.offsetHeight),nv=nav.offsetHeight+4,H=innerHeight;
   // centrado en la pantalla, pero nunca detrás del menú
   for(const x of [sec.querySelector('.eb'),sec.querySelector('.ctog'),c]){const a=top(x),h=fin-a;if(h<=H-nv-12)return Math.max(0,a-Math.max(nv,(H-h)/2))}
