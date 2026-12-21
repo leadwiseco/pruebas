@@ -14,7 +14,7 @@
 <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Jost:wght@600&display=swap">
-<link rel="preload" as="image" href="../assets/planes/estudio-fondo.webp"><link rel="preload" as="image" href="../assets/planes/estudio-frente.webp">
+<link rel="preload" as="image" href="../assets/planes/estudio-frente.webp">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#000;--card:#0e0f11;--txt:#fff;--sub:rgba(255,255,255,.66);--dim:rgba(255,255,255,.42);--line:rgba(255,255,255,.1);
@@ -152,15 +152,22 @@ footer a{color:var(--sub);text-decoration:none}
 .escena .flash{width:15cqw;right:3cqw;top:3cqw;z-index:3;--z:.45;--d:1.1s;--i:3;transform:rotate(14deg)}
 .escena .flash img{filter:blur(.6px) brightness(.85) drop-shadow(0 3cqw 3cqw rgba(0,0,0,.7))}
 /* Pro · foto de estudio: fondo (pared, piso, celular y cámara), publicaciones, pantalla y, encima, el recorte del celular y la cámara */
-.escena.estudio{aspect-ratio:1;border-radius:clamp(18px,2.4vw,30px);overflow:hidden;background:#2b2b2d;box-shadow:0 50px 120px -50px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.06)}
-.estudio .fondo,.estudio .frente{position:absolute;inset:0;width:100%;height:100%}
-.estudio .frente{z-index:6;pointer-events:none}
-.estudio .pant{position:absolute;z-index:5;left:37.6%;top:25.4%;width:24.7%;height:52.8%;overflow:hidden;border-radius:2.4cqw;background:#000}
+.escena.estudio{aspect-ratio:1}
+/* sombras de contacto: el celular se recarga en el fondo infinito y la cámara se apoya en el piso */
+.estudio .sb{position:absolute;z-index:1;pointer-events:none;border-radius:50%;transition:opacity 1s var(--ease)}
+.estudio .pared{z-index:1;left:40%;top:27%;width:25%;height:53%;border-radius:3cqw;background:rgba(2,6,16,.55);filter:blur(2.6cqw);transform:skewX(-4deg)}
+.estudio .piso1{z-index:3;left:34%;top:76.6%;width:33%;height:5%;background:radial-gradient(closest-side,rgba(0,3,10,.9),rgba(0,3,10,0));filter:blur(.4cqw)}
+.estudio .piso2{z-index:7;left:50%;top:84%;width:46%;height:8.5%;background:radial-gradient(closest-side,rgba(0,3,10,.85),rgba(0,3,10,0));filter:blur(.5cqw)}
+.estudio .frente{z-index:8}
+.estudio:not(.in) .sb{opacity:0}
+.estudio .frente{position:absolute;inset:0;width:100%;height:100%}
+.estudio .frente{pointer-events:none}
+.estudio .pant{position:absolute;z-index:6;left:37.6%;top:25.4%;width:24.7%;height:52.8%;overflow:hidden;border-radius:2.4cqw;background:#000}
 .estudio .pant .ts{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden;background:#000}
 .estudio .pant::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.10),rgba(255,255,255,0) 38%)}
 .estudio .po{left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1cqw);margin:calc(var(--w)*-.625cqw) 0 0 calc(var(--w)*-.5cqw);z-index:2;
   transform:rotate(calc(var(--r)*1deg));filter:brightness(calc(.72 + var(--z)*.28))}
-.estudio .po i{border-radius:1.2cqw;box-shadow:1.6cqw 2.4cqw 3cqw -.6cqw rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05)}
+.estudio .po i{border-radius:1.2cqw;box-shadow:1.6cqw 2.6cqw 3.4cqw -.6cqw rgba(0,3,12,.75),0 0 0 1px rgba(255,255,255,.06)}
 .estudio:not(.in) .po{transform:translate(calc((46 - var(--x))*1cqw),calc((52 - var(--y))*1cqw)) rotate(0) scale(.6);opacity:0}
 .estudio .frente,.estudio .pant{transition:opacity .8s var(--ease)}
 .estudio:not(.in) .pant .ts{opacity:0}
@@ -249,7 +256,7 @@ footer a{color:var(--sub);text-decoration:none}
       <h1 class="big" style="margin-top:18px;font-size:clamp(44px,5.4vw,84px)">Llevamos la cámara<br><em>a tu negocio.</em></h1>
       <p class="lede">Cada mes hacemos una sesión de foto y video en tu negocio y, con ese material, planeamos, diseñamos, escribimos y programamos tus publicaciones y tus reels. Tú solo apruebas.</p>
       <div class="acc"><a class="btn" href="#empezar" data-ev="cta_portada">Empezar con Pro</a><a class="btn ghost luz" href="https://calendar.app.google/FDhWF7tZoBWmqqYs9" target="_blank" rel="noopener" data-ev="agenda_portada">Agendar llamada</a></div></div>
-    <div class="escena estudio" id="escena" role="img" aria-label="Foto de estudio: un celular recargado en la pared con el perfil de Instagram de SYL Drinks, una cámara profesional enfrente y publicaciones detrás"><img class="fondo" src="../assets/planes/estudio-fondo.webp" alt="" decoding="async"><div class="po" style="--i:0;--x:41;--y:15;--w:15;--r:5;--z:0.5"><i><img src="../assets/proyectos/syl/01.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:1;--x:27;--y:22;--w:17;--r:-9;--z:0.65"><i><img src="../assets/proyectos/syl/04.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:2;--x:14;--y:37;--w:18;--r:-17;--z:0.6"><i><img src="../assets/proyectos/syl/09.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:3;--x:29;--y:44;--w:21;--r:-6;--z:0.95"><i><img src="../assets/proyectos/syl/06.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:4;--x:13;--y:61;--w:18;--r:-13;--z:0.7"><i><img src="../assets/proyectos/syl/02.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:5;--x:28;--y:68;--w:19;--r:-3;--z:0.85"><i><img src="../assets/proyectos/syl/11.jpg" alt="" decoding="async"></i></div>
+    <div class="escena estudio" id="escena" role="img" aria-label="Foto de estudio: un celular recargado en la pared con el perfil de Instagram de SYL Drinks, una cámara profesional enfrente y publicaciones detrás"><i class="sb pared"></i><i class="sb piso1"></i><i class="sb piso2"></i><div class="po" style="--i:0;--x:41;--y:15;--w:15;--r:5;--z:0.5"><i><img src="../assets/proyectos/syl/01.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:1;--x:27;--y:22;--w:17;--r:-9;--z:0.65"><i><img src="../assets/proyectos/syl/04.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:2;--x:14;--y:37;--w:18;--r:-17;--z:0.6"><i><img src="../assets/proyectos/syl/09.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:3;--x:29;--y:44;--w:21;--r:-6;--z:0.95"><i><img src="../assets/proyectos/syl/06.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:4;--x:13;--y:61;--w:18;--r:-13;--z:0.7"><i><img src="../assets/proyectos/syl/02.jpg" alt="" decoding="async"></i></div><div class="po" style="--i:5;--x:28;--y:68;--w:19;--r:-3;--z:0.85"><i><img src="../assets/proyectos/syl/11.jpg" alt="" decoding="async"></i></div>
         <div class="pant"><div class="ts"></div></div><img class="frente" src="../assets/planes/estudio-frente.webp" alt="" decoding="async"></div>
   </div></section>
 
