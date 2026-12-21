@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prueba · Cómo trabajamos · LeadWise</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Jost:wght@600&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--cielo:#9BBBE0;--marino:#2A4778;--sub:rgba(255,255,255,.62);--dim:rgba(255,255,255,.38);--line:rgba(255,255,255,.1)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;color:#fff;font:16px/1.55 Geist,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.kick{font:400 12px 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+h2{font-family:Jost,Geist,sans-serif;font-weight:600;letter-spacing:-.035em;margin:10px 0 0;font-size:clamp(34px,4.4vw,60px);line-height:1}
+.aviso{padding:20px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:13px}
+.relleno{height:40vh;display:grid;place-items:center;color:var(--dim);font-size:13px}
+video,img.pos{display:block;width:100%;height:100%;object-fit:cover}
+.esc{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(155deg,#16243d 0%,#0a1120 55%,#05070b 100%);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 60px 140px -60px rgba(42,71,120,.7)}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--dim);font:400 12px 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.ph b{display:block;font:600 clamp(26px,3vw,40px) Jost,sans-serif;letter-spacing:-.03em;text-transform:none;color:rgba(255,255,255,.85);margin-top:8px}
+/* ───── computadora: escena fija + línea de pasos ───── */
+.dsk{display:block;height:calc(100vh + 5 * 70vh);position:relative}
+.dsk .pin{position:sticky;top:0;height:100vh;display:grid;align-content:center}.dsk .pin .wrap{width:100%}
+.dsk .grid{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:56px;align-items:center;margin-top:34px}
+.pasos{list-style:none;margin:0;padding:0;position:relative}
+.pasos::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.pasos .barra{position:absolute;left:5px;top:10px;width:2px;height:0;background:linear-gradient(var(--marino),var(--cielo));transition:height .5s cubic-bezier(.22,1,.36,1)}
+.pasos li{position:relative;padding:10px 0 10px 30px;cursor:pointer}
+.pasos li::before{content:"";position:absolute;left:0;top:17px;width:12px;height:12px;border-radius:50%;background:#000;border:2px solid rgba(255,255,255,.28);transition:all .35s}
+.pasos li b{display:block;font:600 19px Jost,sans-serif;letter-spacing:-.02em;color:var(--dim);transition:color .35s}
+.pasos li b i{font-style:normal;font:400 12px 'Geist Mono',monospace;margin-right:10px;color:var(--dim)}
+.pasos li p{margin:0;max-height:0;overflow:hidden;opacity:0;color:var(--sub);font-size:15px;transition:max-height .5s cubic-bezier(.22,1,.36,1),opacity .35s,margin .35s}
+.pasos li.on b{color:#fff}.pasos li.on::before{background:var(--cielo);border-color:var(--cielo);box-shadow:0 0 0 5px rgba(155,187,224,.18)}
+.pasos li.on p{max-height:90px;opacity:1;margin-top:6px}
+.dsk .esc{aspect-ratio:16/9}
+.dsk .cuadro{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.dsk .cuadro.on{opacity:1}
+/* ───── celular: carrusel ───── */
+.mov{display:none;padding:70px 0 40px}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 24px 6px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.sl{flex:0 0 86%;scroll-snap-align:center}
+.sl .esc{aspect-ratio:4/5;border-radius:20px}
+.sl h3{margin:16px 2px 4px;font:600 22px Jost,sans-serif;letter-spacing:-.02em}
+.sl h3 i{font-style:normal;font:400 12px 'Geist Mono',monospace;color:var(--dim);margin-right:8px}
+.sl p{margin:0 2px;color:var(--sub);font-size:15px}
+.pts{display:flex;gap:7px;justify-content:center;margin-top:22px}
+.pts button{all:unset;cursor:pointer;height:6px;width:6px;border-radius:6px;background:rgba(255,255,255,.28);position:relative;overflow:hidden;transition:width .35s}
+.pts button.on{width:30px}
+.pts button i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+@media (max-width:900px){.dsk{display:none}.mov{display:block}.wrap{padding:0 24px}}
+@media (prefers-reduced-motion:reduce){.pasos li p,.dsk .cuadro{transition:none}}
+</style></head>
+<body>
+<div class="aviso"><div class="wrap">Prueba de la sección "Cómo trabajamos" (página de inicio). Solo el paso 2 tiene su clip; los demás todavía son marcadores.</div></div>
+<div class="relleno">↓ Baja para ver la sección</div>
+
+<section class="dsk" id="dsk"><div class="pin"><div class="wrap">
+  <span class="kick">Cómo trabajamos</span><h2>Así nace cada publicación.</h2>
+  <div class="grid">
+    <ol class="pasos" id="pasos"><span class="barra" id="barra"></span></ol>
+    <div class="esc" id="escD"></div>
+  </div>
+</div></div></section>
+
+<section class="mov" id="mov">
+  <div class="wrap"><span class="kick">Cómo trabajamos</span><h2>Así nace cada publicación.</h2></div>
+  <div class="car" id="car"></div>
+  <div class="pts" id="pts"></div>
+</section>
+
+<div class="relleno">Aquí seguiría la sección de Planes</div>
+
+<script>
+(()=>{
+const C='../assets/proceso/clips/';
+const P=[
+ ['Plan del mes','Armamos el calendario y lo que vamos a grabar: qué decir, a quién y cuándo.',null],
+ ['Sesión y producción','Vamos a tu negocio a hacer foto y video, y con eso diseñamos, escribimos y editamos cada pieza.','2-produccion'],
+ ['Tu aprobación','Te mostramos todo antes de publicarlo y lo ajustamos con tus comentarios.',null],
+ ['Publicación','Programamos cada pieza y sale el día y a la hora planeados.',null],
+ ['Revisión','Medimos qué funcionó y ajustamos el siguiente mes.',null]];
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const marcador=(i,n)=>`<div class="ph"><div>Clip ${i+1} · en producción<b>${n}</b></div></div>`;
+const medio=(c,f)=>quieto?`<img class="pos" src="${C}${c}-${f}.webp" alt="">`:`<video muted playsinline preload="none" poster="${C}${c}-${f}.webp" data-src="${C}${c}-${f}.mp4"></video>`;
+const carga=v=>{if(v&&!v.src&&v.dataset.src){v.src=v.dataset.src}};
+const juega=v=>{if(!v)return;carga(v);v.currentTime=0;const p=v.play();p&&p.catch(()=>{})};
+
+/* computadora */
+const pasos=document.getElementById('pasos'),escD=document.getElementById('escD'),dsk=document.getElementById('dsk'),barra=document.getElementById('barra');
+P.forEach(([n,d,c],i)=>{
+  pasos.insertAdjacentHTML('beforeend',`<li data-i="${i}"><b><i>0${i+1}</i>${n}</b><p>${d}</p></li>`);
+  escD.insertAdjacentHTML('beforeend',`<div class="cuadro">${c?medio(c,'h'):marcador(i,n)}</div>`);
+});
+const lis=[...pasos.querySelectorAll('li')],cds=[...escD.querySelectorAll('.cuadro')];
+let act=-1;
+const pon=i=>{if(i===act)return;act=i;
+  lis.forEach((l,k)=>l.classList.toggle('on',k===i));cds.forEach((c,k)=>{c.classList.toggle('on',k===i);const v=c.querySelector('video');if(!v)return;
+    if(k===i){v.loop=true;juega(v)}else v.pause()});
+  const a=lis[i];barra.style.height=(a.offsetTop+a.offsetHeight/2-10)+'px'};
+const porScroll=()=>{if(getComputedStyle(dsk).display==='none')return;
+  const r=dsk.getBoundingClientRect(),tramo=(dsk.offsetHeight-innerHeight)/P.length;
+  const i=Math.max(0,Math.min(P.length-1,Math.floor(-r.top/tramo)));pon(i)};
+addEventListener('scroll',porScroll,{passive:true});addEventListener('resize',porScroll);
+lis.forEach((l,i)=>l.addEventListener('click',()=>{const tramo=(dsk.offsetHeight-innerHeight)/P.length;
+  scrollTo({top:dsk.offsetTop+tramo*i+2,behavior:quieto?'auto':'smooth'})}));
+porScroll();
+
+/* celular: carrusel que avanza solo */
+const car=document.getElementById('car'),pts=document.getElementById('pts'),mov=document.getElementById('mov');
+P.forEach(([n,d,c],i)=>{
+  car.insertAdjacentHTML('beforeend',`<div class="sl"><div class="esc">${c?medio(c,'v'):marcador(i,n)}</div><h3><i>0${i+1}</i>${n}</h3><p>${d}</p></div>`);
+  pts.insertAdjacentHTML('beforeend',`<button aria-label="Paso ${i+1}: ${n}"><i></i></button>`);
+});
+const sls=[...car.children],bts=[...pts.children];
+let m=-1,visible=false,t0=0,raf=0;const DUR=6000;
+const ve=i=>{const s=sls[i];car.scrollTo({left:s.offsetLeft-(car.clientWidth-s.clientWidth)/2,behavior:quieto?'auto':'smooth'})};
+const activa=i=>{if(i===m)return;m=i;t0=performance.now();
+  bts.forEach((b,k)=>{b.classList.toggle('on',k===i);b.firstChild.style.transform='scaleX(0)'});
+  sls.forEach((s,k)=>{const v=s.querySelector('video');if(!v)return;if(k===i&&visible){v.loop=false;juega(v)}else v.pause()})};
+const tic=now=>{raf=requestAnimationFrame(tic);if(!visible||quieto||m<0)return;
+  const v=sls[m].querySelector('video');
+  const p=v&&v.duration?v.currentTime/v.duration:(now-t0)/DUR;
+  bts[m].firstChild.style.transform=`scaleX(${Math.min(1,p)})`;
+  if((v&&v.ended)||(!v&&now-t0>=DUR))ve((m+1)%sls.length)};
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.target===mov){visible=e.isIntersecting;if(visible){const k=m<0?0:m;m=-1;activa(k)}else sls.forEach(s=>{const v=s.querySelector('video');v&&v.pause()})}
+    else if(e.isIntersecting&&e.intersectionRatio>.6)activa(sls.indexOf(e.target))})
+},{root:null,threshold:[0,.6]});
+io.observe(mov);
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>.6)activa(sls.indexOf(e.target))}),{root:car,threshold:.6});
+sls.forEach(s=>io2.observe(s));
+bts.forEach((b,i)=>b.addEventListener('click',()=>ve(i)));
+raf=requestAnimationFrame(tic);
+})();
+</script>
+</body></html>
