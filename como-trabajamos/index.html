@@ -5,136 +5,181 @@
 <title>Prueba · Cómo trabajamos · LeadWise</title>
 <link rel="icon" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Jost:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Jost:wght@600&display=swap">
 <style>
 *{box-sizing:border-box}
-:root{--cielo:#9BBBE0;--marino:#2A4778;--sub:rgba(255,255,255,.62);--dim:rgba(255,255,255,.38);--line:rgba(255,255,255,.1)}
+:root{--cielo:#9BBBE0;--marino:#2A4778;--sub:rgba(255,255,255,.62);--dim:rgba(255,255,255,.34);--line:rgba(255,255,255,.1);
+  --ease:cubic-bezier(.22,1,.36,1);--w:min(39vh,440px)}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#000;color:#fff;font:16px/1.55 Geist,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
 .kick{font:400 12px 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 h2{font-family:Jost,Geist,sans-serif;font-weight:600;letter-spacing:-.035em;margin:10px 0 0;font-size:clamp(34px,4.4vw,60px);line-height:1}
 .aviso{padding:20px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:13px}
-.relleno{height:40vh;display:grid;place-items:center;color:var(--dim);font-size:13px}
-video,img.pos{display:block;width:100%;height:100%;object-fit:cover}
-.esc{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#f7f7f8 55%,#e4e5e9 100%);box-shadow:0 0 0 1px rgba(255,255,255,.06)}
-.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#8e8e93;font:400 12px 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
-.ph b{display:block;font:600 clamp(26px,3vw,40px) Jost,sans-serif;letter-spacing:-.03em;text-transform:none;color:#1c1c1e;margin-top:8px}
-/* ───── computadora: escena fija + línea de pasos ───── */
-.dsk{display:block;height:calc(100vh + 5 * 70vh);position:relative}
-.dsk .pin{position:sticky;top:0;height:100vh;display:grid;align-content:center}.dsk .pin .wrap{width:100%}
-.dsk .grid{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:56px;align-items:center;margin-top:34px}
-.pasos{list-style:none;margin:0;padding:0;position:relative}
-.pasos::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:2px;background:var(--line)}
-.pasos .barra{position:absolute;left:5px;top:10px;width:2px;height:0;background:linear-gradient(var(--marino),var(--cielo));transition:height .5s cubic-bezier(.22,1,.36,1)}
-.pasos li{position:relative;padding:10px 0 10px 30px;cursor:pointer}
-.pasos li::before{content:"";position:absolute;left:0;top:17px;width:12px;height:12px;border-radius:50%;background:#000;border:2px solid rgba(255,255,255,.28);transition:all .35s}
-.pasos li b{display:block;font:600 19px Jost,sans-serif;letter-spacing:-.02em;color:var(--dim);transition:color .35s}
-.pasos li b i{font-style:normal;font:400 12px 'Geist Mono',monospace;margin-right:10px;color:var(--dim)}
-.pasos li p{margin:0;max-height:0;overflow:hidden;opacity:0;color:var(--sub);font-size:15px;transition:max-height .5s cubic-bezier(.22,1,.36,1),opacity .35s,margin .35s}
-.pasos li.on b{color:#fff}.pasos li.on::before{background:var(--cielo);border-color:var(--cielo);box-shadow:0 0 0 5px rgba(155,187,224,.18)}
-.pasos li.on p{max-height:90px;opacity:1;margin-top:6px}
-.dsk .esc{aspect-ratio:16/9}
-.dsk .cuadro{position:absolute;inset:0;opacity:0;transition:opacity .45s}
-.dsk .cuadro.on{opacity:1}
-/* ───── celular: carrusel ───── */
-.mov{display:none;padding:70px 0 40px}
-.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 24px 6px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-.car::-webkit-scrollbar{display:none}
-.sl{flex:0 0 86%;scroll-snap-align:center}
-.sl .esc{aspect-ratio:4/5;border-radius:20px}
-.sl h3{margin:16px 2px 4px;font:600 22px Jost,sans-serif;letter-spacing:-.02em}
-.sl h3 i{font-style:normal;font:400 12px 'Geist Mono',monospace;color:var(--dim);margin-right:8px}
-.sl p{margin:0 2px;color:var(--sub);font-size:15px}
-.pts{display:flex;gap:7px;justify-content:center;margin-top:22px}
-.pts button{all:unset;cursor:pointer;height:6px;width:6px;border-radius:6px;background:rgba(255,255,255,.28);position:relative;overflow:hidden;transition:width .35s}
-.pts button.on{width:30px}
-.pts button i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
-@media (max-width:900px){.dsk{display:none}.mov{display:block}.wrap{padding:0 24px}}
-@media (prefers-reduced-motion:reduce){.pasos li p,.dsk .cuadro{transition:none}}
+.relleno{height:30vh;display:grid;place-items:center;color:var(--dim);font-size:13px}
+
+/* ───── estructura: pasos que se recorren + escenario fijo ───── */
+.prc{padding:90px 0 40px}
+.cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;margin-top:20px}
+.esc-col{order:2}
+.esc{position:sticky;top:9vh;height:82vh;border-radius:28px;background:linear-gradient(180deg,#fff 0%,#f7f7f8 55%,#ececef 80%,#e4e5e9 100%);display:grid;place-items:center;overflow:hidden}
+.pasos{order:1;padding:10vh 0 30vh}
+.paso{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .5s var(--ease)}
+.paso.on{opacity:1}
+.paso .n{font:500 14px 'Geist Mono',monospace;letter-spacing:.14em;color:var(--cielo)}
+.paso h3{font:600 clamp(34px,3.6vw,52px)/1.02 Jost,Geist,sans-serif;letter-spacing:-.035em;margin:12px 0 14px}
+.paso p{margin:0;max-width:30ch;color:var(--sub);font-size:clamp(17px,1.4vw,20px);line-height:1.5}
+.cuenta{position:absolute;left:22px;top:20px;font:500 12px 'Geist Mono',monospace;letter-spacing:.12em;color:#8e8e93}
+.cuenta b{color:#0b0b0c;font-weight:500}
+
+/* ───── la pieza ───── */
+.post{position:relative;top:calc(var(--w)*-.12);width:var(--w);color:#0b0b0c;font-family:Geist,system-ui,sans-serif}
+.marco{position:absolute;left:-14px;right:-14px;top:calc(var(--w)*-.16);bottom:calc(var(--w)*-.3);border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 50px 100px -40px rgba(20,30,50,.5);opacity:0;transform:scale(.96);transition:opacity .5s var(--ease),transform .6s var(--ease),box-shadow .5s}
+.ig-h,.ig-f{position:absolute;left:0;right:0;opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .5s var(--ease)}
+.ig-h{top:calc(var(--w)*-.13);display:flex;align-items:center;gap:10px;font-weight:700;font-size:calc(var(--w)*.036)}
+.ig-h i{width:calc(var(--w)*.085);aspect-ratio:1;border-radius:50%;background:url(../assets/proyectos/syl/avatar.jpg) center/cover;box-shadow:0 0 0 1px #dbdbdb}
+.ig-h small{display:block;font-weight:400;color:#737373;font-size:.86em}
+.ig-h span:last-child{margin-left:auto;letter-spacing:2px}
+.ig-f{top:calc(var(--w)*1.27);font-size:calc(var(--w)*.036)}
+.ig-f .ic{display:flex;gap:calc(var(--w)*.04);align-items:center}
+.ig-f .ic svg{width:calc(var(--w)*.068);height:calc(var(--w)*.068);fill:none;stroke:#262626;stroke-width:1.9;stroke-linejoin:round;transition:fill .3s,stroke .3s,transform .4s var(--ease)}
+.ig-f .ic .sv{margin-left:auto}
+.ig-f p{margin:8px 0 0}
+.lienzo{position:relative;width:var(--w);aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#f1f2f4;transition:border-radius .5s var(--ease)}
+.vacio{position:absolute;inset:0;border:2px dashed #c9ccd3;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .4s}
+.vacio b{font:600 calc(var(--w)*.09) Jost,sans-serif;letter-spacing:-.03em;color:#1c1c1e}
+.vacio span{font-weight:700;font-size:calc(var(--w)*.04);color:#fff;background:#2F5BFF;padding:6px 14px;border-radius:99px}
+.vacio small{font-size:calc(var(--w)*.034);color:#8e8e93}
+.foto{position:absolute;inset:0;background:url(../assets/proyectos/syl/08.jpg) center/cover;opacity:0;transform:scale(1.08);transition:opacity .35s,transform 1.4s var(--ease)}
+.velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.25) 38%,rgba(0,0,0,0) 60%,rgba(0,0,0,.35) 100%);opacity:0;transition:opacity .5s .3s}
+.tt{position:absolute;left:7%;font-family:'Archivo Black',sans-serif;line-height:.95;color:#fff;white-space:nowrap;opacity:0;transform:translateX(-30%);transition:opacity .4s,transform .6s var(--ease)}
+.t1{top:6%;font-size:calc(var(--w)*.065)}
+.t2{top:13%;font-size:calc(var(--w)*.105)}
+.raya{position:absolute;left:7%;top:22.5%;width:22%;height:calc(var(--w)*.012);border-radius:4px;background:#ff3b30;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.lg{position:absolute;right:6%;bottom:5%;width:16%;aspect-ratio:1;border-radius:50%;background:url(../assets/proyectos/syl/avatar.jpg) center/cover;opacity:0;transform-origin:100% 100%;transition:opacity .4s,transform .6s cubic-bezier(.34,1.56,.64,1),box-shadow .4s}
+.flash{position:absolute;inset:-40px;background:#fff;opacity:0;pointer-events:none;z-index:5}
+.nota{position:absolute;left:calc(var(--w)*-.12);top:calc(var(--w)*.34);max-width:calc(var(--w)*.62);background:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:calc(var(--w)*.037);line-height:1.35;box-shadow:0 18px 40px -16px rgba(20,30,50,.45),0 0 0 1px rgba(0,0,0,.05);opacity:0;transform:translateY(10px) scale(.94);transform-origin:left bottom;transition:opacity .4s,transform .5s var(--ease);z-index:3}
+.nota small{display:block;color:#8e8e93;font-size:.82em;margin-bottom:2px}
+.sello{position:absolute;right:calc(var(--w)*-.06);top:calc(var(--w)*-.04);display:flex;gap:6px;align-items:center;background:var(--cielo);color:#0b1426;font-weight:700;font-size:calc(var(--w)*.038);padding:7px 14px;border-radius:99px;box-shadow:0 0 0 3px rgba(155,187,224,.35),0 0 30px 8px rgba(155,187,224,.7);opacity:0;transform:scale(.4) rotate(-12deg);transition:opacity .3s,transform .5s cubic-bezier(.34,1.56,.64,1);z-index:4}
+.sello svg{width:1.1em;height:1.1em;fill:none;stroke:#0b1426;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pill{position:absolute;left:50%;top:calc(var(--w)*1.56);transform:translate(-50%,10px);white-space:nowrap;display:flex;gap:8px;align-items:center;font-weight:600;font-size:calc(var(--w)*.038);padding:9px 16px;border-radius:99px;opacity:0;transition:opacity .4s,transform .5s var(--ease)}
+.pill.pub{background:#0b0b0c;color:#fff}
+.pill.mejor{background:var(--cielo);color:#0b1426;box-shadow:0 0 0 3px rgba(155,187,224,.35),0 0 30px 8px rgba(155,187,224,.7)}
+.pill svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.reac{position:absolute;inset:0;pointer-events:none;z-index:4}
+.reac i{position:absolute;bottom:20%;width:calc(var(--w)*.09);aspect-ratio:1;opacity:0}
+.reac svg{width:100%;height:100%;display:block}
+
+/* ───── estados (s = acumulado, e = el actual) ───── */
+.s2 .vacio{opacity:0}
+.s2 .foto{opacity:1;transform:none}
+.s2 .velo{opacity:1}
+.s2 .tt{opacity:1;transform:none}
+.s2 .t1{transition-delay:.5s}.s2 .t2{transition-delay:.62s}
+.s2 .raya{transform:scaleX(1);transition-delay:.85s}
+.s2 .lg{opacity:1;transition-delay:.9s}
+.e2 .flash{animation:flash .9s ease-out}
+@keyframes flash{0%{opacity:0}8%{opacity:.95}100%{opacity:0}}
+.s3 .lg{transform:scale(1.65);box-shadow:0 0 0 3px #9BBBE0,0 0 26px 8px rgba(155,187,224,.9)}
+.e3 .nota{opacity:1;transform:none}
+.e3 .lg{transition-delay:.7s}
+.s3 .sello{opacity:1;transform:none;transition-delay:1.2s}
+.s4 .lg{box-shadow:none}
+.s4 .marco{opacity:1;transform:none}
+.s4 .ig-h,.s4 .ig-f{opacity:1;transform:none;transition-delay:.2s}
+.s4 .lienzo{border-radius:0}
+.s4 .sello{opacity:0;transition-delay:0s}
+.e4 .pill.pub{opacity:1;transform:translate(-50%,0);transition-delay:.5s}
+.s5 .ig-f .corazon{fill:#FE2D55;stroke:#FE2D55;transform:scale(1.15)}
+.s5 .ig-f .guardar{fill:#0b0b0c;stroke:#0b0b0c}
+.e5 .pill.mejor{opacity:1;transform:translate(-50%,0);transition-delay:.6s}
+.e5 .marco{box-shadow:0 0 0 3px #9BBBE0,0 0 40px 12px rgba(155,187,224,.75),0 50px 100px -40px rgba(20,30,50,.5);transition-delay:.4s}
+.e5 .reac i{animation:sube 1.6s var(--ease) forwards}
+@keyframes sube{0%{opacity:0;transform:translateY(0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translateY(calc(var(--w)*-.9)) scale(1)}}
+
+/* ───── celular ───── */
+@media (max-width:860px){
+  :root{--w:min(62vw,30svh)}
+  .wrap{padding:0 22px}
+  .prc{padding-top:64px}
+  .cuerpo{display:block;margin-top:0}
+  .esc-col{display:contents}
+  .esc{top:0;height:60svh;border-radius:0 0 24px 24px;margin:0 -22px;z-index:2}
+  .pasos{padding:4svh 0 20svh}
+  .paso{min-height:46svh}
+  .paso h3{font-size:34px}
+  .paso p{font-size:17px}
+  .nota{left:calc(var(--w)*-.18)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}}
 </style></head>
 <body>
-<div class="aviso"><div class="wrap">Prueba de la sección "Cómo trabajamos" (página de inicio). Los 5 pasos ya tienen su clip.</div></div>
+<div class="aviso"><div class="wrap">Prueba de la sección "Cómo trabajamos" (página de inicio): una pieza, cinco estados.</div></div>
 <div class="relleno">↓ Baja para ver la sección</div>
 
-<section class="dsk" id="dsk"><div class="pin"><div class="wrap">
-  <span class="kick">Cómo trabajamos</span><h2>Así nace cada publicación.</h2>
-  <div class="grid">
-    <ol class="pasos" id="pasos"><span class="barra" id="barra"></span></ol>
-    <div class="esc" id="escD"></div>
+<section class="prc" id="proceso">
+  <div class="wrap">
+    <span class="kick">Cómo trabajamos</span><h2>Así nace cada publicación.</h2>
+    <div class="cuerpo">
+      <div class="esc-col"><div class="esc" id="esc">
+        <div class="cuenta"><b id="num">01</b> / 05</div>
+        <div class="post s1 e1" id="post">
+          <div class="marco"></div>
+          <div class="ig-h"><i></i><span>syl_mx_<small>Ciudad de México</small></span><span>···</span></div>
+          <div class="lienzo">
+            <div class="vacio"><small>Calendario de enero</small><b>Martes 14</b><span>Producto</span></div>
+            <div class="foto"></div><div class="velo"></div>
+            <div class="tt t1">LA SANGRÍA</div><div class="tt t2">PERFECTA</div><div class="raya"></div>
+            <div class="lg"></div>
+            <div class="flash"></div>
+          </div>
+          <div class="ig-f">
+            <div class="ic">
+              <svg class="corazon" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.1 4c2 0 3.6 1.1 4.9 2.8C13.3 5.1 14.9 4 16.9 4c3.5 0 5.7 3.6 4.4 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M20.6 16.2A9 9 0 1 0 17 19.9L21.5 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M21.5 3 3 10.2l7.4 2.6L21.5 3zM10.4 12.8l2.6 7.7L21.5 3"/></svg>
+              <svg class="sv guardar" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z"/></svg>
+            </div>
+            <p><b>syl_mx_</b> La sangría perfecta.</p>
+          </div>
+          <div class="nota"><small>SYL Drinks</small>¡Me encanta! ¿Puedes poner el logo más grande?</div>
+          <div class="sello"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Aprobada</div>
+          <div class="pill pub"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Publicada · martes 7:30 p. m.</div>
+          <div class="pill mejor">Lo que mejor funcionó</div>
+          <div class="reac" id="reac"></div>
+        </div>
+      </div></div>
+      <div class="pasos" id="pasos"></div>
+    </div>
   </div>
-</div></div></section>
-
-<section class="mov" id="mov">
-  <div class="wrap"><span class="kick">Cómo trabajamos</span><h2>Así nace cada publicación.</h2></div>
-  <div class="car" id="car"></div>
-  <div class="pts" id="pts"></div>
 </section>
 
 <div class="relleno">Aquí seguiría la sección de Planes</div>
 
 <script>
 (()=>{
-const C='../assets/proceso/clips/';
 const P=[
- ['Plan del mes','Armamos el calendario y lo que vamos a grabar: qué decir, a quién y cuándo.','1-plan'],
- ['Sesión y producción','Vamos a tu negocio a hacer foto y video, y con eso diseñamos, escribimos y editamos cada pieza.','2-produccion'],
- ['Tu aprobación','Te mostramos todo antes de publicarlo y lo ajustamos con tus comentarios.','3-aprobacion'],
- ['Publicación','Programamos cada pieza y sale el día y a la hora planeados.','4-publicacion'],
- ['Revisión','Medimos qué funcionó y ajustamos el siguiente mes.','5-revision']];
-const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const marcador=(i,n)=>`<div class="ph"><div>Clip ${i+1} · en producción<b>${n}</b></div></div>`;
-const medio=(c,f)=>quieto?`<img class="pos" src="${C}${c}-${f}.webp?v=4" alt="">`:`<video muted playsinline preload="none" poster="${C}${c}-${f}.webp?v=4" data-src="${C}${c}-${f}.mp4?v=4"></video>`;
-const carga=v=>{if(v&&!v.src&&v.dataset.src){v.src=v.dataset.src}};
-const juega=v=>{if(!v)return;carga(v);v.currentTime=0;const p=v.play();p&&p.catch(()=>{})};
-
-/* computadora */
-const pasos=document.getElementById('pasos'),escD=document.getElementById('escD'),dsk=document.getElementById('dsk'),barra=document.getElementById('barra');
-P.forEach(([n,d,c],i)=>{
-  pasos.insertAdjacentHTML('beforeend',`<li data-i="${i}"><b><i>0${i+1}</i>${n}</b><p>${d}</p></li>`);
-  escD.insertAdjacentHTML('beforeend',`<div class="cuadro">${c?medio(c,'h'):marcador(i,n)}</div>`);
-});
-const lis=[...pasos.querySelectorAll('li')],cds=[...escD.querySelectorAll('.cuadro')];
-let act=-1;
+ ['Plan del mes','Armamos el calendario y lo que vamos a grabar: qué decir, a quién y cuándo.'],
+ ['Sesión y producción','Vamos a tu negocio a hacer foto y video, y con eso diseñamos, escribimos y editamos cada pieza.'],
+ ['Tu aprobación','Te mostramos todo antes de publicarlo y lo ajustamos con tus comentarios.'],
+ ['Publicación','Programamos cada pieza y sale el día y a la hora planeados.'],
+ ['Revisión','Medimos qué funcionó y ajustamos el siguiente mes.']];
+const cont=document.getElementById('pasos'),post=document.getElementById('post'),num=document.getElementById('num');
+P.forEach(([t,d],i)=>cont.insertAdjacentHTML('beforeend',`<div class="paso" data-i="${i}"><span class="n">0${i+1}</span><h3>${t}</h3><p>${d}</p></div>`));
+// reacciones que suben (sin cifras)
+const H='<svg viewBox="0 0 24 24"><path fill="#FE2D55" d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.1 4c2 0 3.6 1.1 4.9 2.8C13.3 5.1 14.9 4 16.9 4c3.5 0 5.7 3.6 4.4 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>';
+const S='<svg viewBox="0 0 24 24"><path fill="#2A4778" d="M19 21l-7-5-7 5V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z"/></svg>';
+const reac=document.getElementById('reac');
+[12,30,48,66,84,22,58,76].forEach((x,k)=>reac.insertAdjacentHTML('beforeend',`<i style="left:${x}%;animation-delay:${.15+k*.12}s">${k%3==2?S:H}</i>`));
+const pasos=[...cont.children];let act=-1;
 const pon=i=>{if(i===act)return;act=i;
-  lis.forEach((l,k)=>l.classList.toggle('on',k===i));cds.forEach((c,k)=>{c.classList.toggle('on',k===i);const v=c.querySelector('video');if(!v)return;
-    if(k===i){v.loop=true;juega(v)}else v.pause()});
-  const a=lis[i];barra.style.height=(a.offsetTop+a.offsetHeight/2-10)+'px'};
-const porScroll=()=>{if(getComputedStyle(dsk).display==='none')return;
-  const r=dsk.getBoundingClientRect(),tramo=(dsk.offsetHeight-innerHeight)/P.length;
-  const i=Math.max(0,Math.min(P.length-1,Math.floor(-r.top/tramo)));pon(i)};
-addEventListener('scroll',porScroll,{passive:true});addEventListener('resize',porScroll);
-lis.forEach((l,i)=>l.addEventListener('click',()=>{const tramo=(dsk.offsetHeight-innerHeight)/P.length;
-  scrollTo({top:dsk.offsetTop+tramo*i+2,behavior:quieto?'auto':'smooth'})}));
-porScroll();
-
-/* celular: carrusel que avanza solo */
-const car=document.getElementById('car'),pts=document.getElementById('pts'),mov=document.getElementById('mov');
-P.forEach(([n,d,c],i)=>{
-  car.insertAdjacentHTML('beforeend',`<div class="sl"><div class="esc">${c?medio(c,'v'):marcador(i,n)}</div><h3><i>0${i+1}</i>${n}</h3><p>${d}</p></div>`);
-  pts.insertAdjacentHTML('beforeend',`<button aria-label="Paso ${i+1}: ${n}"><i></i></button>`);
-});
-const sls=[...car.children],bts=[...pts.children];
-let m=-1,visible=false,t0=0,raf=0;const DUR=6000;
-const ve=i=>{const s=sls[i];car.scrollTo({left:s.offsetLeft-(car.clientWidth-s.clientWidth)/2,behavior:quieto?'auto':'smooth'})};
-const activa=i=>{if(i===m)return;m=i;t0=performance.now();
-  bts.forEach((b,k)=>{b.classList.toggle('on',k===i);b.firstChild.style.transform='scaleX(0)'});
-  sls.forEach((s,k)=>{const v=s.querySelector('video');if(!v)return;if(k===i&&visible){v.loop=false;juega(v)}else v.pause()})};
-const tic=now=>{raf=requestAnimationFrame(tic);if(!visible||quieto||m<0)return;
-  const v=sls[m].querySelector('video');
-  const p=v&&v.duration?v.currentTime/v.duration:(now-t0)/DUR;
-  bts[m].firstChild.style.transform=`scaleX(${Math.min(1,p)})`;
-  if((v&&v.ended)||(!v&&now-t0>=DUR))ve((m+1)%sls.length)};
-const io=new IntersectionObserver(es=>{
-  es.forEach(e=>{
-    if(e.target===mov){visible=e.isIntersecting;if(visible){const k=m<0?0:m;m=-1;activa(k)}else sls.forEach(s=>{const v=s.querySelector('video');v&&v.pause()})}
-    else if(e.isIntersecting&&e.intersectionRatio>.6)activa(sls.indexOf(e.target))})
-},{root:null,threshold:[0,.6]});
-io.observe(mov);
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>.6)activa(sls.indexOf(e.target))}),{root:car,threshold:.6});
-sls.forEach(s=>io2.observe(s));
-bts.forEach((b,i)=>b.addEventListener('click',()=>ve(i)));
-raf=requestAnimationFrame(tic);
+  pasos.forEach((p,k)=>p.classList.toggle('on',k===i));
+  post.className='post '+P.map((_,k)=>k<=i?'s'+(k+1):'').join(' ')+' e'+(i+1);
+  num.textContent='0'+(i+1)};
+const movil=matchMedia('(max-width:860px)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)pon(+e.target.dataset.i)}),{rootMargin:movil?'-72% 0px -18% 0px':'-45% 0px -45% 0px'});
+pasos.forEach(p=>io.observe(p));
+pon(0);
 })();
 </script>
 </body></html>
