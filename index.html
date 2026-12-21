@@ -1578,6 +1578,21 @@ footer nav a{text-decoration:none}
 .pcd .btn.ghost{padding:15px 24px;font-size:16px}
 .pcd.pro{--tint:rgba(42,71,120,.30)}
 .pcd.pro::before{background-image:linear-gradient(160deg,rgba(155,187,224,.20),rgba(42,71,120,.10) 45%,rgba(0,0,0,0) 80%)}
+/* halo al pasar el cursor: una luz azul clara recorre el borde de la tarjeta (mismo giro que el botón Trabajemos), con su resplandor */
+.pcd{overflow:visible}
+.phalo{position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:4;opacity:0;transition:opacity .45s var(--ease);will-change:opacity}   /* su propia capa: sobre el vidrio, sin ella Chrome dejaba de dibujarla al terminar la transición */
+.phalo::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;
+  background:conic-gradient(from var(--r),transparent 0 46%,#5F82B8 64%,#9BBBE0 80%,#DCE8F5 88%,#9BBBE0 93%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gira 3.2s linear infinite paused}
+/* el resplandor es la misma línea más gruesa en una capa que se difumina completa (el filtro va antes que la máscara) */
+.phalo.g{filter:blur(12px)}.phalo.g::before{padding:5px}
+.pcd:hover .phalo.g,.pcd:focus-within .phalo.g{opacity:.9}
+@media (hover:hover) and (pointer:fine){
+  .pcd:hover .phalo,.pcd:focus-within .phalo{opacity:1}
+  .pcd:hover .phalo::before,.pcd:focus-within .phalo::before{animation-play-state:running}
+}
+@media (hover:none){.phalo{display:none}}
+@media (prefers-reduced-motion:reduce){.phalo::before{animation:none}}
 @media (max-width:734px){.pgr{grid-template-columns:1fr;gap:14px}.pcd{border-radius:22px}.pcd .btn{align-self:stretch;justify-content:center}}
 /* ===== Jost en encabezados y frases destacadas (manual de marca v2). El logotipo, las cifras, los botones y los textos siguen en Geist.
    Fuera: las piezas de clientes (.esc) y las pantallas de Instagram y Facebook (.ig3, .fb3). ===== */
@@ -1711,12 +1726,12 @@ footer nav a{text-decoration:none}
     <div class="wrap">
       <div class="phd"><span class="kick">Planes</span><h2>Elige cómo empezamos.</h2><p>Los dos incluyen el mismo proceso de cada mes. Lo que cambia es de dónde salen las fotos.</p></div>
       <div class="pgr">
-        <article class="pcd lgl">
+        <article class="pcd lgl"><i class="phalo g" aria-hidden="true"></i><i class="phalo" aria-hidden="true"></i>
           <h3>Estándar</h3><p class="ptg">Tus redes al día con las fotos que ya tienes.</p>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>12 publicaciones al mes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Diseño, texto y programación: lo hacemos nosotros</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Con las fotos que ya tienes o nos mandas</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Tú solo apruebas</span></li></ul>
           <a href="#contacto" class="btn ghost" data-plan="Estándar">Quiero Estándar</a>
         </article>
-        <article class="pcd pro lgl">
+        <article class="pcd pro lgl"><i class="phalo g" aria-hidden="true"></i><i class="phalo" aria-hidden="true"></i>
           <h3>Pro</h3><p class="ptg">Contenido nuevo, hecho en tu negocio.</p>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Todo lo de Estándar</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Una sesión de foto y video al mes en tu negocio</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>4 horas con fotógrafo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Reels con material de tu propio negocio</span></li></ul>
           <a href="#contacto" class="btn" data-plan="Pro">Quiero Pro</a>
