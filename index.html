@@ -1560,6 +1560,23 @@ footer nav a{text-decoration:none}
   .hero .bgw{will-change:auto;transform:none!important}
 }
 
+/* ===== planes ===== */
+.pln{padding:clamp(70px,11vh,130px) 0 clamp(40px,6vh,80px)}
+.pln .phd{text-align:center;max-width:640px;margin:0 auto clamp(34px,5vh,52px)}
+.pln .phd h2{margin:10px 0 0;font-size:clamp(38px,4.6vw,62px);line-height:1.04;letter-spacing:-.045em}
+.pln .phd p{margin:16px auto 0;max-width:46ch;color:var(--sub);font-size:clamp(16px,1.4vw,19px);text-wrap:pretty}
+.pgr{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:980px;margin:0 auto}
+.pcd{display:flex;flex-direction:column;padding:clamp(26px,3.4vw,40px);border-radius:28px;--tint:rgba(28,28,30,.42)}
+.pcd h3{margin:0;font-size:clamp(30px,3vw,40px);line-height:1;letter-spacing:-.04em}
+.pcd .ptg{margin:10px 0 0;color:var(--sub);font-size:17px}
+.pcd ul{list-style:none;margin:26px 0 32px;padding:22px 0 0;border-top:1px solid var(--line);display:grid;gap:14px;flex:1}
+.pcd li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4}
+.pcd li svg{flex:none;width:20px;height:20px;margin-top:1px;fill:none;stroke:var(--cielo);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pcd .btn{align-self:flex-start}
+.pcd .btn.ghost{padding:15px 24px;font-size:16px}
+.pcd.pro{--tint:rgba(42,71,120,.30)}
+.pcd.pro::before{background-image:linear-gradient(160deg,rgba(155,187,224,.20),rgba(42,71,120,.10) 45%,rgba(0,0,0,0) 80%)}
+@media (max-width:734px){.pgr{grid-template-columns:1fr;gap:14px}.pcd{border-radius:22px}.pcd .btn{align-self:stretch;justify-content:center}}
 /* ===== Jost en encabezados y frases destacadas (manual de marca v2). El logotipo, las cifras, los botones y los textos siguen en Geist.
    Fuera: las piezas de clientes (.esc) y las pantallas de Instagram y Facebook (.ig3, .fb3). ===== */
 :is(h1,h2,h3):not(.hlogo,.esc *,.ig3 *,.fb3 *),.why .mf,.fstep label.q,.fin-h,.cnext b,.la .st p,.lb .ex .cap,.lb .fx b,.ld .im .ch p,.le .zt p,.lf .hpx p,.pj .ba .cp b,.hs figcaption b{font-family:Jost,Geist,system-ui,sans-serif!important;letter-spacing:-.025em!important}
@@ -1587,6 +1604,7 @@ footer nav a{text-decoration:none}
     <nav class="links">
       <a href="#proyectos" data-sec="proyectos">Proyectos</a>
       <a href="#proceso" data-sec="proceso">Cómo trabajamos</a>
+      <a href="#planes" data-sec="planes">Planes</a>
       <a href="#contacto" class="btn ghost luz" data-sec="contacto">Trabajemos</a>
     </nav>
   </div>
@@ -1686,6 +1704,24 @@ footer nav a{text-decoration:none}
     </div>
     </div>
   </section>
+  <!-- PLANES: sin precios por ahora (los define Estrategia) -->
+  <section id="planes" class="pln">
+    <div class="wrap">
+      <div class="phd"><span class="kick">Planes</span><h2>Elige cómo empezamos.</h2><p>Los dos incluyen el mismo proceso de cada mes. Lo que cambia es de dónde salen las fotos.</p></div>
+      <div class="pgr">
+        <article class="pcd lgl">
+          <h3>Estándar</h3><p class="ptg">Tus redes al día con las fotos que ya tienes.</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>12 publicaciones al mes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Diseño, texto y programación: lo hacemos nosotros</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Con las fotos que ya tienes o nos mandas</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Tú solo apruebas</span></li></ul>
+          <a href="#contacto" class="btn ghost" data-plan="Estándar">Quiero Estándar</a>
+        </article>
+        <article class="pcd pro lgl">
+          <h3>Pro</h3><p class="ptg">Contenido nuevo, hecho en tu negocio.</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Todo lo de Estándar</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Una sesión de foto y video al mes en tu negocio</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>4 horas con fotógrafo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Reels con material de tu propio negocio</span></li></ul>
+          <a href="#contacto" class="btn" data-plan="Pro">Quiero Pro</a>
+        </article>
+      </div>
+    </div>
+  </section>
   <!-- CONTACTO: igual que el del portafolio (pastilla Perfil / Trabajemos + widget) -->
   <section class="csec" id="contacto">
     <div class="cbg" aria-hidden="true"></div>
@@ -1719,8 +1755,14 @@ footer nav a{text-decoration:none}
           <input class="inp" id="i-negocio" maxlength="80" aria-describedby="err" name="negocio" autocomplete="organization" enterkeyhint="next" placeholder="Nombre del negocio"></div>
         <div class="fstep" data-k="giro"><label class="q" for="i-giro">¿A qué se dedica?</label>
           <input class="inp" id="i-giro" maxlength="120" aria-describedby="err" name="giro" enterkeyhint="next" placeholder="Ej. consultorio dental, cafetería, despacho"></div>
+        <div class="fstep" data-k="ciudad"><label class="q" for="i-ciudad">¿En qué ciudad o colonia está?</label>
+          <input class="inp" id="i-ciudad" maxlength="80" aria-describedby="err" name="ciudad" autocomplete="address-level2" enterkeyhint="next" placeholder="Ej. Roma Norte, CDMX"></div>
         <div class="fstep" data-k="instagram" data-optional><label class="q" for="i-ig">¿Cuál es su Instagram?</label><small>Si todavía no tiene, déjalo vacío.</small>
           <input class="inp" id="i-ig" maxlength="60" aria-describedby="err" name="instagram" autocapitalize="off" autocorrect="off" enterkeyhint="next" placeholder="@tunegocio"></div>
+        <div class="fstep" data-k="fotos" data-opt><label class="q">¿Tienes fotos o video de tu negocio?</label><small>Propios, no de internet.</small>
+          <div class="opts"><button type="button" class="opt">Sí, muchos</button><button type="button" class="opt">Algunos</button><button type="button" class="opt">Casi ninguno</button></div></div>
+        <div class="fstep" data-k="reglas" data-opt><label class="q">¿Hay algo que no puedas mostrar en redes?</label><small>Por ejemplo, secreto profesional, menores de edad o reglas de PROFECO.</small>
+          <div class="opts"><button type="button" class="opt">No, nada</button><button type="button" class="opt">Sí, hay cosas que no puedo mostrar</button><button type="button" class="opt">No estoy seguro</button></div></div>
         <div class="fstep" data-k="meta" data-opt><label class="q">¿Qué te gustaría lograr?</label>
           <div class="opts"><button type="button" class="opt">Que más gente me vea</button><button type="button" class="opt">Que me escriban más clientes</button><button type="button" class="opt">Publicar sin que me quite tiempo</button><button type="button" class="opt">Todavía no lo tengo claro</button></div></div>
         <div class="fstep" data-k="whatsapp"><label class="q" for="i-wa">¿Y tu WhatsApp?</label><small>10 dígitos. Ahí te mandamos tu revisión.</small>
@@ -2130,7 +2172,7 @@ const navLinks=[...nav.querySelectorAll('[data-sec]')];
 function marca(id){
   navLinks.forEach(a=>a.classList.toggle('on',a.dataset.sec===id));
 }
-const secs=['proyectos','proceso','contacto'].map(id=>document.getElementById(id));
+const secs=['proyectos','proceso','planes','contacto'].map(id=>document.getElementById(id));
 let ticking=false;
 // celular: avisa a Safari de qué color va la zona del reloj. El negro entra y sale con margen, cuando detrás todavía hay negro vacío
 // (entre el final del hero y el primer texto), para que al subir rápido ya se haya quitado antes de que se asome el hero
@@ -2532,10 +2574,12 @@ function irA(sel){
     const inp=fbox.querySelector('.fstep.on input.inp');if(inp&&matchMedia('(hover:hover)').matches)inp.focus({preventScroll:true})};
   addEventListener('scrollend',alLlegar,{once:true});setTimeout(alLlegar,1400);
 }
+// el plan elegido en Planes viaja con el formulario
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{data.plan=a.dataset.plan}));
 document.querySelectorAll('a[href="#contacto"]:not([data-close])').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#contacto');ponTab('nos');irA('#contacto')}));
 // ── formulario por pasos ──
 const f=document.getElementById('f'),steps=[...f.querySelectorAll('.fstep')],total=steps.length-1;
-const PROG=[30,44,56,67,77,87,95];
+const PROG=[22,32,41,50,58,66,74,81,88,95];
 const bar=document.getElementById('bar'),cnt=document.getElementById('cnt'),err=document.getElementById('err'),fht=document.getElementById('fh-t');
 const back=document.getElementById('back'),next=document.getElementById('next'),frow=document.getElementById('frow');
 const data={};let i=0;
@@ -2590,6 +2634,14 @@ const REGLAS={
     if(!/^[a-z0-9._]+$/.test(v))return['Usa solo letras, números, puntos o guiones bajos. Ej. @tunegocio'];
     if(/^\.|\.$|\.\./.test(v))return['El usuario no puede empezar ni terminar con punto, ni llevar dos puntos seguidos.'];
     return[null,v]},
+  ciudad:v=>{v=limpia(v);
+    if(!v)return['Escribe la ciudad o colonia de tu negocio.'];
+    if(v.length<2)return['Escribe al menos 2 letras. Ej. Roma Norte, CDMX'];
+    if(v.length>80)return['Es muy largo. Usa máximo 80 caracteres.'];
+    if(!/\p{L}/u.test(v))return['Escríbelo con letras. Ej. Roma Norte, CDMX'];
+    return[null,v]},
+  fotos:v=>v?[null,v]:['Elige una opción para seguir.'],
+  reglas:v=>v?[null,v]:['Elige una opción para seguir.'],
   meta:v=>v?[null,v]:['Elige una opción para seguir.'],
   whatsapp:v=>{const t=v.trim();
     if(!t)return['Escribe tu WhatsApp para mandarte tu revisión.'];
@@ -2602,7 +2654,7 @@ const REGLAS={
     return[null,d]}
 };
 const campo=k=>f.querySelector(`.fstep[data-k="${k}"] input.inp`);
-const valor=k=>k==='meta'?(data.meta||''):(campo(k).value||'');
+const valor=k=>campo(k)?(campo(k).value||''):(data[k]||'');
 function marcaError(k,msg){
   err.textContent=msg;const inp=campo(k);if(!inp)return false;
   inp.setAttribute('aria-invalid','true');inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');
@@ -2633,7 +2685,7 @@ async function avanzar(){
   if(i===total-1){
     if(!validaTodo())return;
     next.disabled=true;next.textContent='Enviando…';
-    const envio={nombre:data.nombre,email:data.email,negocio:data.negocio,giro:data.giro,instagram:data.instagram,meta:data.meta,whatsapp:data.whatsapp,novedades:data.novedades};
+    const envio={nombre:data.nombre,email:data.email,negocio:data.negocio,giro:data.giro,ciudad:data.ciudad,fotos:data.fotos,reglas:data.reglas,plan:data.plan||'',instagram:data.instagram,meta:data.meta,whatsapp:data.whatsapp,novedades:data.novedades};
     try{if(ENDPOINT)await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...envio,sitio:document.getElementById('i-sitio').value,origen:location.href,fecha:new Date().toISOString()})});}catch(e){}
     document.getElementById('done-t').textContent=`Listo, ${nombre1()}.`;
     frow.style.display='none';show(total);f.classList.add('fin'+FIN);return;
