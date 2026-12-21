@@ -244,6 +244,49 @@ footer a{color:var(--sub);text-decoration:none}
 @media (max-width:900px){.inc{grid-template-columns:1fr 1fr}
   .flujo{grid-template-columns:1fr}.flecha{width:2px;height:40px;margin-left:30px;background:linear-gradient(180deg,var(--cielo),rgba(155,187,224,0))}.flecha::after{display:none}}
 @media (max-width:560px){.inc{grid-template-columns:1fr}.inc div{min-height:0;flex-direction:row;align-items:center}.inc b{margin-top:0}.reels{gap:8px}.reel{border-radius:12px}.reel .rp{font-size:9px;left:8px;bottom:8px}}
+
+/* B2 · hoja de contactos → calendario */
+.cto{display:grid;grid-template-columns:1.25fr auto 1fr;gap:clamp(18px,3vw,40px);align-items:center;margin-top:52px}
+.hoja{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:26px 16px 16px;background:#0c0c0c;border-radius:8px;box-shadow:0 40px 90px -40px #000,0 0 0 1px rgba(255,255,255,.06)}
+.hoja::before{content:"SESIÓN 01 · 400";position:absolute;top:8px;left:16px;font:400 10px 'Geist Mono',monospace;color:#e8b04a;letter-spacing:.12em}
+.hoja figure{position:relative;margin:0;aspect-ratio:4/5;outline:3px solid #000;transition:filter .6s}
+.hoja img{width:100%;height:100%;object-fit:cover}
+.hoja figcaption{position:absolute;left:4px;bottom:3px;font:400 9px 'Geist Mono',monospace;color:#e8b04a}
+.hoja svg{position:absolute;inset:-5% -7%;width:114%;height:110%;overflow:visible;pointer-events:none}
+.hoja ellipse{fill:none;stroke:#ff3b30;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-5deg);transform-origin:50% 50%;
+  transition:stroke-dashoffset .7s var(--out) calc(var(--k)*.16s + .2s)}
+.cto.in .hoja ellipse{stroke-dashoffset:0}
+.cto.in .hoja figure:not(.sel){filter:brightness(.45) saturate(.6);transition-delay:1.5s}
+.cflecha{width:clamp(30px,5vw,70px);height:2px;background:linear-gradient(90deg,var(--cielo),rgba(155,187,224,0));position:relative;overflow:hidden}
+.cflecha::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,#fff,transparent);animation:corre 1.8s linear infinite}
+.cdest b{display:block;font:600 clamp(22px,2.2vw,30px)/1.1 Jost,Geist,sans-serif;letter-spacing:-.03em;margin-bottom:18px}
+.mcal{background:#07080a;border:1px solid var(--line);border-radius:18px;padding:12px}
+.mcal .ms,.mcal .mg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.mcal .ms i{font:400 9px 'Geist Mono',monospace;font-style:normal;color:var(--dim);text-align:center;padding-bottom:6px}
+.mcal .mg span{aspect-ratio:4/5;border-radius:5px;background:rgba(255,255,255,.04) center/cover no-repeat}
+.mcal .mg span.p{opacity:0;transform:scale(.6) translateX(-40%);transition:opacity .5s var(--out),transform .7s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--k)*.12s + 1.7s)}
+.cto.in .mcal .mg span.p{opacity:1;transform:none;box-shadow:0 0 0 1px rgba(155,187,224,.45)}
+/* C1 · tres celulares en abanico */
+.tres{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2.6vw,34px);margin-top:56px;perspective:1400px}
+.tres .cel{position:relative;flex:none;width:clamp(150px,17vw,220px);aspect-ratio:9/19.5;border-radius:34px;padding:7px;background:linear-gradient(145deg,#4a4a4e,#141416 55%,#2a2a2d);box-shadow:0 40px 90px -30px #000,inset 0 0 0 1px rgba(255,255,255,.12);
+  transition:transform 1.2s var(--out),opacity .8s var(--ease)}
+.tres .cel>div{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;background:#000}
+.tres .cel img{width:100%;height:100%;object-fit:cover;animation:paneo 9s ease-in-out infinite alternate}
+.tres .cel:nth-child(2){width:clamp(190px,21vw,270px);z-index:2}
+.tres .cel:nth-child(1){transform:rotateY(22deg) scale(.9) translateX(8%)}.tres .cel:nth-child(3){transform:rotateY(-22deg) scale(.9) translateX(-8%)}
+.tres:not(.in) .cel:nth-child(1){transform:rotateY(0) translateX(70%) scale(.8);opacity:0}.tres:not(.in) .cel:nth-child(3){transform:rotateY(0) translateX(-70%) scale(.8);opacity:0}
+.tres .cel:nth-child(1) img{animation-delay:-3s}.tres .cel:nth-child(3) img{animation-delay:-6s;animation-direction:alternate-reverse}
+.tres .rb{position:absolute;left:12px;right:12px;top:14px;z-index:2;height:2px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden}
+.tres .rb i{display:block;height:100%;background:#fff;animation:avanza 6s linear infinite}
+.tres .cel:nth-child(1) .rb i{animation-delay:-2s}.tres .cel:nth-child(3) .rb i{animation-delay:-4s}
+.tres .rp{position:absolute;left:12px;bottom:16px;z-index:2;display:flex;align-items:center;gap:7px;font:600 12px Geist,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.tres .rp svg{width:14px;height:14px;fill:#fff}
+.tres .cel>div::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.6));pointer-events:none}
+@media (max-width:900px){.cto{grid-template-columns:1fr}.cflecha{width:2px;height:36px;margin-left:30px;background:linear-gradient(180deg,var(--cielo),rgba(155,187,224,0))}.cflecha::after{display:none}}
+@media (max-width:640px){.hoja{gap:6px;padding:22px 10px 10px}
+  .tres{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 18vw 30px;margin:40px calc(var(--pad)*-1) 0;scrollbar-width:none;perspective:none}
+  .tres::-webkit-scrollbar{display:none}
+  .tres .cel,.tres .cel:nth-child(2){width:62vw;scroll-snap-align:center;transform:none!important;opacity:1!important}}
 </style>
 </head>
 <body>
@@ -267,14 +310,17 @@ footer a{color:var(--sub);text-decoration:none}
 
   <section class="sec"><div class="wrap">
     <span class="kick">Una sesión al mes</span><h2 class="h2 rv">Un día de cámara. Un mes de contenido.</h2>
-    <div class="flujo rv"><div class="dia"><span class="num">Una vez al mes</span><span class="h">4<small>horas</small></span><p>Con fotógrafo, en tu negocio.</p></div>
-      <span class="flecha" aria-hidden="true"></span><div class="sale"><div><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><p style="margin:0"><b>Fotos de tu negocio</b><span>Tu espacio, tu equipo y tus productos, editados para tus redes.</span></p></div><div><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg><p style="margin:0"><b>Video para reels</b><span>Tomas de tu negocio en movimiento, listas para editar.</span></p></div><div><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><p style="margin:0"><b>12 publicaciones al mes</b><span>Diseñadas, escritas y programadas con tu propio material.</span></p></div></div></div>
+    <p class="lede rv" style="margin-top:16px">4 horas con fotógrafo en tu negocio. Elegimos las mejores tomas y con ellas armamos tu mes.</p>
+    <div class="cto"><div class="hoja" aria-label="Hoja de contactos de una sesión con las mejores tomas marcadas"><figure style="--k:0"><img src="../assets/proyectos/syl/01.jpg" alt="" loading="lazy" decoding="async"><figcaption>01A</figcaption></figure><figure class=sel style="--k:0"><img src="../assets/proyectos/syl/02.jpg" alt="" loading="lazy" decoding="async"><figcaption>02A</figcaption><svg viewBox="0 0 100 125" aria-hidden="true"><ellipse cx="50" cy="62" rx="47" ry="58" pathLength="1"/></svg></figure><figure style="--k:0"><img src="../assets/proyectos/syl/03.jpg" alt="" loading="lazy" decoding="async"><figcaption>03A</figcaption></figure><figure class=sel style="--k:1"><img src="../assets/proyectos/syl/04.jpg" alt="" loading="lazy" decoding="async"><figcaption>04A</figcaption><svg viewBox="0 0 100 125" aria-hidden="true"><ellipse cx="50" cy="62" rx="47" ry="58" pathLength="1"/></svg></figure><figure class=sel style="--k:2"><img src="../assets/proyectos/syl/05.jpg" alt="" loading="lazy" decoding="async"><figcaption>05A</figcaption><svg viewBox="0 0 100 125" aria-hidden="true"><ellipse cx="50" cy="62" rx="47" ry="58" pathLength="1"/></svg></figure><figure style="--k:0"><img src="../assets/proyectos/syl/06.jpg" alt="" loading="lazy" decoding="async"><figcaption>06A</figcaption></figure><figure class=sel style="--k:3"><img src="../assets/proyectos/syl/07.jpg" alt="" loading="lazy" decoding="async"><figcaption>07A</figcaption><svg viewBox="0 0 100 125" aria-hidden="true"><ellipse cx="50" cy="62" rx="47" ry="58" pathLength="1"/></svg></figure><figure style="--k:0"><img src="../assets/proyectos/syl/08.jpg" alt="" loading="lazy" decoding="async"><figcaption>08A</figcaption></figure><figure class=sel style="--k:4"><img src="../assets/proyectos/syl/09.jpg" alt="" loading="lazy" decoding="async"><figcaption>09A</figcaption><svg viewBox="0 0 100 125" aria-hidden="true"><ellipse cx="50" cy="62" rx="47" ry="58" pathLength="1"/></svg></figure><figure class=sel style="--k:5"><img src="../assets/proyectos/syl/10.jpg" alt="" loading="lazy" decoding="async"><figcaption>10A</figcaption><svg viewBox="0 0 100 125" aria-hidden="true"><ellipse cx="50" cy="62" rx="47" ry="58" pathLength="1"/></svg></figure><figure class=sel style="--k:6"><img src="../assets/proyectos/syl/11.jpg" alt="" loading="lazy" decoding="async"><figcaption>11A</figcaption><svg viewBox="0 0 100 125" aria-hidden="true"><ellipse cx="50" cy="62" rx="47" ry="58" pathLength="1"/></svg></figure><figure class=sel style="--k:7"><img src="../assets/proyectos/syl/12.jpg" alt="" loading="lazy" decoding="async"><figcaption>12A</figcaption><svg viewBox="0 0 100 125" aria-hidden="true"><ellipse cx="50" cy="62" rx="47" ry="58" pathLength="1"/></svg></figure></div>
+      <span class="cflecha" aria-hidden="true"></span>
+      <div class="cdest"><b>Lo mejor de la sesión, en tu calendario.</b><div class="mcal"><div class="ms"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i></div><div class="mg"><span class="p" style="--k:0;background-image:url(../assets/proyectos/syl/02.jpg)"></span><span></span><span class="p" style="--k:1;background-image:url(../assets/proyectos/syl/04.jpg)"></span><span></span><span class="p" style="--k:2;background-image:url(../assets/proyectos/syl/05.jpg)"></span><span></span><span></span><span class="p" style="--k:3;background-image:url(../assets/proyectos/syl/07.jpg)"></span><span></span><span class="p" style="--k:4;background-image:url(../assets/proyectos/syl/09.jpg)"></span><span></span><span class="p" style="--k:5;background-image:url(../assets/proyectos/syl/10.jpg)"></span><span></span><span></span><span class="p" style="--k:6;background-image:url(../assets/proyectos/syl/11.jpg)"></span><span></span><span class="p" style="--k:7;background-image:url(../assets/proyectos/syl/12.jpg)"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div></div>
+    <p class="nota">Ejemplo con fotos de producto reales de SYL Drinks</p>
   </div></section>
 
   <section class="sec"><div class="wrap">
     <span class="kick">Reels</span><h2 class="h2 rv">Tu negocio, en movimiento.</h2>
     <p class="lede rv" style="margin-top:16px">Video de tu propio negocio para reels, en lugar de material genérico.</p>
-    <div class="reels rv"><div class="reel"><div class="rb"><i></i></div><img src="../assets/proyectos/syl/08.jpg" alt="" loading="lazy" decoding="async"><span class="rp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Reel</span></div><div class="reel"><div class="rb"><i></i></div><img src="../assets/proyectos/syl/03.jpg" alt="" loading="lazy" decoding="async"><span class="rp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Reel</span></div><div class="reel"><div class="rb"><i></i></div><img src="../assets/proyectos/syl/12.jpg" alt="" loading="lazy" decoding="async"><span class="rp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Reel</span></div></div><p class="nota">Ejemplo con fotos de producto reales de SYL Drinks</p>
+    <div class="tres" id="tres"><div class="cel"><div><div class="rb"><i></i></div><img src="../assets/proyectos/syl/08.jpg" alt="" loading="lazy" decoding="async"><span class="rp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>syl_mx_</span></div></div><div class="cel"><div><div class="rb"><i></i></div><img src="../assets/proyectos/syl/03.jpg" alt="" loading="lazy" decoding="async"><span class="rp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>syl_mx_</span></div></div><div class="cel"><div><div class="rb"><i></i></div><img src="../assets/proyectos/syl/07.jpg" alt="" loading="lazy" decoding="async"><span class="rp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>syl_mx_</span></div></div></div><p class="nota">Ejemplo con fotos de producto reales de SYL Drinks</p>
   </div></section>
 
   <section class="sec"><div class="wrap"><span class="kick">Cada mes</span><h2 class="h2 rv">El mismo proceso, mes con mes.</h2><div class="ruta"><div><i>1</i><b>Plan del mes</b><p>Armamos el calendario y lo que vamos a grabar: qué decir, a quién y cuándo.</p></div><div><i>2</i><b>Sesión y producción</b><p>Vamos a tu negocio a hacer foto y video, y con eso diseñamos, escribimos y editamos cada pieza.</p></div><div><i>3</i><b>Tu aprobación</b><p>Te mostramos todo antes de publicarlo y lo ajustamos con tus comentarios.</p></div><div><i>4</i><b>Publicación</b><p>Programamos cada pieza y sale el día y a la hora planeados.</p></div><div><i>5</i><b>Revisión</b><p>Medimos qué funcionó y ajustamos el siguiente mes.</p></div></div></div></section>
@@ -308,7 +354,7 @@ document.addEventListener('click',ev=>{const a=ev.target.closest('[data-ev]');if
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // apariciones
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -15% 0px'});
-document.querySelectorAll('.rv,.ruta,.cal').forEach(x=>io.observe(x));
+document.querySelectorAll('.rv,.ruta,.cal,.cto,.tres').forEach(x=>io.observe(x));
 // ── portada: perfil real en la pantalla del celular (mismo código que la landing), abanico que se abre al cargar y profundidad con el cursor
 const IGI={g:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>',
     r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
@@ -373,6 +419,8 @@ f.addEventListener('submit',async ev=>{ev.preventDefault();if(enviando||!valida(
   document.getElementById('fin').focus({preventScroll:true})});
 f.querySelectorAll('.inp').forEach(inp=>inp.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const hs=[...steps[i].querySelectorAll('.inp')],k=hs.indexOf(inp);if(k<hs.length-1){ev.preventDefault();hs[k+1].focus()}}));
 show(0);
+
+(()=>{const t=document.getElementById('tres');if(t&&matchMedia('(max-width:640px)').matches){const c=t.children[1];t.scrollLeft=c.offsetLeft-(t.clientWidth-c.offsetWidth)/2}})();
 </script>
 </body>
 </html>
