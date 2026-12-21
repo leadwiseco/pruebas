@@ -1729,12 +1729,12 @@ footer nav a{text-decoration:none}
         <article class="pcd lgl"><i class="phalo g" aria-hidden="true"></i><i class="phalo" aria-hidden="true"></i>
           <h3>Estándar</h3><p class="ptg">Tus redes al día con las fotos que ya tienes.</p>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>12 publicaciones al mes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Diseño, texto y programación: lo hacemos nosotros</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Con las fotos que ya tienes o nos mandas</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Tú solo apruebas</span></li></ul>
-          <a href="#contacto" class="btn ghost" data-plan="Estándar">Quiero Estándar</a>
+          <a href="estandar/" class="btn ghost" data-plan="Estándar">Quiero Estándar</a>
         </article>
         <article class="pcd pro lgl"><i class="phalo g" aria-hidden="true"></i><i class="phalo" aria-hidden="true"></i>
           <h3>Pro</h3><p class="ptg">Contenido nuevo, hecho en tu negocio.</p>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Todo lo de Estándar</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Una sesión de foto y video al mes en tu negocio</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>4 horas con fotógrafo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Reels con material de tu propio negocio</span></li></ul>
-          <a href="#contacto" class="btn" data-plan="Pro">Quiero Pro</a>
+          <a href="pro/" class="btn" data-plan="Pro">Quiero Pro</a>
         </article>
       </div>
     </div>
@@ -2591,8 +2591,9 @@ function irA(sel){
     const inp=fbox.querySelector('.fstep.on input.inp');if(inp&&matchMedia('(hover:hover)').matches)inp.focus({preventScroll:true})};
   addEventListener('scrollend',alLlegar,{once:true});setTimeout(alLlegar,1400);
 }
-// el plan elegido en Planes viaja con el formulario
-document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{data.plan=a.dataset.plan}));
+// botones de Planes: llevan a la página de cada plan y cuentan el clic en el embudo (misma visita que la página del plan)
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{try{const sid=sessionStorage.lwsid||(sessionStorage.lwsid=Math.random().toString(36).slice(2,10));
+  fetch(ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({evento:'clic_plan',plan:a.dataset.plan,paso:'',sid,ref:'landing',cel:matchMedia('(max-width:734px)').matches})})}catch(e){}}));
 document.querySelectorAll('a[href="#contacto"]:not([data-close])').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#contacto');ponTab('nos');irA('#contacto')}));
 // ── formulario por pasos ──
 const f=document.getElementById('f'),steps=[...f.querySelectorAll('.fstep')],total=steps.length-1;

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plan Pro · LeadWise</title>
+<meta name="description" content="Plan Pro de LeadWise: Todo lo de Estándar, más una sesión de foto y video al mes en tu negocio, para que cada publicación muestre lo tuyo.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Plan Pro · LeadWise">
+<meta property="og:description" content="Todo lo de Estándar, más una sesión de foto y video al mes en tu negocio, para que cada publicación muestre lo tuyo.">
+<meta property="og:image" content="https://leadwise.mx/assets/img/og-leadwise-v2.png">
+<meta property="og:url" content="https://leadwise.mx/pro/">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Jost:wght@600&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#000;--card:#111112;--txt:#fff;--sub:rgba(255,255,255,.66);--dim:rgba(255,255,255,.42);--line:rgba(255,255,255,.1);
+  --marino:#2A4778;--cielo:#9BBBE0;--acento:linear-gradient(135deg,#2A4778,#9BBBE0);--ease:cubic-bezier(.2,0,0,1);--out:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,5vw,40px)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 Geist,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.q{font-family:Jost,Geist,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+.kick{font:400 12px 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;background:#fff;color:#000;font:600 16px Geist,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease),background .3s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid rgba(255,255,255,.28)}
+@media (hover:hover){.btn:hover{background:#DCE8F5}.btn.ghost:hover{background:rgba(255,255,255,.08)}}
+.btn:focus-visible,.inp:focus-visible,summary:focus-visible{outline:2px solid var(--cielo);outline-offset:3px}
+/* menú */
+.nav{position:sticky;top:0;z-index:20;background:linear-gradient(#000 40%,rgba(0,0,0,0))}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav .wm{display:inline-flex;color:#fff}.nav .wmi{height:15px;width:auto;fill:currentColor}.nav .wmi .l{display:none}
+.nav nav{display:flex;gap:22px;align-items:center;font-size:14px}
+.nav nav a{color:var(--sub);text-decoration:none}.nav nav a.btn{color:#000;padding:10px 18px;font-size:14px}
+@media (max-width:560px){.nav nav a.vuelve{display:none}}
+/* portada: degradado completo de la marca */
+.hero{position:relative;padding:clamp(60px,12vh,120px) 0 clamp(70px,12vh,120px);background:linear-gradient(180deg,#000 0%,#07101F 30%,#1A3460 78%,#2A4778 100%)}
+.hero h1{margin:14px 0 0;max-width:15ch;font-size:clamp(44px,7vw,88px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
+.hero .lede{margin:24px 0 0;max-width:46ch;color:rgba(255,255,255,.78);font-size:clamp(18px,1.8vw,21px);text-wrap:pretty}
+.hero .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.sec{padding:clamp(80px,12vh,130px) 0 0}
+.sec h2{margin:10px 0 0;font-size:clamp(32px,4.2vw,52px);line-height:1.04;letter-spacing:-.04em;max-width:20ch;text-wrap:balance}
+.sec .sub{margin:14px 0 0;color:var(--sub);max-width:52ch;text-wrap:pretty}
+/* incluye + para quién */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.cj{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,3.4vw,38px)}
+.cj h3{margin:0 0 20px;font-size:22px}
+.cj ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.cj li{display:flex;gap:12px;align-items:flex-start;line-height:1.45}
+.cj li svg{flex:none;width:20px;height:20px;margin-top:2px;fill:none;stroke:var(--cielo);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cj.para li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--cielo);margin-top:10px}
+.cj.pro{background:linear-gradient(160deg,#15284a,#0b1426 55%,#111112)}
+/* cada mes */
+.mes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;counter-reset:p}
+.mes div{border-top:1px solid var(--line);padding-top:18px}
+.mes b{display:block;font:600 21px Jost,Geist,sans-serif;letter-spacing:-.02em}
+.mes b::before{counter-increment:p;content:counter(p) " ";color:var(--cielo)}
+.mes p{margin:8px 0 0;color:var(--sub);font-size:15px}
+/* ejemplo */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:36px}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#111}
+/* preguntas */
+.faq{margin-top:30px;max-width:780px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:600 19px Jost,Geist,sans-serif;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--cielo);font:400 24px/1 Geist,sans-serif;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;color:var(--sub);max-width:60ch}
+/* formulario */
+#empezar{scroll-margin-top:70px}
+.fsec{padding:clamp(90px,14vh,150px) 0 clamp(90px,14vh,140px);text-align:center}
+.fbox{max-width:620px;margin:36px auto 0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,5vw,44px)}
+.fhead{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.fhead span+span{font:400 12px 'Geist Mono',monospace;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.prog{height:4px;border-radius:4px;background:var(--line);margin:18px 0 34px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acento);border-radius:4px;transition:width .7s var(--out)}
+.fstep{display:none}.fstep.on{display:block;animation:entra .45s var(--out) both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+.q{display:block;font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin-bottom:22px;text-wrap:balance}
+.fstep small{display:block;margin:-12px 0 20px;color:var(--dim);font-size:14px}
+.inp{width:100%;font:inherit;font-size:18px;color:var(--txt);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 18px;outline:none;transition:border-color .2s}
+.inp+.inp{margin-top:10px}
+.inp:focus{border-color:var(--cielo)}.inp.bad{border-color:#ff7a9e}
+.err{min-height:22px;margin-top:10px;font-size:14px;color:#ff7a9e}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.fback{background:none;border:0;color:var(--sub);font:inherit;font-size:15px;cursor:pointer;padding:10px 0}
+.frow .btn{min-width:150px;margin-left:auto}
+.priv{margin:16px 0 0;font-size:13px;color:var(--dim);text-align:center}
+.priv a{color:var(--sub)}
+.done{text-align:center;padding:10px 0}
+.done .ok{width:64px;height:64px;border-radius:50%;margin:0 auto 22px;background:var(--acento);display:grid;place-items:center}
+.done .ok svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.done h3{margin:0;font-size:clamp(26px,3.4vw,34px)}
+.done p{margin:14px auto 26px;color:var(--sub);max-width:38ch}
+.otro{margin-top:30px;color:var(--sub);font-size:15px}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--sub);text-decoration:none}
+@media (max-width:860px){.mes{grid-template-columns:1fr 1fr}.gal{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.dos{grid-template-columns:1fr}.mes{grid-template-columns:1fr}.gal{gap:6px}.gal img{border-radius:8px}.hero .acc{flex-direction:column}.hero .acc .btn{width:100%}}
+</style>
+</head>
+<body>
+<!-- generado por planes/generar.py: no editar a mano -->
+<header class="nav"><div class="wrap"><a href="../" class="wm" aria-label="LeadWise, inicio"><svg class="wmi" viewBox="0 0 151.69 65.64" aria-hidden="true"><path class="m" d="M0 0L18 0L38.5 56.3L41.89 65.64L41.89 65.64L23.89 65.64Z"/><path class="m" d="M36 0L54 0L69.8 43.41L84.64 2.63L85.6 0L101.68 0L102.64 2.63L117.69 43.97L133.69 0L151.69 0L127.8 65.64L107.57 65.64L93.64 27.36L79.71 65.64L59.89 65.64Z"/><path class="l" d="M68.97 66.75Q61.76 66.75 56.53 63.61Q51.31 60.46 48.49 54.64Q45.67 48.81 45.67 41.05Q45.67 33.28 48.49 27.5Q51.31 21.73 56.49 18.54Q61.66 15.35 68.69 15.35Q75.35 15.35 80.43 18.44Q85.52 21.54 88.34 27.37Q91.16 33.19 91.16 41.42V43.91H55.84Q56.21 51.13 59.68 54.73Q63.14 58.34 69.06 58.34Q73.41 58.34 76.27 56.3Q79.14 54.27 80.25 50.85L90.42 51.5Q88.48 58.34 82.79 62.54Q77.1 66.75 68.97 66.75ZM55.84 36.52H80.8Q80.34 29.95 77.06 26.81Q73.78 23.67 68.69 23.67Q63.42 23.67 60.05 26.95Q56.67 30.23 55.84 36.52Z"/><path class="l" d="M111.59 66.75Q103.91 66.75 99.34 63.24Q94.76 59.72 94.76 53.34Q94.76 46.96 98.6 43.41Q102.44 39.85 110.48 38.27L127.4 35.04Q127.4 29.31 124.72 26.49Q122.03 23.67 116.77 23.67Q112.05 23.67 109.37 25.75Q106.69 27.83 105.67 31.9L95.59 31.25Q96.98 23.85 102.48 19.6Q107.98 15.35 116.77 15.35Q126.75 15.35 131.97 20.66Q137.2 25.98 137.2 35.59V54.73Q137.2 56.49 137.8 57.18Q138.4 57.87 139.79 57.87H141.54V65.64Q141.08 65.73 140.06 65.82Q139.05 65.92 137.94 65.92Q134.79 65.92 132.53 64.9Q130.26 63.88 129.15 61.53Q128.04 59.17 128.04 55.19L129.06 55.66Q128.32 58.89 125.87 61.39Q123.42 63.88 119.68 65.32Q115.93 66.75 111.59 66.75ZM113.16 58.98Q117.6 58.98 120.74 57.27Q123.88 55.56 125.64 52.51Q127.4 49.46 127.4 45.58V42.43L112.97 45.21Q108.54 46.04 106.73 47.84Q104.93 49.65 104.93 52.42Q104.93 55.56 107.1 57.27Q109.28 58.98 113.16 58.98Z"/><path class="l" d="M163.36 66.75Q157.07 66.75 152.4 63.61Q147.74 60.46 145.29 54.68Q142.84 48.91 142.84 41.05Q142.84 33.19 145.33 27.41Q147.83 21.63 152.45 18.49Q157.07 15.35 163.36 15.35Q168.45 15.35 172.42 17.47Q176.4 19.6 178.43 23.39V0H188.23V65.64H179.08L178.8 58.24Q176.77 62.22 172.65 64.48Q168.54 66.75 163.36 66.75ZM165.95 58.24Q169.92 58.24 172.7 56.21Q175.47 54.18 176.95 50.29Q178.43 46.41 178.43 41.05Q178.43 35.5 176.95 31.66Q175.47 27.83 172.7 25.84Q169.92 23.85 165.95 23.85Q160.03 23.85 156.52 28.43Q153.01 33 153.01 41.05Q153.01 49 156.52 53.62Q160.03 58.24 165.95 58.24Z"/><path class="l" d="M283.27 65.64V16.46H293.07V65.64ZM283.08 9.34V-0.46H293.25V9.34Z"/><path class="l" d="M321.73 66.75Q314.61 66.75 309.85 64.62Q305.09 62.5 302.59 58.75Q300.09 55.01 299.73 50.11L309.8 49.65Q310.54 53.71 313.22 56.12Q315.9 58.52 321.73 58.52Q326.35 58.52 328.8 57.04Q331.25 55.56 331.25 52.33Q331.25 50.48 330.42 49.28Q329.59 48.07 327.18 47.2Q324.78 46.32 320.06 45.49Q312.85 44.1 308.83 42.2Q304.81 40.31 303.15 37.49Q301.48 34.67 301.48 30.6Q301.48 23.85 306.57 19.6Q311.65 15.35 321.27 15.35Q328.02 15.35 332.36 17.61Q336.71 19.88 338.92 23.57Q341.14 27.27 341.61 31.53L331.53 32.08Q331.44 29.77 330.28 27.83Q329.12 25.89 326.91 24.73Q324.69 23.57 321.08 23.57Q316.27 23.57 313.96 25.42Q311.65 27.27 311.65 30.23Q311.65 32.45 312.58 33.84Q313.5 35.22 315.81 36.1Q318.12 36.98 322.01 37.63Q329.49 38.83 333.75 40.72Q338 42.62 339.71 45.44Q341.42 48.26 341.42 52.23Q341.42 59.17 336.01 62.96Q330.6 66.75 321.73 66.75Z"/><path class="l" d="M368.51 66.75Q361.3 66.75 356.07 63.61Q350.85 60.46 348.03 54.64Q345.21 48.81 345.21 41.05Q345.21 33.28 348.03 27.5Q350.85 21.73 356.03 18.54Q361.2 15.35 368.23 15.35Q374.89 15.35 379.97 18.44Q385.06 21.54 387.88 27.37Q390.7 33.19 390.7 41.42V43.91H355.38Q355.75 51.13 359.22 54.73Q362.68 58.34 368.6 58.34Q372.95 58.34 375.81 56.3Q378.68 54.27 379.79 50.85L389.96 51.5Q388.02 58.34 382.33 62.54Q376.64 66.75 368.51 66.75ZM355.38 36.52H380.34Q379.88 29.95 376.6 26.81Q373.32 23.67 368.23 23.67Q362.96 23.67 359.59 26.95Q356.21 30.23 355.38 36.52Z"/></svg></a>
+  <nav><a class="vuelve" href="../#planes">Ver los dos planes</a><a class="btn" href="#empezar" data-ev="cta_menu">Empezar</a></nav></div></header>
+<main>
+  <section class="hero"><div class="wrap">
+    <span class="kick">Plan Pro</span>
+    <h1>Contenido nuevo, hecho en tu negocio.</h1>
+    <p class="lede">Todo lo de Estándar, más una sesión de foto y video al mes en tu negocio, para que cada publicación muestre lo tuyo.</p>
+    <div class="acc"><a class="btn" href="#empezar" data-ev="cta_portada">Empezar con Pro</a><a class="btn ghost" href="https://calendar.app.google/FDhWF7tZoBWmqqYs9" target="_blank" rel="noopener" data-ev="agenda_portada">Agendar llamada</a></div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <span class="kick">Qué incluye</span><h2>Lo que recibes cada mes.</h2>
+    <div class="dos"><div class="cj pro"><h3>Plan Pro</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Todo lo de Estándar</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Una sesión de foto y video al mes en tu negocio</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>4 horas con fotógrafo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Reels con material de tu propio negocio</span></li></ul></div>
+      <div class="cj para"><h3>Es para ti si…</h3><ul><li><span>Tu negocio se luce en persona, pero no tienes fotos ni video que lo muestren.</span></li><li><span>Quieres reels con tu espacio, tu equipo y tus productos reales.</span></li><li><span>Quieres publicar con constancia sin que te quite tiempo.</span></li></ul></div></div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <span class="kick">Cada mes</span><h2>Así trabajamos.</h2>
+    <div class="mes"><div><b>Diagnóstico</b><p>Revisamos tu perfil y a tu competencia para saber desde dónde empezamos.</p></div><div><b>Plan del mes</b><p>Armamos el calendario del mes: qué decir, a quién y cuándo.</p></div><div><b>Producción</b><p>Diseñamos, escribimos y editamos cada pieza, cuidada al detalle.</p></div><div><b>Revisión</b><p>Medimos qué funcionó y ajustamos el siguiente mes.</p></div></div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <span class="kick">Ejemplo real</span><h2>Así se ve el contenido que diseñamos.</h2><p class="sub">Piezas que hicimos para As Ar-T, imprenta en Ciudad de México. En Pro, la base es el material de tu propia sesión.</p>
+    <div class="gal"><img src="../assets/proyectos/asart/06-lanzamiento.jpg" alt="" loading="lazy" decoding="async"><img src="../assets/proyectos/asart/04-foto-texto.jpg" alt="" loading="lazy" decoding="async"><img src="../assets/proyectos/asart/05-cita.jpg" alt="" loading="lazy" decoding="async"><img src="../assets/proyectos/asart/02-promo-semana.jpg" alt="" loading="lazy" decoding="async"><img src="../assets/proyectos/asart/11-detalle-stickers.jpg" alt="" loading="lazy" decoding="async"><img src="../assets/proyectos/asart/12-foto-bloque-cuidados.jpg" alt="" loading="lazy" decoding="async"></div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <span class="kick">Preguntas</span><h2>Lo que nos suelen preguntar.</h2>
+    <div class="faq"><details><summary>¿Cuánto cuesta?</summary><p>Te compartimos el precio en la llamada de 15 minutos, después de ver tu perfil y lo que necesitas.</p></details><details><summary>¿Dónde es la sesión?</summary><p>En tu negocio, una vez al mes: 4 horas con fotógrafo para tu espacio, tu equipo y tus productos.</p></details><details><summary>¿Cuánto tiempo me va a tomar?</summary><p>Recibirnos el día de la sesión y aprobar las publicaciones. Lo demás lo hacemos nosotros.</p></details><details><summary>¿Qué pasa después de enviar mis datos?</summary><p>Revisamos tu perfil y te escribimos por WhatsApp en menos de 24 horas hábiles. Si quieres, agenda de una vez la llamada de 15 minutos.</p></details></div>
+  </div></section>
+  <section class="fsec" id="empezar"><div class="wrap">
+    <span class="kick">Empezar</span><h2 style="margin:10px auto 0;max-width:none;font-size:clamp(36px,5vw,60px);line-height:1.04;letter-spacing:-.045em">Hablemos de tu negocio.</h2>
+    <form class="fbox" id="f" novalidate>
+      <div class="fhead"><span>Plan Pro</span><span id="cnt"></span></div>
+      <div class="prog"><i id="bar"></i></div>
+      <input type="text" name="sitio" id="i-sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="fstep" data-k="nombre"><label class="q" for="i-nombre">¿Cómo te llamas?</label><input class="inp" id="i-nombre" name="nombre" maxlength="60" autocomplete="given-name" enterkeyhint="next" placeholder="Tu nombre"></div><div class="fstep" data-k="negocio"><label class="q" for="i-negocio">Cuéntanos de tu negocio.</label><input class="inp" id="i-negocio" name="negocio" maxlength="80" autocomplete="organization" enterkeyhint="next" placeholder="Nombre del negocio"><input class="inp" id="i-giro" name="giro" maxlength="120" enterkeyhint="next" placeholder="A qué se dedica. Ej. mueblería, consultorio dental"></div><div class="fstep" data-k="ciudad"><label class="q" for="i-ciudad">¿En qué ciudad o colonia está?</label><small>Ahí hacemos la sesión.</small><input class="inp" id="i-ciudad" name="ciudad" maxlength="80" autocomplete="address-level2" enterkeyhint="next" placeholder="Ej. Roma Norte, CDMX"></div><div class="fstep" data-k="email"><label class="q" for="i-email">¿A qué correo te escribimos?</label><input class="inp" id="i-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" autocapitalize="off" enterkeyhint="next" placeholder="nombre@correo.com"></div><div class="fstep" data-k="whatsapp"><label class="q" for="i-wa">¿Y tu WhatsApp?</label><small>10 dígitos. Ahí te escribimos.</small><input class="inp" id="i-wa" name="whatsapp" type="tel" maxlength="20" inputmode="numeric" autocomplete="tel-national" enterkeyhint="send" placeholder="55 1234 5678"></div><div class="fstep" data-k="fin"><div class="done" id="fin" tabindex="-1"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+        <h3>Listo, <span id="gracias-n"></span>.</h3><p>Revisamos tu perfil y te escribimos por WhatsApp en menos de 24 horas hábiles. Si prefieres, elige de una vez un horario para la llamada de 15 minutos.</p>
+        <a class="btn" href="https://calendar.app.google/FDhWF7tZoBWmqqYs9" target="_blank" rel="noopener" data-ev="agenda">Elegir horario</a></div></div>
+      <div class="err" id="err" role="alert" aria-live="assertive"></div>
+      <div class="frow" id="frow"><button type="button" class="fback" id="back">Atrás</button><button type="submit" class="btn" id="next">Continuar</button></div>
+    </form>
+    <p class="priv">Tus datos se quedan con nosotros. No los compartimos con nadie.</p>
+    <p class="otro">¿Buscas otra cosa? Mira el plan <a href="../estandar/" data-ev="otro_plan">Estándar</a>.</p>
+  </div></section>
+</main>
+<footer><div class="wrap"><span>LeadWise · Ciudad de México</span><span><a href="https://www.instagram.com/leadwise.co/" target="_blank" rel="noopener">Instagram</a> · <a href="../">Inicio</a></span></div></footer>
+<script>
+const ENDPOINT="https://script.google.com/macros/s/AKfycbxErHk_ImI-VBKWJc44HORdhUgXQ8r4_0_qYvEKdAAFvjAzg-RJA2Pgp35gY1LEumZkWw/exec",PLAN="Pro",PASOS=["nombre", "negocio", "ciudad", "email", "whatsapp"];
+// embudo: un id por visita (se guarda solo en esta pestaña) y un evento por paso; nada de datos personales
+const sid=sessionStorage.lwsid||(sessionStorage.lwsid=Math.random().toString(36).slice(2,10));
+const vistos=new Set();
+function evento(ev,paso=''){const k=ev+paso;if(vistos.has(k))return;vistos.add(k);
+  try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({evento:ev,plan:PLAN,paso,sid,ref:document.referrer.slice(0,200),cel:matchMedia('(max-width:734px)').matches})})}catch(e){}}
+evento('vista');
+document.querySelectorAll('[data-ev]').forEach(a=>a.addEventListener('click',()=>evento(a.dataset.ev)));
+// ── formulario por pasos ──
+const f=document.getElementById('f'),steps=[...f.querySelectorAll('.fstep')],total=steps.length-1,data={plan:PLAN};let i=0;
+const bar=document.getElementById('bar'),cnt=document.getElementById('cnt'),err=document.getElementById('err'),back=document.getElementById('back'),next=document.getElementById('next'),frow=document.getElementById('frow');
+const limpia=v=>v.replace(/\s+/g,' ').trim();
+const R={
+  nombre:v=>{v=limpia(v);if(v.length<2)return['Escribe tu nombre para poder seguir.'];if(!/^\p{L}[\p{L}\p{M} '’.-]*$/u.test(v))return['Escribe tu nombre solo con letras.'];return[null,v]},
+  negocio:v=>{v=limpia(v);if(v.length<2)return['Escribe el nombre de tu negocio.'];return[null,v]},
+  giro:v=>{v=limpia(v);if(v.length<3||!/\p{L}/u.test(v))return['Cuéntanos a qué se dedica. Ej. mueblería, consultorio dental.'];return[null,v]},
+  ciudad:v=>{v=limpia(v);if(v.length<2||!/\p{L}/u.test(v))return['Escribe la ciudad o colonia de tu negocio.'];return[null,v]},
+  email:v=>{v=v.trim().toLowerCase();if(!v)return['Escribe tu correo para poder seguir.'];if(!/^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(v)||/\.\./.test(v))return['Revisa tu correo, parece incompleto. Ej. nombre@correo.com'];return[null,v]},
+  whatsapp:v=>{const t=v.trim();if(/[^\d\s\-+().]/.test(t))return['Usa solo números.'];let d=t.replace(/\D/g,'');if(d.length===12&&d.startsWith('52'))d=d.slice(2);else if(d.length===13&&d.startsWith('521'))d=d.slice(3);
+    if(d.length!==10)return[`Deben ser 10 dígitos y llevas ${d.length}.`];if(/^(\d)\1{9}$/.test(d))return['Revisa el número, no parece real.'];return[null,d]}};
+function show(n){steps.forEach((s,k)=>s.classList.toggle('on',k===n));i=n;err.textContent='';
+  bar.style.width=(n<total?Math.round(18+n*(77/(total-1||1))):100)+'%';
+  const ult=n===total-1;cnt.textContent=n<total?(ult?'Última pregunta':`${n+1} de ${total}`):'';
+  back.hidden=n===0;next.textContent=ult?'Enviar':'Continuar';frow.hidden=n===total;
+  if(n<total){if(n>0)evento('paso',PASOS[n]);const inp=steps[n].querySelector('.inp');if(inp&&matchMedia('(hover:hover)').matches&&n>0)inp.focus({preventScroll:true})}}
+function valida(n){for(const inp of steps[n].querySelectorAll('.inp')){const [m,v]=R[inp.name](inp.value);if(m){err.textContent=m;inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');inp.focus({preventScroll:true});return false}inp.classList.remove('bad');data[inp.name]=v}return true}
+f.querySelectorAll('.inp').forEach(inp=>inp.addEventListener('input',()=>{inp.classList.remove('bad');err.textContent=''}));
+// "empezó el formulario" cuenta cuando escribe en la primera pregunta, no al abrir la página
+f.addEventListener('input',()=>evento('paso',PASOS[0]),{once:true});
+back.addEventListener('click',()=>show(Math.max(0,i-1)));
+let enviando=false;
+f.addEventListener('submit',async ev=>{ev.preventDefault();if(enviando||!valida(i))return;
+  if(i<total-1){show(i+1);return}
+  enviando=true;next.disabled=true;next.textContent='Enviando…';
+  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...data,meta:'Plan '+PLAN,novedades:true,sitio:document.getElementById('i-sitio').value,origen:location.href,fecha:new Date().toISOString()})})}catch(e){}
+  evento('envio');document.getElementById('gracias-n').textContent=(data.nombre||'').split(' ')[0];show(total);next.disabled=false;enviando=false;
+  document.getElementById('fin').focus({preventScroll:true})});
+// Enter avanza también en el paso con dos campos
+f.querySelectorAll('.inp').forEach(inp=>inp.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const hs=[...steps[i].querySelectorAll('.inp')],k=hs.indexOf(inp);if(k<hs.length-1){ev.preventDefault();hs[k+1].focus()}}));
+show(0);
+</script>
+</body>
+</html>
