@@ -54,7 +54,7 @@ video,img.pos{display:block;width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:reduce){.pasos li p,.dsk .cuadro{transition:none}}
 </style></head>
 <body>
-<div class="aviso"><div class="wrap">Prueba de la sección "Cómo trabajamos" (página de inicio). Solo el paso 2 tiene su clip; los demás todavía son marcadores.</div></div>
+<div class="aviso"><div class="wrap">Prueba de la sección "Cómo trabajamos" (página de inicio). Los 5 pasos ya tienen su clip.</div></div>
 <div class="relleno">↓ Baja para ver la sección</div>
 
 <section class="dsk" id="dsk"><div class="pin"><div class="wrap">
@@ -77,14 +77,14 @@ video,img.pos{display:block;width:100%;height:100%;object-fit:cover}
 (()=>{
 const C='../assets/proceso/clips/';
 const P=[
- ['Plan del mes','Armamos el calendario y lo que vamos a grabar: qué decir, a quién y cuándo.',null],
+ ['Plan del mes','Armamos el calendario y lo que vamos a grabar: qué decir, a quién y cuándo.','1-plan'],
  ['Sesión y producción','Vamos a tu negocio a hacer foto y video, y con eso diseñamos, escribimos y editamos cada pieza.','2-produccion'],
- ['Tu aprobación','Te mostramos todo antes de publicarlo y lo ajustamos con tus comentarios.',null],
- ['Publicación','Programamos cada pieza y sale el día y a la hora planeados.',null],
- ['Revisión','Medimos qué funcionó y ajustamos el siguiente mes.',null]];
+ ['Tu aprobación','Te mostramos todo antes de publicarlo y lo ajustamos con tus comentarios.','3-aprobacion'],
+ ['Publicación','Programamos cada pieza y sale el día y a la hora planeados.','4-publicacion'],
+ ['Revisión','Medimos qué funcionó y ajustamos el siguiente mes.','5-revision']];
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const marcador=(i,n)=>`<div class="ph"><div>Clip ${i+1} · en producción<b>${n}</b></div></div>`;
-const medio=(c,f)=>quieto?`<img class="pos" src="${C}${c}-${f}.webp?v=3" alt="">`:`<video muted playsinline preload="none" poster="${C}${c}-${f}.webp?v=3" data-src="${C}${c}-${f}.mp4?v=3"></video>`;
+const medio=(c,f)=>quieto?`<img class="pos" src="${C}${c}-${f}.webp?v=4" alt="">`:`<video muted playsinline preload="none" poster="${C}${c}-${f}.webp?v=4" data-src="${C}${c}-${f}.mp4?v=4"></video>`;
 const carga=v=>{if(v&&!v.src&&v.dataset.src){v.src=v.dataset.src}};
 const juega=v=>{if(!v)return;carga(v);v.currentTime=0;const p=v.play();p&&p.catch(()=>{})};
 
