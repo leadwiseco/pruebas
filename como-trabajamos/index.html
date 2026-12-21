@@ -84,7 +84,7 @@ const P=[
  ['Revisión','Medimos qué funcionó y ajustamos el siguiente mes.',null]];
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const marcador=(i,n)=>`<div class="ph"><div>Clip ${i+1} · en producción<b>${n}</b></div></div>`;
-const medio=(c,f)=>quieto?`<img class="pos" src="${C}${c}-${f}.webp" alt="">`:`<video muted playsinline preload="none" poster="${C}${c}-${f}.webp" data-src="${C}${c}-${f}.mp4"></video>`;
+const medio=(c,f)=>quieto?`<img class="pos" src="${C}${c}-${f}.webp?v=2" alt="">`:`<video muted playsinline preload="none" poster="${C}${c}-${f}.webp?v=2" data-src="${C}${c}-${f}.mp4?v=2"></video>`;
 const carga=v=>{if(v&&!v.src&&v.dataset.src){v.src=v.dataset.src}};
 const juega=v=>{if(!v)return;carga(v);v.currentTime=0;const p=v.play();p&&p.catch(()=>{})};
 
