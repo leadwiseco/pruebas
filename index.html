@@ -1606,6 +1606,17 @@ footer nav a{text-decoration:none}
 .pcd.est .ptg{color:#8E8E93}
 .pcd.est .phalo::before{background:conic-gradient(from var(--r),transparent 0 46%,#3A3A3C 62%,#8E8E93 78%,#E5E5EA 88%,#fff 92%,transparent 100%)}
 .pcd.est .phalo.g{opacity:0}.pcd.est:hover .phalo.g{opacity:.45}
+/* celular: tarjetas de planes más compactas (se veían enormes) */
+@media (max-width:734px){
+  .pgr{gap:12px}
+  .pcd{padding:22px 20px 20px;border-radius:22px}
+  .pcd h3{font-size:26px}
+  .pcd .ptg{margin-top:6px;font-size:14px;line-height:1.4}
+  .pcd ul{margin:18px 0 20px;padding-top:16px;gap:9px}
+  .pcd li{gap:10px;font-size:14.5px;line-height:1.35}
+  .pcd li svg{width:16px;height:16px;margin-top:1px}
+  .pcd .btn,.pcd .btn.ghost{align-self:stretch;justify-content:center;padding:12px 18px;font-size:15px}
+}
 @media (hover:hover){.pcd.est .btn.ghost:hover{background:#fff;color:#000;border-color:#fff}}
 @media (max-width:734px){.pgr{grid-template-columns:1fr;gap:14px}.pcd{border-radius:22px}.pcd .btn{align-self:stretch;justify-content:center}}
 /* ===== Jost en encabezados y frases destacadas (manual de marca v2). El logotipo, las cifras, los botones y los textos siguen en Geist.
