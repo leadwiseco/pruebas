@@ -217,7 +217,14 @@ footer a{color:var(--sub);text-decoration:none}
 .ig3 .itb svg{width:22px;height:22px}
 .ig3 .igr{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:1.5px}
 .ig3 .igr img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.hero{background:linear-gradient(180deg,#000 0%,#070d1b 38%,#14284d 100%)}
+.hero{background:#07101F}
+.hero .bgw{position:absolute;inset:0;pointer-events:none}
+.hero .liq{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 2.2s var(--ease)}
+.hero .liq.on{opacity:1}
+/* el líquido se oscurece hacia abajo hasta el negro de la página, y un poco a la izquierda para que el texto se lea */
+.hero .bgw::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,.1) 45%,rgba(0,0,0,0) 70%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 62%,rgba(0,0,0,.55) 84%,#000 100%)}
+.hero>.wrap{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.hero .liq{transition:none}}
 /* qué incluye */
 .inc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
 .inc div{border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,30px);background:#07080a;display:flex;flex-direction:column;gap:16px;min-height:150px}
@@ -308,8 +315,10 @@ footer a{color:var(--sub);text-decoration:none}
 .tres .cel>.pan{container-type:inline-size}
 .tres .cel>.pan::after{display:none}
 .pan video{position:absolute;left:0;top:0;width:100%;height:calc(100% - 20cqw);object-fit:cover;background:#111}
-.ru{position:absolute;inset:0;z-index:2;color:#fff;font-family:-apple-system,"SF Pro Text",Geist,sans-serif;pointer-events:none;
-  background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 58%,rgba(0,0,0,.55) 80%,rgba(0,0,0,0) 80.1%)}
+.ru{position:absolute;inset:0;z-index:2;color:#fff;font-family:-apple-system,"SF Pro Text",Geist,sans-serif;pointer-events:none}
+/* sombra para leer la interfaz: solo sobre el video y sin cortes, muere justo donde empieza la barra de abajo */
+.ru::before{content:"";position:absolute;left:0;right:0;top:0;bottom:20cqw;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.12) 12%,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 56%,rgba(0,0,0,.14) 70%,rgba(0,0,0,.34) 86%,rgba(0,0,0,.48) 100%)}
 .ru svg{fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ru svg.f,.ru .f{fill:#fff;stroke:none}
 .ru .av{border-radius:50%;object-fit:cover}
@@ -372,7 +381,7 @@ footer a{color:var(--sub);text-decoration:none}
 <header class="nav"><div class="wrap"><a href="../" class="wm" aria-label="LeadWise, inicio"><svg class="wmi" viewBox="0 0 151.69 65.64" aria-hidden="true"><path class="m" d="M0 0L18 0L38.5 56.3L41.89 65.64L41.89 65.64L23.89 65.64Z"/><path class="m" d="M36 0L54 0L69.8 43.41L84.64 2.63L85.6 0L101.68 0L102.64 2.63L117.69 43.97L133.69 0L151.69 0L127.8 65.64L107.57 65.64L93.64 27.36L79.71 65.64L59.89 65.64Z"/><path class="l" d="M68.97 66.75Q61.76 66.75 56.53 63.61Q51.31 60.46 48.49 54.64Q45.67 48.81 45.67 41.05Q45.67 33.28 48.49 27.5Q51.31 21.73 56.49 18.54Q61.66 15.35 68.69 15.35Q75.35 15.35 80.43 18.44Q85.52 21.54 88.34 27.37Q91.16 33.19 91.16 41.42V43.91H55.84Q56.21 51.13 59.68 54.73Q63.14 58.34 69.06 58.34Q73.41 58.34 76.27 56.3Q79.14 54.27 80.25 50.85L90.42 51.5Q88.48 58.34 82.79 62.54Q77.1 66.75 68.97 66.75ZM55.84 36.52H80.8Q80.34 29.95 77.06 26.81Q73.78 23.67 68.69 23.67Q63.42 23.67 60.05 26.95Q56.67 30.23 55.84 36.52Z"/><path class="l" d="M111.59 66.75Q103.91 66.75 99.34 63.24Q94.76 59.72 94.76 53.34Q94.76 46.96 98.6 43.41Q102.44 39.85 110.48 38.27L127.4 35.04Q127.4 29.31 124.72 26.49Q122.03 23.67 116.77 23.67Q112.05 23.67 109.37 25.75Q106.69 27.83 105.67 31.9L95.59 31.25Q96.98 23.85 102.48 19.6Q107.98 15.35 116.77 15.35Q126.75 15.35 131.97 20.66Q137.2 25.98 137.2 35.59V54.73Q137.2 56.49 137.8 57.18Q138.4 57.87 139.79 57.87H141.54V65.64Q141.08 65.73 140.06 65.82Q139.05 65.92 137.94 65.92Q134.79 65.92 132.53 64.9Q130.26 63.88 129.15 61.53Q128.04 59.17 128.04 55.19L129.06 55.66Q128.32 58.89 125.87 61.39Q123.42 63.88 119.68 65.32Q115.93 66.75 111.59 66.75ZM113.16 58.98Q117.6 58.98 120.74 57.27Q123.88 55.56 125.64 52.51Q127.4 49.46 127.4 45.58V42.43L112.97 45.21Q108.54 46.04 106.73 47.84Q104.93 49.65 104.93 52.42Q104.93 55.56 107.1 57.27Q109.28 58.98 113.16 58.98Z"/><path class="l" d="M163.36 66.75Q157.07 66.75 152.4 63.61Q147.74 60.46 145.29 54.68Q142.84 48.91 142.84 41.05Q142.84 33.19 145.33 27.41Q147.83 21.63 152.45 18.49Q157.07 15.35 163.36 15.35Q168.45 15.35 172.42 17.47Q176.4 19.6 178.43 23.39V0H188.23V65.64H179.08L178.8 58.24Q176.77 62.22 172.65 64.48Q168.54 66.75 163.36 66.75ZM165.95 58.24Q169.92 58.24 172.7 56.21Q175.47 54.18 176.95 50.29Q178.43 46.41 178.43 41.05Q178.43 35.5 176.95 31.66Q175.47 27.83 172.7 25.84Q169.92 23.85 165.95 23.85Q160.03 23.85 156.52 28.43Q153.01 33 153.01 41.05Q153.01 49 156.52 53.62Q160.03 58.24 165.95 58.24Z"/><path class="l" d="M283.27 65.64V16.46H293.07V65.64ZM283.08 9.34V-0.46H293.25V9.34Z"/><path class="l" d="M321.73 66.75Q314.61 66.75 309.85 64.62Q305.09 62.5 302.59 58.75Q300.09 55.01 299.73 50.11L309.8 49.65Q310.54 53.71 313.22 56.12Q315.9 58.52 321.73 58.52Q326.35 58.52 328.8 57.04Q331.25 55.56 331.25 52.33Q331.25 50.48 330.42 49.28Q329.59 48.07 327.18 47.2Q324.78 46.32 320.06 45.49Q312.85 44.1 308.83 42.2Q304.81 40.31 303.15 37.49Q301.48 34.67 301.48 30.6Q301.48 23.85 306.57 19.6Q311.65 15.35 321.27 15.35Q328.02 15.35 332.36 17.61Q336.71 19.88 338.92 23.57Q341.14 27.27 341.61 31.53L331.53 32.08Q331.44 29.77 330.28 27.83Q329.12 25.89 326.91 24.73Q324.69 23.57 321.08 23.57Q316.27 23.57 313.96 25.42Q311.65 27.27 311.65 30.23Q311.65 32.45 312.58 33.84Q313.5 35.22 315.81 36.1Q318.12 36.98 322.01 37.63Q329.49 38.83 333.75 40.72Q338 42.62 339.71 45.44Q341.42 48.26 341.42 52.23Q341.42 59.17 336.01 62.96Q330.6 66.75 321.73 66.75Z"/><path class="l" d="M368.51 66.75Q361.3 66.75 356.07 63.61Q350.85 60.46 348.03 54.64Q345.21 48.81 345.21 41.05Q345.21 33.28 348.03 27.5Q350.85 21.73 356.03 18.54Q361.2 15.35 368.23 15.35Q374.89 15.35 379.97 18.44Q385.06 21.54 387.88 27.37Q390.7 33.19 390.7 41.42V43.91H355.38Q355.75 51.13 359.22 54.73Q362.68 58.34 368.6 58.34Q372.95 58.34 375.81 56.3Q378.68 54.27 379.79 50.85L389.96 51.5Q388.02 58.34 382.33 62.54Q376.64 66.75 368.51 66.75ZM355.38 36.52H380.34Q379.88 29.95 376.6 26.81Q373.32 23.67 368.23 23.67Q362.96 23.67 359.59 26.95Q356.21 30.23 355.38 36.52Z"/></svg></a>
   <nav><a class="vuelve" href="../#planes">Ver los dos planes</a><a class="btn" href="#empezar" data-ev="cta_menu">Empezar</a></nav></div></header>
 <main>
-  <section class="hero"><div class="wrap">
+  <section class="hero"><div class="bgw" aria-hidden="true"><canvas class="liq" id="liq"></canvas></div><div class="wrap">
     <div class="rv"><span class="kick">Plan <b>Pro</b></span>
       <h1 class="big" style="margin-top:18px;font-size:clamp(44px,5.4vw,84px)">Llevamos la cámara<br><em>a tu negocio.</em></h1>
       <p class="lede">Cada mes hacemos una sesión de foto y video en tu negocio y, con ese material, planeamos, diseñamos, escribimos y programamos tus publicaciones y tus reels. Tú solo apruebas.</p>
@@ -498,6 +507,57 @@ f.addEventListener('submit',async ev=>{ev.preventDefault();if(enviando||!valida(
   document.getElementById('fin').focus({preventScroll:true})});
 f.querySelectorAll('.inp').forEach(inp=>inp.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const hs=[...steps[i].querySelectorAll('.inp')],k=hs.indexOf(inp);if(k<hs.length-1){ev.preventDefault();hs[k+1].focus()}}));
 show(0);
+
+const reduce=RM;
+(()=>{const cv=document.getElementById('liq');if(!cv)return;
+  const cel=matchMedia('(max-width:734px)');
+  const fallback=()=>{if(cel.matches)return;cv.style.background='linear-gradient(170deg,#07101F 0%,#1C1D1F 45%,#2A4778 85%,#86A6D2 130%)';cv.classList.add('on')};
+  const gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,powerPreference:'low-power'});if(!gl){fallback();return}
+  const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return x};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 uR;uniform float uA,uRe,uM;uniform vec3 uA0,uA1,uA2,uB0,uB1,uB2;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<3;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+vec2 cir(float a,float r){return vec2(cos(a),sin(a))*r;}
+vec3 pal(float f,vec3 c0,vec3 c1,vec3 c2){vec3 c=mix(c0,c1,smoothstep(.1,.7,f));return mix(c,c2,smoothstep(.55,1.,f)*.85);}
+void main(){vec2 uv=gl_FragCoord.xy/uR,p=vec2(uv.x*uR.x/uR.y,uv.y)*1.5*.55;
+  vec2 q=vec2(fbm(p+cir(uA,.9)),fbm(p+vec2(5.2,1.3)-cir(uA+1.7,.8)));
+  vec2 r=vec2(fbm(p+(1.3+uRe*.8)*q+vec2(1.7,9.2)+cir(uA*2.+.4,.55)),fbm(p+(1.3+uRe*.8)*q+vec2(8.3,2.8)-cir(uA*2.+2.3,.5)));
+  float f=smoothstep(.15,.85,fbm(p+(1.5+uRe)*r));
+  vec2 d=normalize(vec2(1.,.45+.35*sin(uA)));
+  float w=(fbm(p*1.3+cir(uA,1.2))-.5)*1.1+(r.x-.5)*.6;
+  float m=smoothstep(-.45,.45,sin(uA-dot(uv-.5,d)*2.2+w*2.));
+  vec3 c=mix(pal(f,uA0,uA1,uA2),pal(f,uB0,uB1,uB2),m);
+  if(uM>.5){float t=1.-uv.y;c=mix(c,vec3(.0784,.1373,.2471),1.-smoothstep(.015,.3,t));
+    c+=(h(gl_FragCoord.xy)-.5)*.012*smoothstep(.015,.1,t);c*=1.-pow(smoothstep(.4,.9,t),1.25);}
+  gl_FragColor=vec4(c,1.);}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){fallback();return}
+  gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  const U={};['uR','uA','uRe','uM','uA0','uA1','uA2','uB0','uB1','uB2'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  // marino es la paleta aprobada del Reel 02; acero es un paso más claro entre marino y cielo donde el blanco aún se lee
+  const PAL={marino:['#07101F','#2A4778','#86A6D2'],acero:['#1A3460','#4C70A8','#A9C4E6']};
+  const c3=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255);
+  // loop de 30 s: marino → ola → acero → ola → marino; sin música respira lento: un ciclo cada 6 s (5 por vuelta)
+  const LOOP=30,PULSO=6;
+  const size=()=>{const k=.5*Math.min(devicePixelRatio||1,2),w=Math.max(2,Math.round(cv.clientWidth*k)),h=Math.max(2,Math.round(cv.clientHeight*k));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}gl.uniform2f(U.uR,cv.width,cv.height);gl.uniform1f(U.uM,0)};
+  const A=PAL.marino.map(c3),B=PAL.acero.map(c3);
+  // una sola forma de líquido para las dos paletas; el frente de color cruza sin parar y su fase es el ángulo del loop: no hay costura
+  const draw=sec=>{const t=((sec%LOOP)+LOOP)%LOOP;
+    gl.uniform1f(U.uA,t/LOOP*6.2831853);gl.uniform1f(U.uRe,.12+.1*Math.sin(t/PULSO*6.2831853));
+    A.forEach((x,i)=>gl.uniform3fv(U['uA'+i],x));B.forEach((x,i)=>gl.uniform3fv(U['uB'+i],x));
+    gl.drawArrays(gl.TRIANGLES,0,3)};
+  let vis=true,raf=0,t0=performance.now()-1000,lastF=0;
+  const now=()=>(performance.now()-t0)/1000;
+  const loop=ts=>{raf=0;if(!vis||document.hidden)return;if(ts-lastF>=32){lastF=ts;draw(now())}raf=requestAnimationFrame(loop)};
+  size();draw(now());requestAnimationFrame(()=>cv.classList.add('on'));
+  new ResizeObserver(()=>{size();draw(now())}).observe(cv);
+  if(reduce)return;
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!raf)raf=requestAnimationFrame(loop)});
+})();
 
 // reels: los tres videos corren solo mientras se ven, con su barra de avance como en Instagram
 (()=>{const t=document.getElementById('tres');if(!t)return;const vs=[...t.querySelectorAll('video')],bs=vs.map(v=>v.parentNode.querySelector('.ru-prog i'));let ve=false;
