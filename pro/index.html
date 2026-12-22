@@ -343,35 +343,28 @@ footer a{color:var(--sub);text-decoration:none}
 .ru-nav svg:nth-child(2){stroke-width:2.3}
 .ru-nav .av{width:6.8cqw;height:6.8cqw}
 .ru-nav::after{content:"";position:absolute;left:50%;bottom:2cqw;width:34cqw;height:1.3cqw;border-radius:1cqw;background:#fff;transform:translateX(-50%)}
-/* qué incluye: un mes en una sola imagen, con lo que recibes anotado encima */
-.mes{position:relative;margin:56px auto 0;max-width:1800px;overflow:hidden}
-.mes img{display:block;width:100%;height:auto;transform:scale(1.08);transition:transform 2.8s cubic-bezier(.16,1,.3,1)}
-.mes.in img{transform:none}
-.mes::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,#000 0,rgba(0,0,0,0) 14%,rgba(0,0,0,0) 82%,#000 100%),linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 32%,rgba(0,0,0,0) 68%,rgba(0,0,0,.5))}
-.ans{position:absolute;inset:0;z-index:2}
-.an{position:absolute;top:var(--y);width:30%;display:flex;align-items:center;gap:clamp(12px,1.4vw,22px);transform:translateY(-50%)}
-.an.l{left:6%;width:31.5%}.an.r{right:6%;width:33%;flex-direction:row-reverse}
-.an .t{flex:none;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform 1.1s var(--out);transition-delay:calc(var(--i)*.22s + .5s)}
-.an.r .t{text-align:right}
-.an b{display:block;font:300 clamp(44px,4.8vw,80px)/.9 Jost,Geist,sans-serif;letter-spacing:-.055em;color:#fff}
-.an span{display:block;margin-top:8px;font:400 11px/1.4 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(220,232,245,.82)}
-.an i{position:relative;flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.75));transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--out);transition-delay:calc(var(--i)*.22s + .9s)}
-.an.r i{background:linear-gradient(270deg,rgba(255,255,255,.18),rgba(255,255,255,.75));transform-origin:right}
-.an i::after{content:"";position:absolute;top:50%;right:-4px;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(155,187,224,.22),0 0 14px rgba(155,187,224,.8)}
-.an.r i::after{right:auto;left:-4px}
-.mes.in .an .t{opacity:1;transform:none}.mes.in .an i{transform:none}
-.mes figcaption{position:absolute;left:0;right:0;bottom:5%;z-index:2;text-align:center;font:400 11px 'Geist Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+/* qué incluye: tríptico de fotos con una frase (como Rivian) y una fila de cifras con línea fina (como Apple Vision Pro) */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px);margin-top:52px}
+.tri figure{margin:0}
+.tri .im{aspect-ratio:4/5;border-radius:clamp(12px,1.2vw,18px);overflow:hidden;background:#111}
+.tri img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--out)}
+.tri figure.in img{transform:none}
+.tri figcaption{margin:clamp(18px,2.2vw,30px) 8px 0;max-width:22ch;font:600 clamp(20px,1.85vw,27px)/1.16 Jost,Geist,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.tri figure:nth-child(2){transition-delay:.12s}.tri figure:nth-child(3){transition-delay:.24s}
+.cif{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3.4vw,56px);margin:clamp(64px,9vw,120px) auto 0;max-width:1060px}
+.cif div{border-top:1px solid rgba(255,255,255,.28);padding-top:clamp(22px,2.6vw,34px)}
+.cif small{display:block;font-size:clamp(15px,1.25vw,18px);color:var(--sub)}
+.cif b{display:block;margin:6px 0 4px;font:600 clamp(40px,4.2vw,60px)/1 Jost,Geist,sans-serif;letter-spacing:-.04em}
+.cif span{display:block;font-size:clamp(15px,1.25vw,18px);color:var(--sub);line-height:1.3}
+.tri+.nota{margin-top:24px}
+.cif+.cond{margin-top:clamp(56px,7vw,96px)}
 @media (max-width:760px){
-  .mes{margin-top:36px}
-  .ans{inset:5% 6% auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 12px}
-  .an,.an.l,.an.r{position:static;width:auto;transform:none;flex-direction:column;align-items:flex-start}
-  .an.r .t{text-align:left}
-  .an i{display:none}
-  .an b{font-size:clamp(36px,11vw,48px)}
-  .an span{font-size:9.5px;letter-spacing:.1em}
+  .tri{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin:40px calc(var(--pad)*-1) 0;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none}
+  .tri::-webkit-scrollbar{display:none}
+  .tri figure{scroll-snap-align:start}
+  .tri figcaption{font-size:21px}
+  .cif{grid-template-columns:1fr 1fr;gap:36px 20px;margin-top:56px}
 }
-@media (prefers-reduced-motion:reduce){.mes img,.an .t,.an i{transition:none}}
 </style>
 </head>
 <body>
@@ -389,10 +382,9 @@ footer a{color:var(--sub);text-decoration:none}
   </div></section>
 
   <section class="sec"><div class="wrap">
-    <span class="kick">Qué incluye</span><h2 class="h2 rv">Todo lo que recibes cada mes.</h2></div>
-    <figure class="mes" id="mes"><picture><source media="(max-width:760px)" srcset="../assets/proyectos/syl/mes-alto.jpg"><img src="../assets/proyectos/syl/mes-ancho.jpg" alt="Sangría preparada de SYL Drinks con limón, toma real de una sesión de producto" loading="lazy" decoding="async"></picture><div class="ans"><div class="an l" style="--y:25%;--i:0"><div class="t"><b>1</b><span>Sesión con fotógrafo</span></div><i></i></div><div class="an l" style="--y:46%;--i:1"><div class="t"><b>15</b><span>Fotos editadas</span></div><i></i></div><div class="an l" style="--y:74%;--i:2"><div class="t"><b>3</b><span>Reels</span></div><i></i></div><div class="an r" style="--y:22%;--i:3"><div class="t"><b>12</b><span>Publicaciones</span></div><i></i></div><div class="an r" style="--y:52%;--i:4"><div class="t"><b>8</b><span>Historias</span></div><i></i></div><div class="an r" style="--y:80%;--i:5"><div class="t"><b>30</b><span>Min de llamada</span></div><i></i></div></div><figcaption>Cada mes · Instagram y Facebook</figcaption></figure>
-    <div class="wrap"><p class="nota">Ejemplo con una toma real de SYL Drinks</p>
-    <div class="cond rv"><div class=""><span class="kick">En cada pieza</span><ul><li>Hasta 2 rondas de cambios</li><li>Un reporte cada mes</li><li>Una llamada de 30 minutos cada mes</li></ul></div><div class="no"><span class="kick">No incluye</span><ul><li>Contestar mensajes</li><li>Anuncios pagados</li><li>TikTok</li></ul></div><div class="ini"><span class="kick">Cómo empezamos</span><p>El servicio y su cobro empiezan con la primera publicación. Las 3 o 4 semanas de preparación van por nuestra cuenta.</p></div></div>
+    <span class="kick">Qué incluye</span><h2 class="h2 rv">Todo lo que recibes cada mes.</h2>
+    <div class="tri"><figure><div class="im"><img src="../assets/proyectos/syl/inc-sesion.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Una sesión al mes con fotógrafo, en tu negocio.</figcaption></figure><figure><div class="im"><img src="../assets/proyectos/syl/inc-foto.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>15 fotos editadas y 3 reels hechos con esa sesión.</figcaption></figure><figure><div class="im"><img src="../assets/proyectos/syl/01.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>12 publicaciones al mes, diseñadas, escritas y programadas.</figcaption></figure></div><p class="nota">Ejemplo con material real de SYL Drinks · Instagram y Facebook</p><div class="cif rv"><div><small>Cada mes</small><b>8</b><span>historias</span></div><div><small>Una llamada de</small><b>30 min</b><span>para revisar tu mes</span></div><div><small>Hasta</small><b>2</b><span>rondas de cambios por pieza</span></div><div><small>Cada mes</small><b>1</b><span>reporte de resultados</span></div></div>
+    <div class="cond rv"><div class="no"><span class="kick">No incluye</span><ul><li>Contestar mensajes</li><li>Anuncios pagados</li><li>TikTok</li></ul></div><div class="ini"><span class="kick">Cómo empezamos</span><p>El servicio y su cobro empiezan con la primera publicación. Las 3 o 4 semanas de preparación van por nuestra cuenta.</p></div></div>
   </div></section>
 
   <section class="sec"><div class="wrap">
@@ -511,8 +503,8 @@ show(0);
 (()=>{const t=document.getElementById('tres');if(!t)return;const vs=[...t.querySelectorAll('video')],bs=vs.map(v=>v.parentNode.querySelector('.ru-prog i'));let ve=false;
   new IntersectionObserver(([x])=>{ve=x.isIntersecting;vs.forEach(v=>{if(ve&&!RM){v.preload='auto';v.play().catch(()=>{})}else v.pause()});if(ve)paso()},{rootMargin:'100px 0px'}).observe(t);
   function paso(){if(!ve)return;vs.forEach((v,k)=>{if(v.duration)bs[k].style.transform=`scaleX(${v.currentTime/v.duration})`});requestAnimationFrame(paso)}})();
-// qué incluye: la imagen del mes aparece y se anotan sus piezas al llegar
-(()=>{const m=document.getElementById('mes');if(!m)return;const o=new IntersectionObserver(([x])=>{if(x.isIntersecting){m.classList.add('in');o.disconnect()}},{threshold:.3});o.observe(m)})();
+// qué incluye: cada foto del tríptico se asienta al aparecer
+(()=>{const fs=document.querySelectorAll('.tri figure');const o=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.25});fs.forEach(f=>o.observe(f))})();
 </script>
 </body>
 </html>
