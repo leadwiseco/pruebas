@@ -2582,7 +2582,7 @@ let brillo=false;
 function ilumina(){brillo=true;fbox.classList.remove('llama');void fbox.offsetWidth;fbox.classList.add('llama')}
 fbox.addEventListener('focusin',e=>{if(!brillo&&e.target.matches('input.inp'))ilumina()});
 // lleva a la sección con su contenido centrado en la pantalla (sin el padding); si no cabe, arriba bajo el menú
-function centra(t){const r=t.getBoundingClientRect(),cs=getComputedStyle(t),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
+function centra(t,ya){const r=t.getBoundingClientRect(),cs=getComputedStyle(t),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
   const nav=(document.querySelector('.nav')||{}).offsetHeight||64,libre=innerHeight-nav,abs=x=>x.getBoundingClientRect().top+scrollY;
   // tramos a centrar, del más completo al más corto: la sección entera; en Planes, si no cabe, las dos tarjetas;
   // y si tampoco (celular), el título con la primera tarjeta. Se usa el primero que quepa
@@ -2590,7 +2590,11 @@ function centra(t){const r=t.getBoundingClientRect(),cs=getComputedStyle(t),pt=p
   if(t.id==='planes'){const g=t.querySelector('.pgr'),hd=t.querySelector('.phd'),c1=t.querySelector('.pcd');
     if(g)T.push([abs(g),abs(g)+g.offsetHeight]);if(hd&&c1)T.push([abs(hd),abs(c1)+c1.offsetHeight]);if(c1)T.push([abs(c1),abs(c1)+c1.offsetHeight])}
   const k=T.find(([a,b])=>b-a<=libre);
-  const y=k?k[0]-nav-(libre-(k[1]-k[0]))/2:T[0][0]-nav-16;scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'})}
+  const y=k?k[0]-nav-(libre-(k[1]-k[0]))/2:T[0][0]-nav-16;scrollTo({top:Math.max(0,y),behavior:reduce||ya?'instant':'smooth'})}
+// al llegar con #planes en la dirección (botón "Ver los dos planes" de las páginas de cada plan) también se centra, no se queda al inicio.
+// Se repite al terminar de cargar porque las imágenes de arriba cambian la posición
+if(location.hash==='#planes'){const t=document.getElementById('planes');if(t){if('scrollRestoration' in history)history.scrollRestoration='manual';
+  requestAnimationFrame(()=>centra(t,true));addEventListener('load',()=>requestAnimationFrame(()=>centra(t,true)),{once:true});document.fonts&&document.fonts.ready.then(()=>centra(t,true))}}
 document.querySelectorAll('a[href^="#"]:not([href="#"]):not([href="#contacto"]):not([data-close])').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t||a.closest('.caso,dialog'))return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));centra(t)}));
 // contacto: la tarjeta cambia de alto al abrir el formulario, así que se calcula con su alto final. Se centra en la pantalla el bloque completo;
 // si no cabe, la pastilla con la tarjeta; si tampoco, solo la tarjeta
