@@ -374,6 +374,16 @@ footer a{color:var(--sub);text-decoration:none}
   .tri figcaption{font-size:21px}
   .cif{grid-template-columns:1fr 1fr;gap:36px 20px;margin-top:56px}
 }
+
+/* una sesión al mes: calendario 3D (Three.js) */
+.c3d{position:relative;margin-top:36px;aspect-ratio:16/10.5;max-width:1180px;margin-left:auto;margin-right:auto}
+.c3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s var(--ease)}
+.c3d.listo canvas{opacity:1}
+.c3d.sin{display:none}
+.c3l{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;margin-top:8px;font:400 12px 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+.c3l span{display:flex;align-items:center;gap:9px}.c3l b{color:#fff;font-weight:500}
+.c3l i{display:block;width:14px;height:12px;border-radius:3px;background:#f3f1ec}.c3l i.r{height:16px;background:#7fa2cf}
+@media (max-width:760px){.c3d{aspect-ratio:1/.92;margin-top:20px;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1)}.c3l{justify-content:flex-start;gap:8px 20px}}
 </style>
 </head>
 <body>
@@ -393,16 +403,107 @@ footer a{color:var(--sub);text-decoration:none}
   <section class="sec"><div class="wrap">
     <span class="kick">Qué incluye</span><h2 class="h2 rv">Todo lo que recibes cada mes.</h2>
     <div class="tri"><figure><div class="im"><img src="../assets/proyectos/syl/inc-sesion.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Una sesión al mes con fotógrafo, en tu negocio.</figcaption></figure><figure><div class="im"><img src="../assets/proyectos/syl/inc-foto.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>15 fotos editadas y 3 reels hechos con esa sesión.</figcaption></figure><figure><div class="im"><img src="../assets/proyectos/syl/01.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>12 publicaciones al mes, diseñadas, escritas y programadas.</figcaption></figure></div><p class="nota">Ejemplo con material real de SYL Drinks · Instagram y Facebook</p><div class="cif rv"><div><small>Cada mes</small><b>8</b><span>historias</span></div><div><small>Una llamada de</small><b>30 min</b><span>para revisar tu mes</span></div><div><small>Hasta</small><b>2</b><span>rondas de cambios por pieza</span></div><div><small>Cada mes</small><b>1</b><span>reporte de resultados</span></div></div>
-    <div class="cond rv"><div class="no"><span class="kick">No incluye</span><ul><li>Contestar mensajes</li><li>Anuncios pagados</li><li>TikTok</li></ul></div><div class="ini"><span class="kick">Cómo empezamos</span><p>El servicio y su cobro empiezan con la primera publicación. Las 3 o 4 semanas de preparación van por nuestra cuenta.</p></div></div>
   </div></section>
 
   <section class="sec"><div class="wrap">
     <span class="kick">Una sesión al mes</span><h2 class="h2 rv">Un día de cámara. Un mes de contenido.</h2>
     <p class="lede rv" style="margin-top:16px">Una sesión con fotógrafo en tu negocio: 15 fotos editadas y 3 reels. Elegimos las mejores tomas y con ellas armamos tu mes.</p>
-    <div class="cto"><div class="hoja" aria-label="Hoja de contactos de una sesión con las mejores tomas marcadas"><figure style="--k:0"><img src="../assets/proyectos/syl/01.jpg" alt="" loading="lazy" decoding="async"><figcaption>01A</figcaption></figure><figure class=sel style="--k:0"><img src="../assets/proyectos/syl/02.jpg" alt="" loading="lazy" decoding="async"><figcaption>02A</figcaption></figure><figure style="--k:0"><img src="../assets/proyectos/syl/03.jpg" alt="" loading="lazy" decoding="async"><figcaption>03A</figcaption></figure><figure class=sel style="--k:1"><img src="../assets/proyectos/syl/04.jpg" alt="" loading="lazy" decoding="async"><figcaption>04A</figcaption></figure><figure class=sel style="--k:2"><img src="../assets/proyectos/syl/05.jpg" alt="" loading="lazy" decoding="async"><figcaption>05A</figcaption></figure><figure style="--k:0"><img src="../assets/proyectos/syl/06.jpg" alt="" loading="lazy" decoding="async"><figcaption>06A</figcaption></figure><figure class=sel style="--k:3"><img src="../assets/proyectos/syl/07.jpg" alt="" loading="lazy" decoding="async"><figcaption>07A</figcaption></figure><figure style="--k:0"><img src="../assets/proyectos/syl/08.jpg" alt="" loading="lazy" decoding="async"><figcaption>08A</figcaption></figure><figure class=sel style="--k:4"><img src="../assets/proyectos/syl/09.jpg" alt="" loading="lazy" decoding="async"><figcaption>09A</figcaption></figure><figure class=sel style="--k:5"><img src="../assets/proyectos/syl/10.jpg" alt="" loading="lazy" decoding="async"><figcaption>10A</figcaption></figure><figure class=sel style="--k:6"><img src="../assets/proyectos/syl/11.jpg" alt="" loading="lazy" decoding="async"><figcaption>11A</figcaption></figure><figure class=sel style="--k:7"><img src="../assets/proyectos/syl/12.jpg" alt="" loading="lazy" decoding="async"><figcaption>12A</figcaption></figure></div>
-      <span class="cflecha" aria-hidden="true"></span>
-      <div class="cdest"><b>Lo mejor de la sesión, en tu calendario.</b><div class="mcal"><div class="ms"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i></div><div class="mg"><span class="p" style="--k:0;background-image:url(../assets/proyectos/syl/02.jpg)"></span><span></span><span class="p" style="--k:1;background-image:url(../assets/proyectos/syl/04.jpg)"></span><span></span><span class="p" style="--k:2;background-image:url(../assets/proyectos/syl/05.jpg)"></span><span></span><span></span><span class="p" style="--k:3;background-image:url(../assets/proyectos/syl/07.jpg)"></span><span></span><span class="p" style="--k:4;background-image:url(../assets/proyectos/syl/09.jpg)"></span><span></span><span class="p" style="--k:5;background-image:url(../assets/proyectos/syl/10.jpg)"></span><span></span><span></span><span class="p" style="--k:6;background-image:url(../assets/proyectos/syl/11.jpg)"></span><span></span><span class="p" style="--k:7;background-image:url(../assets/proyectos/syl/12.jpg)"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div></div>
+    <div class="c3d" id="cal3d" role="img" aria-label="Calendario de enero en 3D: doce publicaciones caen en sus días, tres por semana; tres de ellas son reels"><canvas></canvas></div>
+    <div class="c3l"><span><b id="cal3d-n">0</b>/12 publicaciones en el calendario</span><span><i class="p"></i>Post o carrusel</span><span><i class="r"></i>Reel</span></div>
     <p class="nota">Ejemplo con fotos de producto reales de SYL Drinks</p>
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+    <script>// calendario 3D: losa de aluminio anodizado con los días en relieve; al llegar, cada publicación cae en su día como un bloque
+// de cerámica con la pieza impresa arriba (los reels, más altos y en azul cielo). Three.js se carga solo al acercarse a la sección.
+(()=>{const box=document.getElementById('cal3d');if(!box)return;const cv=box.querySelector('canvas'),cnt=document.getElementById('cal3d-n');
+const SY='../assets/proyectos/syl/',RMq=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// enero de 2027 empieza en viernes; 3 publicaciones por semana (lunes, miércoles y viernes) = 12; 3 de ellas son reels
+const PUB=[[1,'p','01'],[4,'p','05'],[6,'r','r1'],[8,'p','08'],[11,'p','02'],[13,'p','04'],[15,'r','r2'],[18,'p','10'],[20,'p','12'],[22,'p','07'],[25,'r','r3'],[27,'p','09']];
+let empezado=false;
+const io=new IntersectionObserver(([x])=>{if(x.isIntersecting&&!empezado){empezado=true;io.disconnect();arma().catch(()=>box.classList.add('sin'))}},{rootMargin:'400px 0px'});io.observe(box);
+async function arma(){
+  const THREE=await import('three');const {RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeometry.js');const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  await document.fonts.ready;
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+  const chico=matchMedia('(max-width:760px)').matches;R.setPixelRatio(Math.min(devicePixelRatio||1,chico?1.5:1.75));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
+  R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+  const S=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.55;
+  const cam=new THREE.PerspectiveCamera(26,1,.1,200);
+  // ── texturas hechas en canvas: cepillado del aluminio, grano de la cerámica
+  const tex=(w,h,f,rep)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}t.anisotropy=8;return t};
+  const cepillado=tex(1024,1024,(g,w,h)=>{g.fillStyle='#8a8a8a';g.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const y=Math.random()*h,a=Math.random()*.10;g.fillStyle=Math.random()<.5?`rgba(255,255,255,${a})`:`rgba(0,0,0,${a})`;g.fillRect(Math.random()*w-200,y,200+Math.random()*900,Math.random()*1.4+.3)}},[2,2]);
+  const grano=tex(256,256,(g,w,h)=>{const d=g.createImageData(w,h);for(let i=0;i<d.data.length;i+=4){const v=120+Math.random()*70;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0)},[3,3]);
+  // ── medidas (en unidades de escena)
+  const CW=1.1,CD=1.25,G=.12,COLS=7,ROWS=5,M=.45,HEAD=1.35;
+  const GW=COLS*CW+(COLS-1)*G,GD=ROWS*CD+(ROWS-1)*G,SW=GW+2*M,SD=GD+2*M+HEAD,SH=.36;
+  const x0=-GW/2,z0=-SD/2+M+HEAD;
+  const celda=d=>{const k=d+3;return{c:k%7,r:Math.floor(k/7)}};
+  const pos=(c,r)=>[x0+c*(CW+G)+CW/2,z0+r*(CD+G)+CD/2];
+  const grupo=new THREE.Group();S.add(grupo);
+  // losa
+  const losa=new THREE.Mesh(new RoundedBoxGeometry(SW,SH,SD,6,.2),new THREE.MeshPhysicalMaterial({color:0x111a2b,metalness:.55,roughness:.5,roughnessMap:cepillado,bumpMap:cepillado,bumpScale:.4,clearcoat:.25,clearcoatRoughness:.4}));
+  losa.position.y=-SH/2;losa.receiveShadow=true;losa.castShadow=true;grupo.add(losa);
+  // días en relieve
+  const mtDia=new THREE.MeshPhysicalMaterial({color:0x18233a,metalness:.2,roughness:.78,roughnessMap:grano,bumpMap:grano,bumpScale:.15});
+  const mtFuera=new THREE.MeshPhysicalMaterial({color:0x0e1524,metalness:.2,roughness:.85,roughnessMap:grano});
+  const gDia=new RoundedBoxGeometry(CW,.07,CD,3,.035),dias={};
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const d=r*7+c-3,dentro=d>=1&&d<=31;const m=new THREE.Mesh(gDia,dentro?mtDia.clone():mtFuera);const [x,z]=pos(c,r);m.position.set(x,.035,z);m.receiveShadow=true;grupo.add(m);if(dentro)dias[d]=m}
+  // números, días de la semana y mes impresos arriba (una sola textura transparente)
+  const s=2048/SW,impreso=tex(2048,Math.round(SD*s),(g,w,h)=>{const X=x=>(x+SW/2)*s,Z=z=>(z+SD/2)*s;
+    g.fillStyle='rgba(220,232,245,.92)';g.font=`600 ${Math.round(.5*s)}px Jost, Geist, sans-serif`;g.textBaseline='alphabetic';g.fillText('Enero',X(x0),Z(-SD/2+M+.62));
+    g.fillStyle='rgba(155,187,224,.75)';g.font=`400 ${Math.round(.22*s)}px "Geist Mono", monospace`;const t='2027 · 12 PUBLICACIONES';g.fillText(t,X(-x0)-g.measureText(t).width,Z(-SD/2+M+.62));
+    g.fillStyle='rgba(255,255,255,.42)';g.font=`500 ${Math.round(.19*s)}px "Geist Mono", monospace`;['L','M','M','J','V','S','D'].forEach((l,c)=>{const [x]=pos(c,0);g.fillText(l,X(x-CW/2+.1),Z(z0-.2))});
+    g.font=`500 ${Math.round(.22*s)}px "Geist Mono", monospace`;
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const d=r*7+c-3,[x,z]=pos(c,r);const txt=d<1?String(31+d):String(d);g.fillStyle=d<1?'rgba(255,255,255,.16)':'rgba(255,255,255,.55)';g.fillText(txt,X(x-CW/2+.1),Z(z-CD/2+.3))}});
+  impreso.colorSpace=THREE.SRGBColorSpace;
+  const capa=new THREE.Mesh(new THREE.PlaneGeometry(SW,SD),new THREE.MeshBasicMaterial({map:impreso,transparent:true,depthWrite:false}));capa.rotation.x=-Math.PI/2;capa.position.y=.072;grupo.add(capa);
+  // sombra suave en el piso
+  const piso=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.55}));piso.rotation.x=-Math.PI/2;piso.position.y=-SH-.002;piso.receiveShadow=true;S.add(piso);
+  // luces
+  const sol=new THREE.DirectionalLight(0xffffff,2.4);sol.position.set(-5,11,7);sol.castShadow=true;sol.shadow.mapSize.set(chico?1024:2048,chico?1024:2048);
+  Object.assign(sol.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sol.shadow.radius=5;sol.shadow.bias=-.0004;sol.shadow.normalBias=.02;S.add(sol);
+  const rel=new THREE.DirectionalLight(0x9bbbe0,.9);rel.position.set(8,4,-6);S.add(rel);
+  S.add(new THREE.HemisphereLight(0xdce8f5,0x05070c,.35));
+  // ── bloques: cerámica blanca (posts) y azul cielo (reels), con la pieza impresa en la cara de arriba
+  const carga=new THREE.TextureLoader();
+  const redondo=(w,d,rad)=>{const sh=new THREE.Shape(),x=-w/2,y=-d/2;sh.moveTo(x+rad,y);sh.lineTo(x+w-rad,y);sh.quadraticCurveTo(x+w,y,x+w,y+rad);sh.lineTo(x+w,y+d-rad);sh.quadraticCurveTo(x+w,y+d,x+w-rad,y+d);sh.lineTo(x+rad,y+d);sh.quadraticCurveTo(x,y+d,x,y+d-rad);sh.lineTo(x,y+rad);sh.quadraticCurveTo(x,y,x+rad,y);
+    const g=new THREE.ShapeGeometry(sh,8),p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+w/2)/w,(p.getY(i)+d/2)/d);return g};
+  const BW=.86,BD=1.02,TW=.78,TD=.94,gTapa=redondo(TW,TD,.05);
+  const mtPost=new THREE.MeshPhysicalMaterial({color:0xf3f1ec,roughness:.38,roughnessMap:grano,clearcoat:.6,clearcoatRoughness:.25});
+  const mtReel=new THREE.MeshPhysicalMaterial({color:0x7fa2cf,roughness:.3,metalness:.05,clearcoat:.9,clearcoatRoughness:.15});
+  const bloques=PUB.map(([d,t,img],i)=>{const alto=t==='r'?.5:.15,g=new THREE.Group();
+    const cuerpo=new THREE.Mesh(new RoundedBoxGeometry(BW,alto,BD,4,.06),t==='r'?mtReel:mtPost);cuerpo.castShadow=true;cuerpo.receiveShadow=true;cuerpo.position.y=alto/2;g.add(cuerpo);
+    const tx=carga.load(t==='r'?`${SY}reels/${img}.jpg`:`${SY}${img}.jpg`,x=>{const a=x.image.width/x.image.height,b=TW/TD;if(a<b){x.repeat.set(1,a/b);x.offset.set(0,(1-a/b)/2)}else{x.repeat.set(b/a,1);x.offset.set((1-b/a)/2,0)}pinta()});
+    tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;
+    const tapa=new THREE.Mesh(gTapa,new THREE.MeshPhysicalMaterial({map:tx,roughness:.32,clearcoat:1,clearcoatRoughness:.12}));tapa.rotation.x=-Math.PI/2;tapa.position.y=alto+.002;g.add(tapa);
+    const {c,r}=celda(d),[x,z]=pos(c,r);g.position.set(x,.07,z);g.visible=false;grupo.add(g);
+    return{g,d,t0:.45+i*.24,rot:(Math.random()-.5)*.9,y0:.07}});
+  // ── cámara: encuadre que se ajusta al ancho del contenedor
+  // la cámara se aleja lo justo para que la losa completa quepa en el ancho y el alto del recuadro, con un ángulo de 3/4 suave
+  const DIR=new THREE.Vector3(.16,.84,.52).normalize(),RAD=Math.hypot(SW,SD)/2;
+  const tam=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);const a=w/h;cam.aspect=a;cam.fov=24;
+    const v=cam.fov*Math.PI/180,hz=2*Math.atan(Math.tan(v/2)*a),dist=RAD/Math.sin(Math.min(v*1.18,hz)/2)*.9;
+    cam.position.copy(DIR).multiplyScalar(dist);cam.lookAt(0,0,.15);cam.updateProjectionMatrix();pinta()};
+  // ── animación: caída con gravedad, aplastón al tocar y destello en el día
+  let t0=0,corre=false,raf=0,px=0,py=0,tx=0,ty=0,listos=0;
+  const sale=x=>1-Math.pow(1-x,3);
+  function cuadro(now){raf=0;const t=(now-t0)/1000;let sigue=false,n=0;
+    bloques.forEach(b=>{const u=t-b.t0;if(u<0){b.g.visible=false;sigue=true;return}b.g.visible=true;const CA=.5;
+      if(u<CA){const k=u/CA;b.g.position.y=b.y0+5.2*(1-k*k);b.g.rotation.y=b.rot*(1-sale(k));b.g.scale.set(1,1,1);sigue=true}
+      else{const v=u-CA,amo=Math.exp(-9*v);b.g.position.y=b.y0;b.g.rotation.y=0;const sq=.2*amo*Math.cos(18*v);b.g.scale.set(1+sq*.35,1-sq,1+sq*.35);
+        const dia=dias[b.d];dia.material.emissive.setHex(0x9bbbe0);dia.material.emissiveIntensity=.55*Math.exp(-3*v)+.06;n++;if(amo>.01||v<1.2)sigue=true}});
+    if(n!==listos){listos=n;if(cnt)cnt.textContent=n}
+    px+=(tx-px)*.08;py+=(ty-py)*.08;grupo.rotation.y=px*.12;grupo.rotation.x=py*.05;if(Math.abs(tx-px)>.001||Math.abs(ty-py)>.001)sigue=true;
+    R.render(S,cam);if(sigue&&ve)raf=requestAnimationFrame(cuadro);else corre=false}
+  const pinta=()=>{if(!raf)raf=requestAnimationFrame(cuadro)};
+  let ve=true;
+  new ResizeObserver(tam).observe(box);tam();
+  const arranca=()=>{if(corre)return;corre=true;t0=performance.now();if(RMq)t0-=60000;pinta()};
+  new IntersectionObserver(([x])=>{ve=x.isIntersecting;if(ve&&x.intersectionRatio>.35)arranca();if(ve)pinta()},{threshold:[0,.35,.6]}).observe(box);
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches)box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;pinta()});
+  box.addEventListener('pointerleave',()=>{tx=ty=0;pinta()});
+  box.classList.add('listo');
+}})();
+</script>
   </div></section>
 
   <section class="sec"><div class="wrap">
