@@ -469,6 +469,10 @@ footer a{color:var(--sub);text-decoration:none}
 .xcmp{display:grid;gap:12px;align-items:end;margin-top:clamp(32px,5vw,56px)}
 .xcmp .cd{border-radius:26px;padding:28px 26px;background:var(--x-sur)}
 .xcmp .cd.cu{background:var(--x-cu-bg);color:var(--x-cu-fg);padding:38px 28px}
+.xcmp .cd.cu{position:relative}
+.xcmp .cd.cu::before{content:"";position:absolute;inset:-5px;border-radius:31px;padding:3px;pointer-events:none;background:conic-gradient(from var(--hr),transparent 0 30%,var(--x-g1) 58%,var(--x-g2) 80%,var(--x-g3) 94%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gira 6s linear infinite;filter:drop-shadow(0 0 10px var(--x-g2)) drop-shadow(0 0 3px var(--x-g3))}
+@media (prefers-reduced-motion:reduce){.xcmp .cd.cu::before{animation:none}}
+.xsolo{text-align:center}.xsolo .xcmp{margin-left:auto;margin-right:auto;text-align:left}
 .xcmp h3{margin:0 0 20px;font-size:30px}
 .xcmp ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:15px}
 .xcmp li{display:flex;gap:10px;align-items:flex-start;line-height:1.3}
@@ -526,13 +530,13 @@ footer a{color:var(--sub);text-decoration:none}
   .xh7{padding-top:96px}
   .xh7 .bgi img{width:30vw!important}.xh7 .bgi img:nth-child(n+5){display:none}.xh7 .bgi img:nth-child(2){left:-6%}.xh7 .bgi img:nth-child(4){right:-6%}
 }
-:root{--x-sur:rgba(255,255,255,.07);--x-cu-bg:linear-gradient(165deg,#fff,#DCE8F5 40%,#9BBBE0);--x-cu-fg:#0B1426;--x-cu-ck:#DCE8F5;--x-fill:linear-gradient(#9BBBE0,#fff);--x-dot:#DCE8F5;--x-halo:rgba(220,232,245,.2);
+:root{--x-g1:rgba(255,255,255,.25);--x-g2:#DCE8F5;--x-g3:#fff;--x-sur:rgba(255,255,255,.07);--x-cu-bg:linear-gradient(165deg,#fff,#DCE8F5 40%,#9BBBE0);--x-cu-fg:#0B1426;--x-cu-ck:#DCE8F5;--x-fill:linear-gradient(#9BBBE0,#fff);--x-dot:#DCE8F5;--x-halo:rgba(220,232,245,.2);
   --x-tipk:#fff;--x-tip:rgba(220,232,245,.95);--x-tip2:rgba(155,187,224,.55);
   --bg:#1F3A68;--card:#24437A;--txt:#fff;--sub:rgba(255,255,255,.8);--dim:rgba(255,255,255,.58);--line:rgba(255,255,255,.22)}
 body{background:linear-gradient(180deg,#1F3A68 0,#1F3A68 900px,#2F5290 34%,#3A62A6 52%,#284A85 74%,#16294a 100%)}
 .nav{background:linear-gradient(rgba(22,41,74,.7) 20%,rgba(22,41,74,0))}
 .lede{color:rgba(255,255,255,.84)}.kick b{color:#DCE8F5}
-.btn.luz::before,.fbox::after,.xcmp .cd::before{background:conic-gradient(from var(--hr),transparent 0 46%,#2A4778 60%,#9BBBE0 80%,#DCE8F5 90%,#fff 96%,transparent 100%)}
+.btn.luz::before,.fbox::after{background:conic-gradient(from var(--hr),transparent 0 46%,#2A4778 60%,#9BBBE0 80%,#DCE8F5 90%,#fff 96%,transparent 100%)}
 .fbox{background:linear-gradient(160deg,rgba(155,187,224,.26),rgba(11,20,38,.42) 60%);border-color:rgba(220,232,245,.28);box-shadow:0 40px 120px -40px rgba(7,16,31,.7)}
 .fbox::after{opacity:1;animation-play-state:running}
 .inp{background:rgba(7,16,31,.32);border-color:rgba(255,255,255,.24)}
@@ -540,12 +544,9 @@ body{background:linear-gradient(180deg,#1F3A68 0,#1F3A68 900px,#2F5290 34%,#3A62
 .hero .bgw::after{background:linear-gradient(180deg,rgba(22,41,74,.5) 0%,rgba(22,41,74,0) 20%,rgba(31,58,104,0) 62%,#1F3A68 100%)}
 .xh9 .xpl{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
 .xcmp .cd{position:relative;border:1px solid rgba(220,232,245,.16)}
-.xcmp .cd::before{content:"";position:absolute;inset:-2px;border-radius:28px;padding:2px;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gira 7s linear infinite;filter:drop-shadow(0 0 6px rgba(155,187,224,.7))}
-.xcmp .cd:nth-child(2)::before{animation-delay:-2.3s}.xcmp .cd:nth-child(3)::before{animation-delay:-4.6s}
 .xtxt{text-align:center;max-width:980px}
 .xtxt h2{font-size:clamp(32px,4.8vw,68px);line-height:1.03;letter-spacing:-.035em;margin:18px auto 22px;text-wrap:balance;background:linear-gradient(100deg,#fff 20%,#9BBBE0 60%,#DCE8F5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .xtxt p{margin:0 auto;max-width:56ch;color:var(--sub)}
-@media (prefers-reduced-motion:reduce){.xcmp .cd::before{animation:none}}
 </style>
 </head>
 <body>

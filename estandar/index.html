@@ -305,6 +305,10 @@ footer a{color:var(--sub);text-decoration:none}
 .xcmp{display:grid;gap:12px;align-items:end;margin-top:clamp(32px,5vw,56px)}
 .xcmp .cd{border-radius:26px;padding:28px 26px;background:var(--x-sur)}
 .xcmp .cd.cu{background:var(--x-cu-bg);color:var(--x-cu-fg);padding:38px 28px}
+.xcmp .cd.cu{position:relative}
+.xcmp .cd.cu::before{content:"";position:absolute;inset:-5px;border-radius:31px;padding:3px;pointer-events:none;background:conic-gradient(from var(--hr),transparent 0 30%,var(--x-g1) 58%,var(--x-g2) 80%,var(--x-g3) 94%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gira 6s linear infinite;filter:drop-shadow(0 0 10px var(--x-g2)) drop-shadow(0 0 3px var(--x-g3))}
+@media (prefers-reduced-motion:reduce){.xcmp .cd.cu::before{animation:none}}
+.xsolo{text-align:center}.xsolo .xcmp{margin-left:auto;margin-right:auto;text-align:left}
 .xcmp h3{margin:0 0 20px;font-size:30px}
 .xcmp ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:15px}
 .xcmp li{display:flex;gap:10px;align-items:flex-start;line-height:1.3}
@@ -362,7 +366,7 @@ footer a{color:var(--sub);text-decoration:none}
   .xh7{padding-top:96px}
   .xh7 .bgi img{width:30vw!important}.xh7 .bgi img:nth-child(n+5){display:none}.xh7 .bgi img:nth-child(2){left:-6%}.xh7 .bgi img:nth-child(4){right:-6%}
 }
-:root{--x-sur:#F1F2F4;--x-cu-bg:#0b0b0c;--x-cu-fg:#fff;--x-cu-ck:#0b0b0c;--x-fill:#0b0b0c;--x-dot:#0b0b0c;--x-halo:rgba(0,0,0,.12);--x-tipk:#DCE8F5;--x-tip:rgba(42,71,120,.9);--x-tip2:rgba(155,187,224,.75);
+:root{--x-g1:#2A4778;--x-g2:#4C70A8;--x-g3:#9BBBE0;--x-sur:#F1F2F4;--x-cu-bg:#0b0b0c;--x-cu-fg:#fff;--x-cu-ck:#0b0b0c;--x-fill:#0b0b0c;--x-dot:#0b0b0c;--x-halo:rgba(0,0,0,.12);--x-tipk:#DCE8F5;--x-tip:rgba(42,71,120,.9);--x-tip2:rgba(155,187,224,.75);
   --bg:#fff;--card:#f1f2f4;--txt:#0b0b0c;--sub:rgba(0,0,0,.62);--dim:rgba(0,0,0,.45);--line:rgba(0,0,0,.12)}
 .btn{background:#0b0b0c;color:#fff}.btn.ghost{color:#0b0b0c;border-color:rgba(0,0,0,.25)}
 .btn.luz{background:transparent;color:#0b0b0c}
