@@ -1628,6 +1628,12 @@ footer nav a{text-decoration:none}
 .lnr:not(.v) .ln>span{transform:translateY(135%)}
 @media (prefers-reduced-motion:reduce){.lnr:not(.v) .ln>span{transform:none}}
 .pcd ul{align-content:start}
+/* Estándar: tarjeta blanca (acentos: Digital gris, Estándar blanco, Pro azul) */
+.pcd.est.bla{background:linear-gradient(145deg,#fff,#ececee);color:#0b0b0c}
+.pcd.est.bla .ptg{color:#5c5c61}.pcd.est.bla li svg{stroke:#0b0b0c}
+.pcd.est.bla ul::before{background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,.06))}
+.pcd.est.bla .btn.ghost{background:#0b0b0c;color:#fff;border-color:#0b0b0c}
+@media (hover:hover){.pcd.est.bla .btn.ghost:hover{background:#3a3a3c;color:#fff;border-color:#3a3a3c}}
 /* contacto corto */
 .csub{margin:16px auto 0;max-width:40ch;color:var(--sub);font-size:clamp(16px,1.4vw,19px);text-wrap:pretty}
 .ccard.corta{display:block;max-width:460px;margin-top:34px;padding:0;transition:none}
@@ -1747,17 +1753,17 @@ footer nav a{text-decoration:none}
         <article class="pcd est"><i class="phalo g" aria-hidden="true"></i><i class="phalo" aria-hidden="true"></i>
           <h3>Digital</h3><p class="ptg">Con tus fotos o con diseño 100&nbsp;% digital, sin visitas.</p>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>10 posts o carruseles al mes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Todo a distancia</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Si no tienes fotos, las piezas se hacen con diseño</span></li></ul>
-          <a href="digital/" class="btn ghost" data-plan="Digital">Quiero Digital</a>
+          <a href="digital/" class="btn ghost" data-plan="Digital" aria-label="Más información del plan Digital">Más información</a>
         </article>
-        <article class="pcd est"><i class="phalo g" aria-hidden="true"></i><i class="phalo" aria-hidden="true"></i>
+        <article class="pcd est bla"><i class="phalo g" aria-hidden="true"></i><i class="phalo" aria-hidden="true"></i>
           <h3>Estándar</h3><p class="ptg">Vamos una vez al mes a grabar con celular.</p>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>10 posts o carruseles al mes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>2 reels</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>1 sesión de hasta 3 horas en tu negocio</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>15 fotos editadas</span></li></ul>
-          <a href="estandar/" class="btn ghost" data-plan="Estándar">Quiero Estándar</a>
+          <a href="estandar/" class="btn ghost" data-plan="Estándar" aria-label="Más información del plan Estándar">Más información</a>
         </article>
         <article class="pcd pro"><i class="phalo g" aria-hidden="true"></i><i class="phalo" aria-hidden="true"></i>
           <h3>Pro</h3><p class="ptg">Vamos dos veces al mes a grabar con cámara profesional.</p>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>10 posts o carruseles al mes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>3 reels</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>2 sesiones de 2 horas en tu negocio</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>25 fotos editadas</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Llamada mensual de 30 minutos</span></li></ul>
-          <a href="pro/" class="btn" data-plan="Pro">Quiero Pro</a>
+          <a href="pro/" class="btn" data-plan="Pro" aria-label="Más información del plan Pro">Más información</a>
         </article>
       </div>
     </div>

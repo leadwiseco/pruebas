@@ -380,16 +380,6 @@ footer a{color:var(--sub);text-decoration:none}
   .cif{grid-template-columns:1fr 1fr;gap:36px 20px;margin-top:56px}
 }
 
-/* una sesión al mes: calendario 3D (Three.js) */
-.c3d{position:relative;margin-top:36px;aspect-ratio:16/10.5;max-width:1180px;margin-left:auto;margin-right:auto}
-.c3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s var(--ease)}
-.c3d.listo canvas{opacity:1}
-.c3d.sin{display:none}
-.c3l{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;margin-top:8px;font:400 12px 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
-.c3l span{display:flex;align-items:center;gap:9px}.c3l b{color:#fff;font-weight:500}
-.c3l i{display:block;width:14px;height:12px;border-radius:3px;background:#f3f1ec}.c3l i.r{height:16px;background:#7fa2cf}
-@media (max-width:760px){.c3d{aspect-ratio:1/.92;margin-top:20px;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1)}.c3l{justify-content:flex-start;gap:8px 20px}}
-
 /* texto de la sesión: centrado y más chico, como entrada a Qué incluye */
 .ses{padding-bottom:0}
 .ses .wrap{text-align:center;max-width:720px}
@@ -517,7 +507,7 @@ document.addEventListener('click',ev=>{const a=ev.target.closest('[data-ev]');if
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // apariciones
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -15% 0px'});
-document.querySelectorAll('.rv,.ruta,.cal,.cto,.tres').forEach(x=>io.observe(x));
+document.querySelectorAll('.rv,.ruta,.cal,.cto,.tres,.quince').forEach(x=>io.observe(x));
 // Cada mes en celular: la línea vertical va del primer círculo al último y se llena con el scroll; cada paso se enciende cuando la línea lo alcanza
 (()=>{const mq=matchMedia('(max-width:560px)'),rs=[...document.querySelectorAll('.ruta')];if(!rs.length)return;let pend=0;
   const pinta=()=>{pend=0;rs.forEach(r=>{const is=[...r.querySelectorAll('i')];if(!mq.matches){r.style.removeProperty('--len');r.style.removeProperty('--p');is.forEach(i=>i.parentNode.classList.remove('on'));return}
@@ -546,7 +536,7 @@ function m3d(w,h,q){const s=[[0,0],[w,0],[w,h],[0,h]],A=[],B=[];
     for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[B[c],B[p]]=[B[p],B[c]];
       for(let r=0;r<8;r++){if(r===c)continue;const f=A[r][c]/A[c][c];for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];B[r]-=f*B[c]}}
     const [a,b,c,d,e,f,g,h2]=B.map((v,i)=>v/A[i][i]);return `matrix3d(${[a,d,0,g,b,e,0,h2,0,0,1,0,c,f,0,1].map(n=>+n.toFixed(8)).join(',')})`}
-(()=>{const esc=document.getElementById('escena'),t=esc.querySelector('.t34')||esc.querySelector('.pant'),ts=t.querySelector('.ts'),ESQ=[[17.4,89.7],[367.6,11.3],[367.6,1075.7],[17.4,1077.5]],plano=!esc.querySelector('.t34');
+(()=>{const esc=document.getElementById('escena');if(!esc)return;const t=esc.querySelector('.t34')||esc.querySelector('.pant'),ts=t.querySelector('.ts'),ESQ=[[17.4,89.7],[367.6,11.3],[367.6,1075.7],[17.4,1077.5]],plano=!esc.querySelector('.t34');
   ts.innerHTML=igUI({"u": "syl_mx_", "n": "SYL Drinks", "cat": "Producto/servicio", "av": "../assets/proyectos/syl/avatar.jpg", "bio": "Bebidas que le dan un toque especial a tu día 🍹<br>Pide la tuya por mensaje.", "hl": ["Menú", "Sangrías", "Sueros", "Eventos"], "hc": [0, 2, 4, 3], "grid": ["../assets/proyectos/syl/01.jpg", "../assets/proyectos/syl/02.jpg", "../assets/proyectos/syl/03.jpg", "../assets/proyectos/syl/04.jpg", "../assets/proyectos/syl/05.jpg", "../assets/proyectos/syl/06.jpg", "../assets/proyectos/syl/07.jpg", "../assets/proyectos/syl/08.jpg", "../assets/proyectos/syl/09.jpg", "../assets/proyectos/syl/10.jpg", "../assets/proyectos/syl/11.jpg", "../assets/proyectos/syl/12.jpg"]});
   // estudio: la pantalla está de frente, basta escalar; 3/4: se proyecta a las cuatro esquinas
   const ajusta=plano?()=>{ts.style.transform=`scale(${t.offsetWidth/390},${t.offsetHeight/844})`}:()=>{const k=t.offsetWidth/423;ts.style.transform=m3d(390,844,ESQ.map(([x,y])=>[x*k,y*k]))};
@@ -632,10 +622,12 @@ void main(){vec2 uv=gl_FragCoord.xy/uR,p=vec2(uv.x*uR.x/uR.y,uv.y)*1.5*.55;
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!raf)raf=requestAnimationFrame(loop)});
 })();
 
-// reels: los tres videos corren solo mientras se ven, con su barra de avance como en Instagram
+
+// reels: los videos corren solo mientras se ven, con su barra de avance como en Instagram
 (()=>{const t=document.getElementById('tres');if(!t)return;const vs=[...t.querySelectorAll('video')],bs=vs.map(v=>v.parentNode.querySelector('.ru-prog i'));let ve=false;
   new IntersectionObserver(([x])=>{ve=x.isIntersecting;vs.forEach(v=>{if(ve&&!RM){v.preload='auto';v.play().catch(()=>{})}else v.pause()});if(ve)paso()},{rootMargin:'100px 0px'}).observe(t);
   function paso(){if(!ve)return;vs.forEach((v,k)=>{if(v.duration)bs[k].style.transform=`scaleX(${v.currentTime/v.duration})`});requestAnimationFrame(paso)}})();
+
 // qué incluye: cada foto del tríptico se asienta al aparecer
 (()=>{const fs=document.querySelectorAll('.tri figure');const o=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.25});fs.forEach(f=>o.observe(f))})();
 </script>
