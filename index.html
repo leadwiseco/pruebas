@@ -88,7 +88,7 @@ section{padding:clamp(110px,18vh,200px) 0;scroll-margin-top:84px}
 @media (hover:hover){.nav .links a:not(.btn):hover{color:var(--txt)}}
 .nav .ind{position:absolute;bottom:-8px;left:0;height:2px;width:0;border-radius:2px;background:var(--txt);opacity:0;
   transition:transform .55s var(--out),width .55s var(--out),opacity .3s var(--ease)}
-@media (max-width:720px){.nav .links a:not(.btn),.nav .ind{display:none}}
+@media (max-width:720px){.nav .links a:not(.btn):not([data-sec="planes"]),.nav .ind{display:none}.nav .links{gap:6px}.nav .links a[data-sec="planes"]{color:var(--txt);font-size:15px;padding:10px 4px}}
 
 /* hero: fondo líquido en loop sin costura (WebGL) con los azules de LeadWise; al centro, el logo en texto */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:140px 0 120px;overflow:hidden}
@@ -1549,7 +1549,7 @@ footer nav a{text-decoration:none}
      lo prende y apaga tope(): azul en lo alto del hero, nada a medio hero (pasa la página), negro después.
      .barra es el degradado del menú: sticky, la mueve Safari junto con la página y no se atrasa. Empieza a 12px para que no lea su color */
   .nav,.nav .wrap{pointer-events:none}
-  .nav .wm,.nav .btn{pointer-events:auto}
+  .nav .wm,.nav .btn,.nav .links a{pointer-events:auto}
   .nav::before,.nav.solid::before{content:none}
   html.arriba .reloj,html.fuera .reloj{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:51;background:#14233F;pointer-events:none}
   html.fuera .reloj{background:#000}
@@ -1634,6 +1634,11 @@ footer nav a{text-decoration:none}
 .pcd.est.bla ul::before{background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,.06))}
 .pcd.est.bla .btn.ghost{background:#0b0b0c;color:#fff;border-color:#0b0b0c}
 @media (hover:hover){.pcd.est.bla .btn.ghost:hover{background:#3a3a3c;color:#fff;border-color:#3a3a3c}}
+/* Pro: tarjeta en los azules de la marca (el azul es el color principal de Pro) */
+.pcd.pro{background:linear-gradient(150deg,#3A62A6 0%,#2A4778 48%,#1A3058 100%)}
+.pcd.pro::before{background-image:linear-gradient(160deg,rgba(220,232,245,.22),rgba(155,187,224,.08) 45%,rgba(0,0,0,0) 80%)}
+.pcd.pro .ptg{color:rgba(255,255,255,.78)}.pcd.pro li svg{stroke:#DCE8F5}
+.pcd.pro ul::before{background:linear-gradient(90deg,rgba(220,232,245,.75),rgba(220,232,245,.12))}
 /* contacto corto */
 .csub{margin:16px auto 0;max-width:40ch;color:var(--sub);font-size:clamp(16px,1.4vw,19px);text-wrap:pretty}
 .ccard.corta{display:block;max-width:460px;margin-top:34px;padding:0;transition:none}

@@ -395,7 +395,12 @@ footer a{color:var(--sub);text-decoration:none}
   .xpro,.preg .wrap{grid-template-columns:1fr}
   .xpro .xh,.preg .xh{position:static}
   .preg .faq{margin-top:8px}
-  .xcmp{grid-template-columns:1fr!important}.xcmp .cd.cu{order:-1}
+  .xcmp{grid-template-columns:1fr!important}
+  /* comparación en carrusel: se abre en la tarjeta del plan de la página y asoma la anterior a su izquierda */
+  .xcmp.car{display:flex;align-items:stretch;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);padding:14px var(--pad) 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .xcmp.car::-webkit-scrollbar{display:none}
+  .xcmp.car .cd{flex:0 0 80%;scroll-snap-align:end;scroll-snap-stop:always}.xcmp.car .cd:first-child{scroll-snap-align:start}
+  .xcmp.car .cd,.xcmp.car .cd.cu{padding:26px 22px}
   .xesc{grid-template-columns:1fr 1fr;padding-bottom:40px}.xesc img:nth-child(even){transform:translateY(40px)}
   /* portada de Pro en celular: tamaños de la referencia que usa el resto de la página (texto 17/1.47, título 32/1.1, botones de 44 px de alto) */
   .hero.xh9{min-height:100svh;padding:112px 0 56px}.xh9 .lo{grid-template-columns:1fr;gap:28px}
@@ -533,6 +538,9 @@ function m3d(w,h,q){const s=[[0,0],[w,0],[w,h],[0,h]],A=[],B=[];
   g.addEventListener('pointerdown',ev=>{on=true;x0=ev.clientX;s0=g.scrollLeft});
   addEventListener('pointermove',ev=>{if(!on)return;const d=ev.clientX-x0;if(Math.abs(d)>4)g.classList.add('arr');g.scrollLeft=s0-d});
   addEventListener('pointerup',()=>{on=false;g.classList.remove('arr')})})();
+// comparación en carrusel (celular): abre en la tarjeta del plan de la página, que es la última
+(()=>{const c=document.querySelector('.xcmp.car');if(!c)return;const al=()=>{if(c.scrollWidth>c.clientWidth+4){const s=c.style.scrollSnapType;c.style.scrollSnapType='none';c.scrollLeft=c.scrollWidth;c.style.scrollSnapType=s}};
+  al();addEventListener('load',al);addEventListener('resize',al)})();
 const f=document.getElementById('f'),err=document.getElementById('err'),next=document.getElementById('next');
 const REGLA={
   negocio:v=>{v=v.replace(/\s+/g,' ').trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\/([^/?#]+).*$/i,'@$3');return v.length<2||!/[\p{L}\p{N}]/u.test(v)?['Escribe el nombre de tu negocio o su Instagram.']:[null,v]},
