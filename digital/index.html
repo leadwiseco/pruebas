@@ -309,7 +309,92 @@ footer a{color:var(--sub);text-decoration:none}
   .ruta i,.ruta.in i{transition-delay:0s!important}
   .ruta.in div:not(.on) i{border-color:rgba(255,255,255,.2);color:var(--sub);box-shadow:0 0 0 4px #000}
 }
-</style>
+
+.xacc{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+/* El plan: frase sobre una foto a todo el ancho */
+.xplan{position:relative;min-height:78vh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;padding:90px var(--pad)}
+.xplan>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.34)}
+.xplan div{position:relative;max-width:840px}
+.xplan .kick{color:rgba(255,255,255,.7)}
+.xplan h2{font-size:clamp(30px,4.4vw,60px);line-height:1.04;letter-spacing:-.035em;margin:16px 0 18px;text-wrap:balance}
+.xplan p{margin:0 auto;max-width:56ch;color:rgba(255,255,255,.86)}
+/* Cómo trabajamos: la línea se llena y cada paso se enciende al bajar */
+.xpro{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(28px,6vw,96px);align-items:start}
+.xpro .xh,.preg .xh{position:sticky;top:96px}
+.xpro ol{list-style:none;margin:0;padding:0;position:relative}
+.xpro ol::before,.xpro .fill{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
+.xpro .fill{background:var(--x-fill);transform-origin:top;transform:scaleY(0);will-change:transform}
+.xpro li{position:relative;padding:0 0 clamp(48px,7vw,84px) 44px}
+.xpro li:last-child{padding-bottom:0}
+.xpro li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--dim);transition:box-shadow .35s,background .35s;z-index:1}
+.xpro li>*{opacity:.28;transition:opacity .45s var(--ease)}
+.xpro li i{display:block;margin-bottom:6px;font:600 14px Jost,Geist,sans-serif;font-style:normal}
+.xpro h3{margin:0;font-size:clamp(24px,2.6vw,36px);line-height:1.1}
+.xpro p{margin:10px 0 0;max-width:440px;font-size:16px;color:var(--sub)}
+.xpro li.lit>*{opacity:1}
+.xpro li.lit::before{background:var(--x-dot);box-shadow:inset 0 0 0 2px var(--x-dot),0 0 0 6px var(--x-halo)}
+/* Comparación: una tarjeta por plan, la de esta página resaltada */
+.xcmp{display:grid;gap:12px;align-items:end;margin-top:clamp(32px,5vw,56px)}
+.xcmp .cd{border-radius:26px;padding:28px 26px;background:var(--x-sur)}
+.xcmp .cd.cu{background:var(--x-cu-bg);color:var(--x-cu-fg);padding:38px 28px}
+.xcmp h3{margin:0 0 20px;font-size:30px}
+.xcmp ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:15px}
+.xcmp li{display:flex;gap:10px;align-items:flex-start;line-height:1.3}
+.xcmp li.x{opacity:.38}
+.xcmp li svg{width:18px;height:18px;flex:none;margin-top:1px}
+.xcmp li svg circle{fill:var(--txt)}.xcmp li svg path{fill:none;stroke:var(--bg);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.xcmp .cu li svg circle{fill:var(--x-cu-fg)}.xcmp .cu li svg path{stroke:var(--x-cu-ck)}
+.xcmp li s{width:18px;text-align:center;text-decoration:none;flex:none}
+.xcmp b{font-weight:600}
+/* Así se ve: galería que se desliza (Estándar y Pro) o escalonada (Digital) */
+.xgal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(32px,5vw,56px);padding:0 max(var(--pad),calc((100vw - 1200px)/2 + var(--pad)));scrollbar-width:none;cursor:grab}
+.xgal::-webkit-scrollbar{display:none}
+.xgal img{width:clamp(230px,26vw,380px);aspect-ratio:4/5;object-fit:cover;border-radius:20px;flex:none;scroll-snap-align:center;user-select:none;-webkit-user-drag:none}
+.xgal.arr{cursor:grabbing;scroll-snap-type:none}
+.xgal+.nota{padding:0 var(--pad);max-width:1200px;margin-left:auto;margin-right:auto}
+.xesc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-bottom:60px;margin-top:clamp(32px,5vw,56px)}
+.xesc img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+.xesc img:nth-child(even){transform:translateY(60px)}
+/* Preguntas: título fijo a la izquierda, respuestas a la derecha */
+.preg .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(28px,6vw,96px);align-items:start}
+.preg .faq{margin-top:0;max-width:none}
+/* Portada de Estándar: tarjeta en relieve con imágenes tenues detrás */
+.xh7{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 20px 60px;overflow:hidden;background:linear-gradient(#fff 0,#E9EAEC 150px);color:#000}
+.xh7>*{position:relative;z-index:1}
+.xh7 .bgi{position:absolute;inset:0;z-index:0;pointer-events:none}
+.xh7 .bgi img{position:absolute;object-fit:cover;border-radius:18px;opacity:.13}
+.xh7 .bgi img:nth-child(1){left:4%;top:13%;width:15vw;aspect-ratio:9/16;transform:rotate(-6deg)}
+.xh7 .bgi img:nth-child(2){left:21%;bottom:-7%;width:13vw;aspect-ratio:4/5;transform:rotate(4deg)}
+.xh7 .bgi img:nth-child(3){right:5%;top:11%;width:14vw;aspect-ratio:4/5;transform:rotate(5deg)}
+.xh7 .bgi img:nth-child(4){right:20%;bottom:-9%;width:14vw;aspect-ratio:9/16;transform:rotate(-4deg)}
+.xh7 .bgi img:nth-child(5){left:-4%;bottom:6%;width:12vw;aspect-ratio:4/5;transform:rotate(8deg)}
+.xh7 .bgi img:nth-child(6){right:-4%;bottom:12%;width:12vw;aspect-ratio:9/16;transform:rotate(-8deg)}
+.xtj{width:min(540px,86vw);aspect-ratio:1.586;border-radius:26px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;text-align:left;transform:perspective(1200px) rotateX(14deg) rotateZ(-4deg);background:#E9EAEC;box-shadow:-18px -18px 40px #fff,22px 26px 50px rgba(120,124,135,.45)}
+.xtj .a{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.xtj svg{height:20px;width:auto;fill:currentColor}.xtj svg .l{display:none}
+.xtj>b{font:600 clamp(48px,8vw,92px)/.9 Jost,Geist,sans-serif;letter-spacing:-.03em}
+.xtj .z{display:flex;gap:18px;font-size:13.5px;flex-wrap:wrap}
+.xh7 h1{font-size:clamp(36px,4.6vw,64px);line-height:1.02;margin:clamp(30px,4vw,48px) 0 14px}
+.xh7 .lede{max-width:520px;margin:0 auto 24px}
+.xh7 .xacc{justify-content:center}
+/* Portada de Pro: la palabra con la foto dentro, sobre el fondo líquido */
+.hero.xh9{display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(36px,5vw,64px)}
+.hero.xh9>.wrap{display:block;width:100%}
+.xh9 .xpl{width:max-content;font:600 14.4vw/.8 Jost,Geist,sans-serif;letter-spacing:-.045em;text-transform:uppercase;background-size:cover;background-position:center 40%;-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 -.04em .12em;padding-top:.14em;white-space:nowrap}
+.xh9 .lo{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
+.xh9 h1{font-size:clamp(28px,3.2vw,44px);line-height:1.05;margin:0 0 8px}
+.xh9 .lede{max-width:560px;margin:0}
+@media (max-width:860px){
+  .xpro,.preg .wrap{grid-template-columns:1fr}
+  .xpro .xh,.preg .xh{position:static}
+  .preg .faq{margin-top:8px}
+  .xcmp{grid-template-columns:1fr!important}.xcmp .cd.cu{order:-1}
+  .xesc{grid-template-columns:1fr 1fr;padding-bottom:40px}.xesc img:nth-child(even){transform:translateY(40px)}
+  .hero.xh9{min-height:88svh}.xh9 .lo{grid-template-columns:1fr}.xh9 .xpl{font-size:26vw}
+  .xh7{padding-top:96px}
+  .xh7 .bgi img{width:30vw!important}.xh7 .bgi img:nth-child(n+5){display:none}.xh7 .bgi img:nth-child(2){left:-6%}.xh7 .bgi img:nth-child(4){right:-6%}
+}
+:root{--x-sur:#1C1D1F;--x-cu-bg:#fff;--x-cu-fg:#000;--x-cu-ck:#fff;--x-fill:#fff;--x-dot:#fff;--x-halo:rgba(255,255,255,.14)}</style>
 </head>
 <body>
 <!-- generado por planes/generar.py: no editar a mano -->
@@ -326,24 +411,18 @@ footer a{color:var(--sub);text-decoration:none}
   </div></section>
 
   <section class="sec"><div class="wrap">
-    <div class="mesg"><div class="mesh rv"><span class="kick">Un mes de Digital</span><h2 class="h2">Tu calendario, lleno.</h2>
+    <div class="mesg"><div class="mesh rv"><span class="kick">El plan</span><h2 class="h2">Tu calendario, lleno.</h2>
       <p class="lede" style="margin-top:16px">Diez publicaciones repartidas en el mes, planeadas con un mes de anticipación.</p><div class="cifra" aria-label="10 publicaciones">10</div></div>
     <div><div class="cal"><div class="cab"><b>Enero</b><span class="kick">10 publicaciones</span></div>
       <div class="dias"><span>LUN</span><span>MAR</span><span>MIÉ</span><span>JUE</span><span>VIE</span><span>SÁB</span><span>DOM</span></div><div class="gr"><div class="d vacio"></div><div class="d vacio"></div><div class="d vacio"></div><div class="d vacio"></div><div class="d"><small>1</small></div><div class="d"><small>2</small></div><div class="d"><small>3</small></div><div class="d pub" style="--n:0"><small>4</small><img src="../assets/proyectos/asart/06-lanzamiento.jpg" alt="" loading="lazy" decoding="async"></div><div class="d"><small>5</small></div><div class="d"><small>6</small></div><div class="d pub" style="--n:1"><small>7</small><img src="../assets/proyectos/asart/04-foto-texto.jpg" alt="" loading="lazy" decoding="async"></div><div class="d"><small>8</small></div><div class="d pub" style="--n:2"><small>9</small><img src="../assets/proyectos/asart/02-promo-semana.jpg" alt="" loading="lazy" decoding="async"></div><div class="d"><small>10</small></div><div class="d"><small>11</small></div><div class="d pub" style="--n:3"><small>12</small><img src="../assets/proyectos/asart/05-cita.jpg" alt="" loading="lazy" decoding="async"></div><div class="d"><small>13</small></div><div class="d"><small>14</small></div><div class="d pub" style="--n:4"><small>15</small><img src="../assets/proyectos/asart/01-taza-sublimada.jpg" alt="" loading="lazy" decoding="async"></div><div class="d"><small>16</small></div><div class="d"><small>17</small></div><div class="d pub" style="--n:5"><small>18</small><img src="../assets/proyectos/asart/11-detalle-stickers.jpg" alt="" loading="lazy" decoding="async"></div><div class="d"><small>19</small></div><div class="d pub" style="--n:6"><small>20</small><img src="../assets/proyectos/asart/10-foto-texto-lona.jpg" alt="" loading="lazy" decoding="async"></div><div class="d"><small>21</small></div><div class="d"><small>22</small></div><div class="d pub" style="--n:7"><small>23</small><img src="../assets/proyectos/asart/03-solo-titular.jpg" alt="" loading="lazy" decoding="async"></div><div class="d"><small>24</small></div><div class="d"><small>25</small></div><div class="d pub" style="--n:8"><small>26</small><img src="../assets/proyectos/asart/12-foto-bloque-cuidados.jpg" alt="" loading="lazy" decoding="async"></div><div class="d"><small>27</small></div><div class="d"><small>28</small></div><div class="d pub" style="--n:9"><small>29</small><img src="../assets/proyectos/asart/08-nueva-tecnica.jpg" alt="" loading="lazy" decoding="async"></div><div class="d"><small>30</small></div><div class="d"><small>31</small></div></div></div>
     <p class="nota">Ejemplo con piezas reales de As Ar-T</p></div></div>
   </div></section>
 
-  <section class="sec"><div class="wrap">
-    <span class="kick">Qué incluye</span><h2 class="h2 rv">Todo lo que recibes cada mes.</h2>
-    <div class="cond rv"><div class=""><span class="kick">Cada mes</span><ul><li>10 posts o carruseles (hasta 4 carruseles)</li><li>8 historias diseñadas</li><li>Instagram y Facebook</li><li>Un reporte de resultados</li></ul></div><div class=""><span class="kick">Cómo lo hacemos</span><ul><li>Con tus fotos o con diseño 100 % digital</li><li>Todo a distancia</li><li>Calendario, textos y programación</li><li>2 rondas de cambios por pieza</li></ul></div><div class="no"><span class="kick">No incluye</span><ul><li>Reels ni video</li><li>Sesiones en tu negocio</li><li>Contestar mensajes o comentarios</li><li>Anuncios pagados</li><li>TikTok</li></ul></div><div class="ini"><span class="kick">Cómo empezamos</span><p>El servicio y su cobro empiezan con la primera publicación. Las 3 o 4 semanas de preparación van por nuestra cuenta.</p></div></div>
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    <span class="kick">Quién hace qué</span><h2 class="h2 rv">Tú haces dos cosas. Nosotros, el resto.</h2>
-    <div class="rep rv"><div class="tu"><span class="num">Tú</span><h3 style="margin-top:12px">2 cosas</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Mandarnos tus fotos, si quieres que las usemos</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Aprobar</span></li></ul></div>
-      <div class="nos"><span class="num">LeadWise</span><h3 style="margin-top:12px">Todo lo demás</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Diagnóstico inicial de tu perfil</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Calendario del mes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Diseño de cada pieza</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Textos</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Programación</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Revisión de resultados</span></li></ul></div></div>
-  </div></section>
-  <section class="sec"><div class="wrap"><span class="kick">Cada mes</span><h2 class="h2 rv">El mismo proceso, mes con mes.</h2><div class="ruta"><div><i>1</i><b>Plan del mes</b><p>Armamos el calendario: qué decir, a quién y cuándo.</p></div><div><i>2</i><b>Producción</b><p>Diseñamos, escribimos y editamos cada pieza, cuidada al detalle.</p></div><div><i>3</i><b>Tu aprobación</b><p>Te mostramos todo antes de publicarlo y lo ajustamos con tus comentarios.</p></div><div><i>4</i><b>Publicación</b><p>Programamos cada pieza y sale el día y a la hora planeados.</p></div><div><i>5</i><b>Revisión</b><p>Medimos qué funcionó y ajustamos el siguiente mes.</p></div></div></div></section>
+  <section class="sec"><div class="wrap xpro"><div class="xh"><span class="kick">Cómo trabajamos</span><h2 class="h2 rv">El mismo proceso, mes con mes.</h2></div>
+    <ol><span class="fill"></span><li><i>Paso 1</i><h3>Plan del mes</h3><p>Armamos el calendario: qué decir, a quién y cuándo.</p></li><li><i>Paso 2</i><h3>Producción</h3><p>Diseñamos, escribimos y editamos cada pieza, cuidada al detalle.</p></li><li><i>Paso 3</i><h3>Tu aprobación</h3><p>Te mostramos todo antes de publicarlo y lo ajustamos con tus comentarios.</p></li><li><i>Paso 4</i><h3>Publicación</h3><p>Programamos cada pieza y sale el día y a la hora planeados.</p></li><li><i>Paso 5</i><h3>Revisión</h3><p>Medimos qué funcionó y ajustamos el siguiente mes.</p></li></ol></div></section>
+  <section class="sec"><div class="wrap"><span class="kick">Qué incluye</span><h2 class="h2 rv">Todo lo que incluye.</h2>
+    <div class="xcmp rv" style="grid-template-columns:repeat(1,1fr);max-width:520px"><div class="cd cu"><h3>Digital</h3><ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.9 5.9-6.4"/></svg><span><b>10</b> posts o carruseles al mes</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.9 5.9-6.4"/></svg><span><b>8</b> historias diseñadas</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.9 5.9-6.4"/></svg><span>Instagram y Facebook</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.9 5.9-6.4"/></svg><span>Piezas con diseño digital</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.9 5.9-6.4"/></svg><span>Calendario, textos y programación</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.9 5.9-6.4"/></svg><span>2 rondas de cambios por pieza</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.9 5.9-6.4"/></svg><span>Reporte mensual</span></li></ul></div></div></div></section>
+  <section class="sec"><div class="wrap"><span class="kick">Así se ve</span><h2 class="h2 rv">Piezas hechas con diseño.</h2><div class="xesc"><img src="../assets/proyectos/asart/09-foto-completa.jpg" alt="" loading="lazy" decoding="async" draggable="false"><img src="../assets/proyectos/asart/01-taza-sublimada.jpg" alt="" loading="lazy" decoding="async" draggable="false"><img src="../assets/proyectos/asart/04-foto-texto.jpg" alt="" loading="lazy" decoding="async" draggable="false"><img src="../assets/proyectos/asart/06-lanzamiento.jpg" alt="" loading="lazy" decoding="async" draggable="false"></div><p class="nota">Ejemplo con piezas reales de As Ar-T</p></div></section>
   <section class="cierre" id="empezar"><div class="wrap">
     <span class="kick rv">Empezar · Plan Digital</span><h2 class="h2 rv" >Hablemos de tu negocio.</h2>
       <p class="lede rv csub">Déjanos tu WhatsApp y te escribimos en menos de 24 horas hábiles.</p>
@@ -364,7 +443,7 @@ footer a{color:var(--sub);text-decoration:none}
       </form>
       <p class="calt">¿Prefieres hablar? <a href="https://calendar.app.google/FDhWF7tZoBWmqqYs9" target="_blank" rel="noopener" data-ev="agenda">Agenda una llamada de 15 minutos</a></p>
   </div></section>
-  <section class="preg"><div class="wrap"><span class="kick">Preguntas</span><h2 class="h2 rv">Lo que nos suelen preguntar.</h2><div class="faq rv"><details><summary>¿Cuánto cuesta?</summary><p>Te compartimos el precio en la llamada de 15 minutos, después de ver tu perfil y lo que necesitas.</p></details><details><summary>¿Y si no tengo buenas fotos?</summary><p>Hacemos piezas con diseño 100 % digital: conceptuales, abstractas o anuncios. Si quieres fotos y video de tu negocio, los planes Estándar y Pro incluyen sesión.</p></details><details><summary>¿Qué necesitan de mí?</summary><p>Tu logo, tus fotos si quieres que las usemos, acceso a Instagram y Facebook sin darnos contraseñas, y una persona que apruebe con respuesta en 3 días hábiles.</p></details><details><summary>¿Qué pasa después de dejar mis datos?</summary><p>Te escribimos por WhatsApp en menos de 24 horas hábiles. Si quieres, agenda de una vez la llamada de 15 minutos.</p></details></div><div class="otro"><p>¿Buscas otra cosa?</p><div><a class="btn ghost" href="../estandar/" data-ev="otro_plan">Ver Estándar</a><a class="btn ghost" href="../pro/" data-ev="otro_plan">Ver Pro</a><a class="btn ghost" href="../#planes">Comparar los tres</a></div></div></div></section>
+  <section class="preg"><div class="wrap"><div class="xh"><span class="kick">Preguntas</span><h2 class="h2 rv">Lo que nos suelen preguntar.</h2></div><div><div class="faq rv"><details><summary>¿Cuánto cuesta?</summary><p>Te compartimos el precio en la llamada de 15 minutos, después de ver tu perfil y lo que necesitas.</p></details><details><summary>¿Y si no tengo buenas fotos?</summary><p>Hacemos piezas con diseño 100 % digital: conceptuales, abstractas o anuncios. Si quieres fotos y video de tu negocio, los planes Estándar y Pro incluyen sesión.</p></details><details><summary>¿Qué necesitan de mí?</summary><p>Tu logo, tus fotos si quieres que las usemos, acceso a Instagram y Facebook sin darnos contraseñas, y una persona que apruebe con respuesta en 3 días hábiles.</p></details><details><summary>¿Qué pasa después de dejar mis datos?</summary><p>Te escribimos por WhatsApp en menos de 24 horas hábiles. Si quieres, agenda de una vez la llamada de 15 minutos.</p></details></div><div class="otro"><p>¿Buscas otra cosa?</p><div><a class="btn ghost" href="../estandar/" data-ev="otro_plan">Ver Estándar</a><a class="btn ghost" href="../pro/" data-ev="otro_plan">Ver Pro</a><a class="btn ghost" href="../#planes">Comparar los tres</a></div></div></div></div></section>
 </main>
 <footer><div class="wrap"><span>LeadWise · Ciudad de México</span><span><a href="https://www.instagram.com/leadwise.co/" target="_blank" rel="noopener">Instagram</a> · <a href="../">Inicio</a></span></div></footer>
 <script>
@@ -422,6 +501,18 @@ function m3d(w,h,q){const s=[[0,0],[w,0],[w,h],[0,h]],A=[],B=[];
     if(!raf)raf=requestAnimationFrame(()=>{raf=0;esc.style.setProperty('--mx',px.toFixed(3));esc.style.setProperty('--my',py.toFixed(3))})});
   hero.addEventListener('pointerleave',()=>{esc.style.setProperty('--mx',0);esc.style.setProperty('--my',0)});
 })();
+// Cómo trabajamos: la línea se llena con el scroll y cada paso se enciende cuando la línea lo alcanza
+(()=>{const o=document.querySelector('.xpro ol');if(!o)return;const f=o.querySelector('.fill'),li=[...o.querySelectorAll('li')];let h=1,at=[],last=-1,tk=0;
+  function pinta(){tk=0;const p=RM?1:Math.max(0,Math.min(1,(innerHeight*.62-o.getBoundingClientRect().top)/h)),q=Math.round(p*500)/500;if(q===last)return;last=q;
+    f.style.transform='scaleY('+q+')';li.forEach((l,i)=>l.classList.toggle('lit',q*h>=at[i]-8))}
+  const mide=()=>{h=o.offsetHeight||1;at=li.map(l=>l.offsetTop+11);last=-1;pinta()};
+  addEventListener('scroll',()=>{tk||(tk=requestAnimationFrame(pinta))},{passive:true});addEventListener('resize',mide,{passive:true});addEventListener('load',mide);
+  document.fonts&&document.fonts.ready.then(mide);mide()})();
+// Así se ve: con mouse, la galería también se arrastra
+(()=>{const g=document.querySelector('.xgal');if(!g||!matchMedia('(pointer:fine)').matches)return;let x0=0,s0=0,on=false;
+  g.addEventListener('pointerdown',ev=>{on=true;x0=ev.clientX;s0=g.scrollLeft});
+  addEventListener('pointermove',ev=>{if(!on)return;const d=ev.clientX-x0;if(Math.abs(d)>4)g.classList.add('arr');g.scrollLeft=s0-d});
+  addEventListener('pointerup',()=>{on=false;g.classList.remove('arr')})})();
 const f=document.getElementById('f'),err=document.getElementById('err'),next=document.getElementById('next');
 const REGLA={
   negocio:v=>{v=v.replace(/\s+/g,' ').trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\/([^/?#]+).*$/i,'@$3');return v.length<2||!/[\p{L}\p{N}]/u.test(v)?['Escribe el nombre de tu negocio o su Instagram.']:[null,v]},
