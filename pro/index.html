@@ -716,10 +716,12 @@ function m3d(w,h,q){const s=[[0,0],[w,0],[w,h],[0,h]],A=[],B=[];
     if(!raf)raf=requestAnimationFrame(()=>{raf=0;esc.style.setProperty('--mx',px.toFixed(3));esc.style.setProperty('--my',py.toFixed(3))})});
   hero.addEventListener('pointerleave',()=>{esc.style.setProperty('--mx',0);esc.style.setProperty('--my',0)});
 })();
-// entrada con fundido: cada render o imagen aparece suave cuando ya cargó (el video, cuando llega su primer cuadro o su póster)
-document.querySelectorAll('.fi').forEach(el=>{const ok=()=>el.classList.add('ok');
-  if(el.tagName==='VIDEO'){if(el.readyState>=2)ok();else{el.addEventListener('loadeddata',ok,{once:true});if(el.poster){const i=new Image();i.onload=ok;i.src=el.poster}}}
-  else if(el.complete&&el.naturalWidth)ok();else{el.addEventListener('load',ok,{once:true});el.addEventListener('error',ok,{once:true})}});
+// entrada con fundido: cada render o imagen aparece suave cuando ya cargó Y ya está a la vista (así también se ve al recargar con todo en caché y al llegar con scroll)
+(()=>{const va=el=>{if(el._c&&el._v&&!el._k){el._k=1;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ok')))}};
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target._v=1;va(e.target)}}),{threshold:.01}):null;
+  document.querySelectorAll('.fi').forEach(el=>{const ok=()=>{el._c=1;va(el)};if(io)io.observe(el);else el._v=1;
+    if(el.tagName==='VIDEO'){if(el.readyState>=2)ok();else{el.addEventListener('loadeddata',ok,{once:true});if(el.poster){const i=new Image();i.onload=ok;i.src=el.poster}}}
+    else if(el.complete&&el.naturalWidth)ok();else{el.addEventListener('load',ok,{once:true});el.addEventListener('error',ok,{once:true})}})})();
 // Cómo trabajamos: la línea se llena con el scroll y cada paso se enciende cuando la línea lo alcanza
 (()=>{const o=document.querySelector('.xpro ol');if(!o)return;const f=o.querySelector('.fill'),tp=o.querySelector('.tip'),li=[...o.querySelectorAll('li')];let h=1,at=[],last=-1,tk=0;
   function pinta(){tk=0;const p=RM?1:Math.max(0,Math.min(1,(innerHeight*.62-o.getBoundingClientRect().top)/h)),q=Math.round(p*500)/500;if(q===last)return;last=q;
