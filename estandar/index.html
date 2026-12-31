@@ -283,6 +283,13 @@ footer a{color:var(--sub);text-decoration:none}
 .xplan .kick{color:rgba(255,255,255,.7)}
 .xplan h2{font-size:clamp(30px,4.4vw,60px);line-height:1.04;letter-spacing:-.035em;margin:16px 0 18px;text-wrap:balance}
 .xplan p{margin:0 auto;max-width:56ch;color:rgba(255,255,255,.86)}
+/* El plan con objeto de luz: texto a la izquierda, estabilizador a contraluz a la derecha */
+.xplan.xobj{background:#0e0f15;text-align:left;padding-top:40px;padding-bottom:40px}
+.xplan.xobj .xpo{width:100%;max-width:1180px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(16px,3vw,48px)}
+.xplan.xobj .xpt{max-width:560px}
+.xplan.xobj p{margin:0}
+.xstb{display:block;justify-self:center;height:min(80vh,760px);aspect-ratio:4/5;width:auto;max-width:100%;object-fit:contain;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media (max-width:860px){.xplan.xobj{text-align:center;padding-top:56px;padding-bottom:88px}.xplan.xobj .xpo{grid-template-columns:1fr;gap:4px}.xplan.xobj .xpt{max-width:none;order:2}.xplan.xobj p{margin:0 auto}.xstb{height:auto;width:min(86%,380px)}}
 /* Cómo trabajamos: la línea se llena y cada paso se enciende al bajar */
 .xpro{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(28px,6vw,96px);align-items:start}
 .xpro .xh,.preg .xh{position:sticky;top:96px}
@@ -431,7 +438,7 @@ footer a{color:var(--sub);text-decoration:none}
     <p class="lede">Vamos a tu negocio una vez al mes y grabamos con celular. Con ese material hacemos tus fotos, tus reels y tus publicaciones. Tú solo apruebas.</p>
     <div class="xacc"><a class="btn" href="#empezar" data-ev="cta_portada">Empezar con Estándar</a><a class="btn ghost luz" href="https://calendar.app.google/FDhWF7tZoBWmqqYs9" target="_blank" rel="noopener" data-ev="agenda_portada">Agendar llamada</a></div>
   </section>
-  <section class="xplan"><img src="../assets/proyectos/syl/inc-sesion.jpg" alt="" loading="lazy" decoding="async"><div><span class="kick">El plan</span><h2 class="rv">Llevamos las redes de tu negocio y vamos una vez al mes a grabar con celular.</h2><p class="rv">De esa visita salen 15 fotos editadas y 2 reels. Con eso armamos 10 posts o carruseles y 8 historias para Instagram y Facebook.</p></div></section>
+  <section class="xplan xobj"><div class="xpo"><div class="xpt"><span class="kick">El plan</span><h2 class="rv">Llevamos las redes de tu negocio y vamos una vez al mes a grabar con celular.</h2><p class="rv">De esa visita salen 15 fotos editadas y 2 reels. Con eso armamos 10 posts o carruseles y 8 historias para Instagram y Facebook.</p></div><video class="xstb" src="../assets/planes/estabilizador-luz.mp4" poster="../assets/planes/estabilizador-luz.jpg" muted loop playsinline autoplay preload="metadata" disablepictureinpicture aria-hidden="true"></video></div></section>
   <section class="sec"><div class="wrap xpro"><div class="xh"><span class="kick">Cómo trabajamos</span><h2 class="h2 rv">El mismo proceso, mes con mes.</h2></div>
     <ol><span class="fill"></span><span class="tip"></span><li><i>Paso 1</i><h3>Plan del mes</h3><p>Armamos el calendario y lo que vamos a grabar: qué decir, a quién y cuándo.</p></li><li><i>Paso 2</i><h3>Visita y producción</h3><p>Vamos a tu negocio a grabar con celular, y con eso diseñamos, escribimos y editamos cada pieza.</p></li><li><i>Paso 3</i><h3>Tu aprobación</h3><p>Te mostramos todo antes de publicarlo y lo ajustamos con tus comentarios.</p></li><li><i>Paso 4</i><h3>Publicación</h3><p>Programamos cada pieza y sale el día y a la hora planeados.</p></li><li><i>Paso 5</i><h3>Revisión</h3><p>Medimos qué funcionó y ajustamos el siguiente mes.</p></li></ol></div></section>
   <section class="sec"><div class="wrap"><span class="kick">Comparación</span><h2 class="h2 rv">Estándar frente a Digital.</h2>

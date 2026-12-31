@@ -318,6 +318,13 @@ footer a{color:var(--sub);text-decoration:none}
 .xplan .kick{color:rgba(255,255,255,.7)}
 .xplan h2{font-size:clamp(30px,4.4vw,60px);line-height:1.04;letter-spacing:-.035em;margin:16px 0 18px;text-wrap:balance}
 .xplan p{margin:0 auto;max-width:56ch;color:rgba(255,255,255,.86)}
+/* El plan con objeto de luz: texto a la izquierda, estabilizador a contraluz a la derecha */
+.xplan.xobj{background:#0e0f15;text-align:left;padding-top:40px;padding-bottom:40px}
+.xplan.xobj .xpo{width:100%;max-width:1180px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(16px,3vw,48px)}
+.xplan.xobj .xpt{max-width:560px}
+.xplan.xobj p{margin:0}
+.xstb{display:block;justify-self:center;height:min(80vh,760px);aspect-ratio:4/5;width:auto;max-width:100%;object-fit:contain;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media (max-width:860px){.xplan.xobj{text-align:center;padding-top:56px;padding-bottom:88px}.xplan.xobj .xpo{grid-template-columns:1fr;gap:4px}.xplan.xobj .xpt{max-width:none;order:2}.xplan.xobj p{margin:0 auto}.xstb{height:auto;width:min(86%,380px)}}
 /* Cómo trabajamos: la línea se llena y cada paso se enciende al bajar */
 .xpro{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(28px,6vw,96px);align-items:start}
 .xpro .xh,.preg .xh{position:sticky;top:96px}
